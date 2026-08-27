@@ -28,7 +28,6 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from teleconsultations.dataset import build_classification_table, load_internal
-from teleconsultations.operational_explain import build_operational_explanation_generation
 from teleconsultations.train_lora_hf import (
     _evaluate_generation,
     _format_eval_prompt,
@@ -112,8 +111,6 @@ def main() -> None:
     parser.add_argument("--label-col", type=str, default="")
     parser.add_argument("--adapter-dir", type=Path, default=None)
     parser.add_argument("--device", type=str, default="cuda", choices=["cuda", "cpu"])
-    parser.add_argument("--operational-explain", action="store_true")
-    parser.add_argument("--no-critical-escalation", action="store_true")
     parser.add_argument("--output-metrics-json", type=Path, default=None)
     args = parser.parse_args()
 
@@ -163,20 +160,6 @@ def main() -> None:
     out_df["y_pred"] = y_pred
     out_df["latency_ms"] = np.asarray(lat_ms, dtype=float)
 
-    if args.operational_explain:
-        critical_classes = list(cfg.get("evaluation", {}).get("critical_classes", []))
-        explain_rows: list[dict[str, Any]] = []
-        for pred in y_pred:
-            ex = build_operational_explanation_generation(
-                predicted_label=str(pred),
-                critical_classes=critical_classes,
-                escalate_critical=not args.no_critical_escalation,
-            )
-            explain_rows.append(ex)
-        out_df["operational_explanation_json"] = [json.dumps(x, ensure_ascii=False) for x in explain_rows]
-        out_df["block_for_human_review"] = [int(bool(x.get("block_for_human_review", False))) for x in explain_rows]
-        out_df["block_reasons_json"] = [json.dumps(x.get("block_reasons", []), ensure_ascii=False) for x in explain_rows]
-
     args.output_csv.parent.mkdir(parents=True, exist_ok=True)
     out_df.to_csv(args.output_csv, index=False, encoding="utf-8")
 
@@ -204,10 +187,6 @@ def main() -> None:
                 "critical_recall_macro": crit,
             }
         )
-
-    if args.operational_explain and "block_for_human_review" in out_df.columns:
-        metrics["generation_operational_blocked_count"] = int(out_df["block_for_human_review"].sum())
-        metrics["generation_operational_blocked_rate"] = float(out_df["block_for_human_review"].mean())
 
     metrics_path = args.output_metrics_json
     if metrics_path is None:

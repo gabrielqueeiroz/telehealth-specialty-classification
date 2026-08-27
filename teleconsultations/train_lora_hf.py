@@ -31,11 +31,6 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from teleconsultations.dataset import build_classification_table, load_internal
-from teleconsultations.operational_explain import (
-    build_operational_explanation_generation,
-    render_operational_generation_nl,
-)
-from teleconsultations.clinical_explain import extract_clinical_signals, render_clinical_nl
 from teleconsultations.slm_benchmark_specialty_prompt import (
     PROMPT_VERSION_CHAT_JSON_V3,
     build_chat_messages,
@@ -984,56 +979,6 @@ def _eval_only_generation(
     return eval_res.metrics, eval_res.predictions_df
 
 
-def _attach_generation_operational_explain(
-    pred_df: pd.DataFrame,
-    cfg: dict[str, Any],
-    *,
-    escalate_critical: bool,
-) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
-    crit = list(cfg.get("evaluation", {}).get("critical_classes", []) or [])
-    expl_rows: list[dict[str, Any]] = []
-    for pred in pred_df["y_pred"].astype(str).tolist():
-        expl_rows.append(
-            build_operational_explanation_generation(
-                pred,
-                critical_classes=crit,
-                escalate_critical_to_review=escalate_critical,
-            )
-        )
-    out = pred_df.copy()
-    out["operational_explanation_json"] = [json.dumps(r, ensure_ascii=False) for r in expl_rows]
-    out["operational_explanation_nl"] = [render_operational_generation_nl(r) for r in expl_rows]
-    clinical_nl: list[str] = []
-    for i, r in enumerate(expl_rows):
-        txt = str(out.iloc[i].get("primary_text", ""))
-        sig = extract_clinical_signals(txt)
-        clinical_nl.append(
-            render_clinical_nl(
-                predicted_label=str(r.get("predicted_label", "Sem sugestao")),
-                confidence=None,
-                signals=sig.get("signals", []),
-                red_flags=sig.get("red_flags", []),
-                review_recommended=bool(r.get("review_recommended", False)),
-                block_for_human_review=bool(r.get("block_for_human_review", False)),
-                rationale_hint="Baseado apenas no contexto da solicitacao atual.",
-            )
-        )
-    out["operational_explanation_nl_clinico"] = clinical_nl
-    out["block_for_human_review"] = [int(bool(r["block_for_human_review"])) for r in expl_rows]
-    out["block_reasons_json"] = [json.dumps(r.get("block_reasons", []), ensure_ascii=False) for r in expl_rows]
-    return out, expl_rows
-
-
-def _generation_operational_summary(expl_rows: list[dict[str, Any]]) -> dict[str, Any]:
-    n = len(expl_rows)
-    blocked = sum(1 for r in expl_rows if r.get("block_for_human_review"))
-    return {
-        "generation_operational_explain": True,
-        "generation_operational_blocked_count": int(blocked),
-        "generation_operational_blocked_rate": float(blocked / n) if n else 0.0,
-    }
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -1073,19 +1018,6 @@ def main() -> None:
         type=str,
         default=None,
         help="Sufixo dos artefatos (ex: eval_only_reeval). Evita sobrescrever run full.",
-    )
-    parser.add_argument(
-        "--operational-explain-generation",
-        action="store_true",
-        help=(
-            "Anexa explicabilidade operacional discreta ao CSV (politica conservadora; "
-            "modo gerativo nao tem softmax por especialidade)."
-        ),
-    )
-    parser.add_argument(
-        "--no-critical-escalation",
-        action="store_true",
-        help="Desliga escalonamento obrigatorio quando a classe prevista e critica (mantem so fallback).",
     )
     args = parser.parse_args()
 
@@ -1130,14 +1062,6 @@ def main() -> None:
     metrics["started_at"] = started
     metrics["finished_at"] = finished
     metrics["experiment_id"] = exp_id
-
-    if args.operational_explain_generation:
-        pred_df, expl_rows = _attach_generation_operational_explain(
-            pred_df,
-            cfg,
-            escalate_critical=not args.no_critical_escalation,
-        )
-        metrics.update(_generation_operational_summary(expl_rows))
 
     _write_json(metrics_path, metrics)
     pred_df.to_csv(pred_path, index=False, encoding="utf-8")
