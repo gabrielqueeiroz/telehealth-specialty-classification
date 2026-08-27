@@ -1,0 +1,76 @@
+﻿true_label,predicted_label,count,pct_of_true,pipeline_key
+Cardiologia,Cirurgia Geral,54,0.23893805309734514,qwen25_7b
+Cirurgia Geral,Gastroenterologia,50,0.3875968992248062,qwen25_7b
+Neurologia Pediátrica,Psiquiatria,37,0.37,qwen25_7b
+Neurologia Pediátrica,Pediatria,25,0.25,qwen25_7b
+Ortopedia e Traumatologia,Neurologia Adulto,12,0.12371134020618557,qwen25_7b
+Dermatologia,Pediatria,9,0.03103448275862069,qwen25_7b
+Neurologia Pediátrica,Neurologia Adulto,7,0.07,qwen25_7b
+Cardiologia,Mastologia,7,0.030973451327433628,qwen25_7b
+Oftalmologia,Neurologia Adulto,5,0.018867924528301886,qwen25_7b
+Dermatologia,Oftalmologia,5,0.017241379310344827,qwen25_7b
+Cardiologia,Gastroenterologia,5,0.022123893805309734,qwen25_7b
+Pediatria,Dermatologia,4,0.08333333333333333,qwen25_7b
+Cardiologia,Pneumologia,4,0.017699115044247787,qwen25_7b
+Pediatria,Ortopedia e Traumatologia,4,0.08333333333333333,qwen25_7b
+Oftalmologia,Endocrinologia,3,0.011320754716981131,qwen25_7b
+Cardiologia,Cirurgia Geral,42,0.19004524886877827,qwen25_3b_qlora
+Dermatologia,Pediatria,38,0.1314878892733564,qwen25_3b_qlora
+Cirurgia Geral,Gastroenterologia,27,0.2076923076923077,qwen25_3b_qlora
+Oftalmologia,Ortopedia e Traumatologia,21,0.07894736842105263,qwen25_3b_qlora
+Neurologia Pediátrica,Pediatria,19,0.18811881188118812,qwen25_3b_qlora
+Neurologia Pediátrica,Psiquiatria,18,0.1782178217821782,qwen25_3b_qlora
+Dermatologia,Mastologia,12,0.04152249134948097,qwen25_3b_qlora
+Oftalmologia,Pediatria,11,0.041353383458646614,qwen25_3b_qlora
+Oftalmologia,Neurologia Adulto,8,0.03007518796992481,qwen25_3b_qlora
+Cardiologia,Gastroenterologia,8,0.03619909502262444,qwen25_3b_qlora
+Cardiologia,Mastologia,8,0.03619909502262444,qwen25_3b_qlora
+Pediatria,Ortopedia e Traumatologia,7,0.14285714285714285,qwen25_3b_qlora
+Cirurgia Geral,Ortopedia e Traumatologia,6,0.046153846153846156,qwen25_3b_qlora
+Neurologia Pediátrica,Neurologia Adulto,6,0.0594059405940594,qwen25_3b_qlora
+Ortopedia e Traumatologia,Neurologia Adulto,5,0.05154639175257732,qwen25_3b_qlora
+Cirurgia Geral,Gastroenterologia,69,0.552,gemma2_2b_qlora
+Cardiologia,Cirurgia Geral,32,0.15763546798029557,gemma2_2b_qlora
+Cardiologia,Gastroenterologia,15,0.07389162561576355,gemma2_2b_qlora
+Dermatologia,Pediatria,15,0.05514705882352941,gemma2_2b_qlora
+Dermatologia,Mastologia,14,0.051470588235294115,gemma2_2b_qlora
+Oftalmologia,Neurologia Pediátrica,9,0.036885245901639344,gemma2_2b_qlora
+Cardiologia,Pneumologia,8,0.03940886699507389,gemma2_2b_qlora
+Dermatologia,Oftalmologia,8,0.029411764705882353,gemma2_2b_qlora
+Neurologia Pediátrica,Pediatria,8,0.09302325581395349,gemma2_2b_qlora
+Cirurgia Geral,Pediatria,7,0.056,gemma2_2b_qlora
+Neurologia Adulto,Neurologia Pediátrica,7,0.23333333333333334,gemma2_2b_qlora
+Dermatologia,Ortopedia e Traumatologia,6,0.022058823529411766,gemma2_2b_qlora
+Pediatria,Neurologia Pediátrica,6,0.13636363636363635,gemma2_2b_qlora
+Oftalmologia,Neurologia Adulto,5,0.020491803278688523,gemma2_2b_qlora
+Cirurgia Geral,Mastologia,5,0.04,gemma2_2b_qlora
+Cirurgia Geral,Ortopedia e Traumatologia,44,0.3728813559322034,phi35_mini_qlora
+Cirurgia Geral,Gastroenterologia,35,0.2966101694915254,phi35_mini_qlora
+Cardiologia,Ortopedia e Traumatologia,23,0.11057692307692307,phi35_mini_qlora
+Cardiologia,Cirurgia Geral,15,0.07211538461538461,phi35_mini_qlora
+Cardiologia,Endocrinologia,14,0.0673076923076923,phi35_mini_qlora
+Oftalmologia,Endocrinologia,13,0.04980842911877394,phi35_mini_qlora
+Oftalmologia,Neurologia Pediátrica,12,0.04597701149425287,phi35_mini_qlora
+Dermatologia,Pediatria,12,0.043795620437956206,phi35_mini_qlora
+Cirurgia Geral,Nefrologia,10,0.0847457627118644,phi35_mini_qlora
+Oftalmologia,Neurologia Adulto,9,0.034482758620689655,phi35_mini_qlora
+Dermatologia,Ortopedia e Traumatologia,9,0.032846715328467155,phi35_mini_qlora
+Dermatologia,Endocrinologia,8,0.029197080291970802,phi35_mini_qlora
+Neurologia Pediátrica,Psiquiatria,8,0.1038961038961039,phi35_mini_qlora
+Ortopedia e Traumatologia,Neurologia Adulto,8,0.09523809523809523,phi35_mini_qlora
+Neurologia Pediátrica,Pediatria,7,0.09090909090909091,phi35_mini_qlora
+Cardiologia,Pneumologia,28,0.12334801762114538,tfidf_rf
+Cardiologia,Cirurgia Geral,27,0.11894273127753303,tfidf_rf
+Dermatologia,Cardiologia,16,0.05517241379310345,tfidf_rf
+Oftalmologia,Dermatologia,16,0.06015037593984962,tfidf_rf
+Neurologia Pediátrica,Pediatria,15,0.1485148514851485,tfidf_rf
+Neurologia Pediátrica,Neurologia Adulto,12,0.1188118811881188,tfidf_rf
+Dermatologia,Pediatria,11,0.03793103448275862,tfidf_rf
+Ortopedia e Traumatologia,Cirurgia Geral,10,0.10309278350515463,tfidf_rf
+Cirurgia Geral,Endocrinologia,10,0.07692307692307693,tfidf_rf
+Pediatria,Neurologia Pediátrica,9,0.1836734693877551,tfidf_rf
+Ortopedia e Traumatologia,Endocrinologia,8,0.08247422680412371,tfidf_rf
+Neurologia Pediátrica,Psiquiatria,8,0.07920792079207921,tfidf_rf
+Oftalmologia,Neurologia Pediátrica,7,0.02631578947368421,tfidf_rf
+Dermatologia,Endocrinologia,7,0.02413793103448276,tfidf_rf
+Cardiologia,Neurologia Adulto,5,0.022026431718061675,tfidf_rf

@@ -1,0 +1,101 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+*HF-TOKEN*
+*service-account*.json
+coleta/*.json
+coleta/HF-TOKEN.txt
+docs/HF-TOKEN.txt
+
+# Python / tooling
+*.pyc
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints
+.coverage
+coverage.json
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/
+
+# Private healthcare data (never publish)
+data/raw/
+data/internal/
+data/research/
+data/raw_data/
+data/collection_*.json
+private_data/
+data_mart/
+data_pg/
+teleconsultations/internal/
+teleconsultations/raw/
+teleconsultations/research/
+teleconsultations/real/
+teleconsultations/processed/teleconsultations_*.csv
+teleconsultations/processed/teleconsultations_*.parquet
+teleconsultations/teleconsultations_progress.csv
+
+# Cohort splits and case-level text
+teleconsultations/processed/experiments/**/cohort_*.csv
+teleconsultations/processed/experiments/**/fixed_samples/**/sample_*_specialty.csv
+teleconsultations/processed/experiments/**/*predictions*.csv
+teleconsultations/processed/experiments/**/*explanations*.csv
+teleconsultations/processed/experiments/**/error_examples.csv
+teleconsultations/processed/experiments/**/error_analysis_summary.json
+teleconsultations/processed/experiments/**/cases_all_pipelines_wrong.csv
+teleconsultations/processed/experiments/**/ANALISE_DE_ERROS.md
+teleconsultations/processed/experiments/**/*fallback_cases.csv
+teleconsultations/processed/experiments/**/raw_outputs/
+teleconsultations/processed/experiments/**/runs_detailed.csv
+teleconsultations/processed/experiments/**/slm_benchmark_runs.csv
+
+# Model weights, checkpoints, caches
+models/
+*.gguf
+*.bin
+*.pt
+*.pth
+*.safetensors
+**/adapter/
+**/hf_checkpoints/
+**/tokenizer.json
+.cache/
+**/huggingface/
+
+# Logs and temporary outputs
+*.log
+logs/
+tmp/
+temp/
+results/tmp/
+scripts/analysis/output/
+
+# Internal infrastructure notes (hostnames / collection runbooks)
+docs/ONTOLOGY_DIFF_CODESYSTEM.md
+docs/DATA_PG_TELESAUDE_ANALYTICS.md
+docs/DATA_MART_CHECKPOINT.md
+
+# Notebooks executed on private data
+notebooks/*.ipynb
+eda/*.ipynb
+coleta/*.ipynb
+
+# Large local / institutional artifacts
+escrita/
+docs/figures/node_modules/
+CodeSystem-*.json
+*.xlsx
+Poster-*.pdf
+gabriel-pan-amazonico*.pdf

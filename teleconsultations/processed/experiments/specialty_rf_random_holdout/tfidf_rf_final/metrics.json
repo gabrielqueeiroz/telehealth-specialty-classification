@@ -1,0 +1,19 @@
+{
+  "experiment_id": "tfidf_rf_final",
+  "accuracy": 0.7422053231939163,
+  "macro_precision": 0.5935320868568182,
+  "macro_recall": 0.7048995296245856,
+  "macro_f1": 0.6239660742541459,
+  "weighted_f1": 0.7548313043769278,
+  "n_eval": 1315,
+  "n_train": 350,
+  "n_classes_eval": 14,
+  "n_tfidf_features": 5292,
+  "n_features_ciap": 0,
+  "coverage": 1.0,
+  "predict_equals_argmax": true,
+  "train_elapsed_s": 0.5748460000031628,
+  "cohort_split_id": "split_20260529_193236",
+  "started_at": "2026-08-17T16:43:59.367248+00:00",
+  "finished_at": "2026-08-17T16:44:00.469561+00:00"
+}

@@ -1,0 +1,110 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "name": "n_holdout",
+      "ok": true,
+      "detail": "n=1315"
+    },
+    {
+      "name": "n_train",
+      "ok": true,
+      "detail": "n_train=350"
+    },
+    {
+      "name": "n_classes",
+      "ok": true,
+      "detail": "n_classes=14"
+    },
+    {
+      "name": "class_distribution_test",
+      "ok": true,
+      "detail": {
+        "Cardiologia": 227,
+        "Cirurgia Geral": 130,
+        "Dermatologia": 290,
+        "Endocrinologia": 51,
+        "Gastroenterologia": 16,
+        "Mastologia": 10,
+        "Nefrologia": 19,
+        "Neurologia Adulto": 33,
+        "Neurologia Pediátrica": 101,
+        "Oftalmologia": 266,
+        "Ortopedia e Traumatologia": 97,
+        "Pediatria": 49,
+        "Pneumologia": 15,
+        "Psiquiatria": 11
+      }
+    },
+    {
+      "name": "case_id_order_vs_cohort_test",
+      "ok": true,
+      "detail": "aligned with cohort_test.csv"
+    },
+    {
+      "name": "case_id_order_vs_published_rf",
+      "ok": true,
+      "detail": "aligned with specialty_rh_tfidf_rf_predictions.csv"
+    },
+    {
+      "name": "y_true_vs_cohort_test",
+      "ok": true,
+      "detail": "y_true matches specialty_label"
+    },
+    {
+      "name": "holdout_vs_qwen7b_predictions",
+      "ok": true,
+      "detail": "qwen7b n=1315 (row order; file has no case_id)"
+    },
+    {
+      "name": "no_missing_predictions",
+      "ok": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "preds_in_14_classes",
+      "ok": true,
+      "detail": "outside=[]"
+    },
+    {
+      "name": "tfidf_rf_hyperparams_identical_to_published_script",
+      "ok": true,
+      "detail": {
+        "rf": {
+          "n_estimators": 300,
+          "random_state": 42,
+          "n_jobs": -1,
+          "class_weight": "balanced_subsample"
+        },
+        "tfidf": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "n_features_text_new": 5292,
+        "n_features_text_prev": 5292,
+        "n_features_ciap_new": 36,
+        "n_features_ciap_prev": 36
+      }
+    },
+    {
+      "name": "n_features_match_published",
+      "ok": true,
+      "detail": "text 5292 vs 5292; ciap 36 vs 36"
+    },
+    {
+      "name": "predict_equals_argmax_proba",
+      "ok": true,
+      "detail": "n_disagree=0"
+    },
+    {
+      "name": "retrain_matches_frozen_y_pred_model",
+      "ok": true,
+      "detail": "n_disagree=0"
+    }
+  ]
+}

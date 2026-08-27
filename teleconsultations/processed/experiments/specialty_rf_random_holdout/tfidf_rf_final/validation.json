@@ -1,0 +1,107 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "name": "split_id",
+      "ok": true,
+      "detail": "split_20260529_193236"
+    },
+    {
+      "name": "n_train",
+      "ok": true,
+      "detail": 350
+    },
+    {
+      "name": "n_holdout",
+      "ok": true,
+      "detail": 1315
+    },
+    {
+      "name": "n_classes",
+      "ok": true,
+      "detail": 14
+    },
+    {
+      "name": "primary_text_column",
+      "ok": true,
+      "detail": [
+        "teleconsultation_id",
+        "registration_datetime",
+        "specialty_label",
+        "primary_text",
+        "status_normalized",
+        "case_id"
+      ]
+    },
+    {
+      "name": "no_ciap_matrix",
+      "ok": true,
+      "detail": "use_ciap=False; only TF-IDF sparse matrix"
+    },
+    {
+      "name": "n_tfidf_features",
+      "ok": true,
+      "detail": 5292
+    },
+    {
+      "name": "predict_equals_argmax",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "coverage_100",
+      "ok": true,
+      "detail": "every row has exactly one of 14 labels"
+    },
+    {
+      "name": "preds_in_14",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "no_missing_pred",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case_id_vs_cohort",
+      "ok": true,
+      "detail": "aligned"
+    },
+    {
+      "name": "case_id_vs_old_rf",
+      "ok": true,
+      "detail": "aligned"
+    },
+    {
+      "name": "y_true_vs_old_rf",
+      "ok": true,
+      "detail": "aligned"
+    },
+    {
+      "name": "single_label_multiclass",
+      "ok": true,
+      "detail": "LabelEncoder + argmax"
+    },
+    {
+      "name": "y_true_vs_qwen25_7b",
+      "ok": true,
+      "detail": "Qwen2.5-7B-Instruct base n=1315"
+    },
+    {
+      "name": "y_true_vs_qwen25_3b_qlora",
+      "ok": true,
+      "detail": "Qwen2.5-3B-Instruct + QLoRA n=1315"
+    },
+    {
+      "name": "y_true_vs_gemma2_2b_qlora",
+      "ok": true,
+      "detail": "Gemma-2-2B-IT + QLoRA n=1315"
+    },
+    {
+      "name": "y_true_vs_phi35_mini_qlora",
+      "ok": true,
+      "detail": "Phi-3.5-mini-instruct + QLoRA n=1315"
+    }
+  ]
+}

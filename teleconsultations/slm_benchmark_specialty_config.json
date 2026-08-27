@@ -1,0 +1,168 @@
+{
+  "task": "specialty_classification",
+  "cohort": {
+    "name": "v2_stable",
+    "registration_start": "2025-01-01",
+    "status": "completed",
+    "min_label_count": 5,
+    "target_mode": "single",
+    "split_unspecified_neurology": true
+  },
+  "specialty_vocab_note": "19 classes apos normalizacao (Reumatologia Adulto). Gerado em fixed_samples/vocabulario_19_especialidades.json",
+  "prompt": {
+    "version": "specialty_chat_json_v3",
+    "envelope_kind": "gguf_native_chat_template",
+    "description": "Conteudo unico (system+user); saida JSON {\"specialty\": \"...\"}; envelope via /v1/chat/completions + template GGUF."
+  },
+  "phases": {
+    "phase1_screening": {
+      "description": "Triagem multi-modelo: robustez operacional",
+      "sampling": {
+        "n_cases": 120,
+        "random_state": 42,
+        "stratify_column": "specialty_label",
+        "sample_tag": "benchmark_specialty_phase1_stratified",
+        "sample_filename": "sample_120_specialty.csv",
+        "distribution_filename": "sample_specialty_distribution.csv"
+      },
+      "inference": {
+        "backend": "llama_cpp_chat",
+        "use_chat_completions": true,
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "top_k": 40,
+        "n_predict": 64,
+        "runs_per_case": 5,
+        "request_timeout_s": 120,
+        "force_json_object": true
+      }
+    },
+    "phase2_deep_dive": {
+      "description": "Dois finalistas: metricas supervisionadas com temperatura alta",
+      "sampling": {
+        "n_cases": 50,
+        "random_state": 42,
+        "stratify_column": "specialty_label",
+        "sample_tag": "benchmark_specialty_phase2_stratified",
+        "sample_filename": "sample_50_specialty.csv",
+        "distribution_filename": "sample_specialty_distribution.csv"
+      },
+      "inference": {
+        "backend": "llama_cpp_chat",
+        "use_chat_completions": true,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 40,
+        "n_predict": 64,
+        "runs_per_case": 10,
+        "request_timeout_s": 120,
+        "force_json_object": true
+      },
+      "model_ids": ["qwen2.5_7b_q4", "gemma2_2b_q4", "qwen2.5_3b_q4", "phi3.5_mini_q4"]
+    }
+  },
+  "hardware_reference": {
+    "cpu": "Ryzen 7 5800H",
+    "gpu": "NVIDIA RTX 3060 6GB",
+    "ram_gb": 16
+  },
+  "models": [
+    {
+      "id": "tinyllama_1.1b_q4",
+      "chat_template_family": "tinyllama_zephyr",
+      "display_name": "TinyLlama 1.1B Chat Q4_K_M",
+      "gguf_file": "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8080/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda",
+      "phase1": true,
+      "phase2_candidate": false
+    },
+    {
+      "id": "qwen2.5_3b_q4",
+      "chat_template_family": "qwen2",
+      "display_name": "Qwen2.5-3B-Instruct Q4_K_M",
+      "gguf_file": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8081/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda",
+      "phase1": true,
+      "phase2_candidate": true
+    },
+    {
+      "id": "phi3.5_mini_q4",
+      "chat_template_family": "phi3",
+      "display_name": "Phi-3.5-mini-instruct Q4_K_M",
+      "gguf_file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8082/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda",
+      "phase1": true,
+      "phase2_candidate": true
+    },
+    {
+      "id": "llama3.2_3b_q4",
+      "chat_template_family": "llama3",
+      "display_name": "Llama-3.2-3B-Instruct Q4_K_M",
+      "gguf_file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8083/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda",
+      "phase1": true,
+      "phase2_candidate": false
+    },
+    {
+      "id": "qwen2.5_7b_q4",
+      "chat_template_family": "qwen2",
+      "display_name": "Qwen2.5-7B-Instruct Q4_K_M",
+      "gguf_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8084/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda",
+      "phase1": true,
+      "phase2_candidate": false,
+      "optional": true
+    },
+    {
+      "id": "mistral_7b_q4",
+      "chat_template_family": "mistral",
+      "display_name": "Mistral-7B-Instruct-v0.3 Q4_K_M",
+      "gguf_file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8086/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda",
+      "phase1": true,
+      "phase2_candidate": false,
+      "optional": true,
+      "vram_hint_mb": 5900,
+      "notes": "Comparavel ao Qwen 7B; requer RTX 3060 6GB com um modelo por vez"
+    },
+    {
+      "id": "gemma2_2b_q4",
+      "chat_template_family": "gemma2",
+      "display_name": "Gemma-2-2B-IT Q4_K_M",
+      "gguf_file": "gemma-2-2b-it-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8085/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda",
+      "phase1": true,
+      "phase2_candidate": true,
+      "vram_hint_mb": 2200,
+      "notes": "Recomendado para RTX 3060 6GB; ~1.7GB GGUF + contexto 4096"
+    }
+  ]
+}

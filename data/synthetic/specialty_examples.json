@@ -1,0 +1,22 @@
+{
+  "disclaimer": "SYNTHETIC examples only. Not real patient records. Not derived from the private telehealth dataset.",
+  "task": "medical_specialty_classification",
+  "output_contract": {"specialty": "<closed_vocabulary_label_or_empty_string>"},
+  "examples": [
+    {
+      "id": "synthetic-cardio-001",
+      "primary_text": "Synthetic adult case: exertional chest tightness for two weeks, history of hypertension, request for cardiology orientation on further workup. No identifiers.",
+      "expected_specialty": "Cardiologia"
+    },
+    {
+      "id": "synthetic-derm-001",
+      "primary_text": "Synthetic adult case: pruritic circular rash on the forearm for ten days, no systemic symptoms, request for dermatology opinion on topical treatment.",
+      "expected_specialty": "Dermatologia"
+    },
+    {
+      "id": "synthetic-insufficient-001",
+      "primary_text": "Synthetic incomplete request: patient needs a specialist. No complaint, exam, or history provided.",
+      "expected_specialty": ""
+    }
+  ]
+}

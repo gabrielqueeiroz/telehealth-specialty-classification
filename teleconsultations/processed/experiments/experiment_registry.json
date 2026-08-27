@@ -1,0 +1,234 @@
+[
+  {
+    "experiment_id": "v1_baseline_congelado",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v1_baseline_congelado",
+    "command": "python teleconsultations/run_shadow_mode_experiment.py --validation-mode temporal_holdout --use-text --critical-classes \"Cardiologia,Neurologia\" --output-dir teleconsultations/processed/experiments/v1_baseline_congelado",
+    "model_family": "random_forest_text_ciap",
+    "model_revision": "local_pipeline_v1",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {
+      "accuracy": 0.740506329113924,
+      "top3_accuracy": 0.8607594936708861,
+      "cohen_kappa": 0.6998111655603054,
+      "brier_score": 0.4696232067510549,
+      "macro_f1": 0.4799937270793333,
+      "weighted_f1": 0.7108956751982413,
+      "critical_recall_macro": 0.4166666666666667,
+      "fallback_rate": 0.34177215189873417,
+      "avg_suggestions_count": 0.6677215189873418,
+      "latency_p50_ms": 66.83119999070186,
+      "latency_p95_ms": 72.16295002144761
+    },
+    "status": "frozen_baseline_reference",
+    "notes": "Baseline congelado para comparacao com v2 latest SLM e LoRA. Referencia historica inclui trilha TinyLlama."
+  },
+  {
+    "experiment_id": "v2_latest_slm_qwen36_27b_base_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm",
+    "command": "pending_runner_slm --model Qwen/Qwen3.6-27B --lora off",
+    "model_family": "qwen",
+    "model_revision": "Qwen/Qwen3.6-27B@main",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "cancelled",
+    "notes": "Cancelado no pivot v2-lite: evitar rerun base e focar LoRA + CPU/GPU."
+  },
+  {
+    "experiment_id": "v2_latest_slm_qwen36_35b_a3b_base_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm",
+    "command": "pending_runner_slm --model Qwen/Qwen3.6-35B-A3B --lora off",
+    "model_family": "qwen",
+    "model_revision": "Qwen/Qwen3.6-35B-A3B@main",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "cancelled",
+    "notes": "Cancelado no pivot v2-lite: evitar rerun base e focar LoRA + CPU/GPU."
+  },
+  {
+    "experiment_id": "v2_latest_slm_smollm3_3b_base_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm",
+    "command": "pending_runner_slm --model HuggingFaceTB/SmolLM3-3B --lora off",
+    "model_family": "smollm",
+    "model_revision": "HuggingFaceTB/SmolLM3-3B@main",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "cancelled",
+    "notes": "Cancelado no pivot v2-lite: evitar rerun base e focar LoRA + CPU/GPU."
+  },
+  {
+    "experiment_id": "v2_latest_slm_qwen35_9b_base_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm",
+    "command": "pending_runner_slm --model Qwen/Qwen3.5-9B --lora off",
+    "model_family": "qwen",
+    "model_revision": "Qwen/Qwen3.5-9B@main",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "cancelled",
+    "notes": "Cancelado no pivot v2-lite: evitar rerun base e focar LoRA + CPU/GPU."
+  },
+  {
+    "experiment_id": "v2_latest_slm_llama_track_base_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm",
+    "command": "pending_runner_slm --model meta-llama/Llama-3.2-3B-Instruct --lora off",
+    "model_family": "llama",
+    "model_revision": "meta-llama/Llama-3.2-3B-Instruct@main",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "cancelled",
+    "notes": "Cancelado no pivot v2-lite: evitar rerun base e focar LoRA + CPU/GPU."
+  },
+  {
+    "experiment_id": "v2_latest_slm_phi_track_base_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm",
+    "command": "pending_runner_slm --model microsoft/Phi-4-mini-instruct --lora off",
+    "model_family": "phi",
+    "model_revision": "microsoft/Phi-4-mini-instruct@main",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "cancelled",
+    "notes": "Cancelado no pivot v2-lite: evitar rerun base e focar LoRA + CPU/GPU."
+  },
+  {
+    "experiment_id": "v2_lite_qwen25_3b_lora_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm_lora",
+    "command": "pending_runner_slm_lora --model Qwen2.5-3B-Instruct-Q4_K_M.gguf --mode base_vs_lora",
+    "model_family": "qwen",
+    "model_revision": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+    "lora_enabled": true,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "planned",
+    "notes": "Fase ativa v2-lite: comparacao base vs base+LoRA."
+  },
+  {
+    "experiment_id": "v2_lite_phi35_mini_lora_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm_lora",
+    "command": "pending_runner_slm_lora --model Phi-3.5-mini-instruct-Q4_K_M.gguf --mode base_vs_lora",
+    "model_family": "phi",
+    "model_revision": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+    "lora_enabled": true,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "planned",
+    "notes": "Fase ativa v2-lite: comparacao base vs base+LoRA."
+  },
+  {
+    "experiment_id": "v2_lite_best_model_cpu_gpu_planned",
+    "created_at": "2026-04-27",
+    "code_commit_sha": "fee287e90a23d132f001678c008b636086272cb9",
+    "artifact_dir": "teleconsultations/processed/experiments/v2_latest_slm",
+    "command": "pending_runner_slm --model <best_from_lora_phase> --mode cpu_vs_gpu",
+    "model_family": "tbd_after_lora",
+    "model_revision": "tbd_after_lora",
+    "lora_enabled": false,
+    "data_snapshot": "internal_completed_min_label_count_5",
+    "validation_mode": "temporal_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia"
+    ],
+    "metrics": {},
+    "status": "planned",
+    "notes": "Fase ativa v2-lite: estudo operacional CPU vs GPU no melhor candidato."
+  },
+  {
+    "experiment_id": "v2_lite_qwen25_3b_lora",
+    "created_at": "2026-04-27T18:24:54.945361+00:00",
+    "status": "completed",
+    "last_run_mode": "full",
+    "last_run_command": "python teleconsultations/train_lora_hf.py --config configs/lora/v2_lite_qwen25_3b.json --mode full",
+    "last_run_at": "2026-04-30T09:00:05.314211+00:00",
+    "artifact_dir": "C:/Users/gabri/OneDrive/Documentos/projeto-mestrado/aps-poc/teleconsultations/processed/experiments/v2_latest_slm_lora",
+    "notes": "v2-lite full executado via comando externo."
+  },
+  {
+    "experiment_id": "v2_lite_phi35_mini_lora",
+    "created_at": "2026-04-27T21:16:21.685702+00:00",
+    "status": "completed",
+    "last_run_mode": "full",
+    "last_run_command": "python teleconsultations/train_lora_hf.py --config configs\\lora\\v2_lite_phi35_mini.json --mode full",
+    "last_run_at": "2026-04-28T05:15:02.305828+00:00",
+    "artifact_dir": "C:/Users/gabri/OneDrive/Documentos/projeto-mestrado/aps-poc/teleconsultations/processed/experiments/v2_latest_slm_lora",
+    "notes": "v2-lite full executado via comando externo."
+  },
+  {
+    "experiment_id": "v2_lite_phi35_mini_lora_fixqkv",
+    "created_at": "2026-04-28T13:28:42.091638+00:00",
+    "status": "completed",
+    "last_run_mode": "smoke",
+    "last_run_command": "python teleconsultations/train_lora_hf.py --config configs\\lora\\v2_lite_phi35_mini_fixqkv.json --mode smoke",
+    "last_run_at": "2026-04-28T13:28:42.091647+00:00",
+    "artifact_dir": "C:/Users/gabri/OneDrive/Documentos/projeto-mestrado/aps-poc/teleconsultations/processed/experiments/v2_latest_slm_lora",
+    "notes": "v2-lite smoke executado via comando externo."
+  }
+]

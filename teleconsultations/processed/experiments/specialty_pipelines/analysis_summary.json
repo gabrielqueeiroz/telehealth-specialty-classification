@@ -1,0 +1,93 @@
+{
+  "easiest_specialties": [
+    {
+      "specialty": "Oftalmologia",
+      "f1_mean": 0.9061566407610208,
+      "support": 266
+    },
+    {
+      "specialty": "Dermatologia",
+      "f1_mean": 0.8742060222798766,
+      "support": 290
+    },
+    {
+      "specialty": "Ortopedia e Traumatologia",
+      "f1_mean": 0.7580234182584256,
+      "support": 97
+    },
+    {
+      "specialty": "Cardiologia",
+      "f1_mean": 0.7429506418065841,
+      "support": 227
+    },
+    {
+      "specialty": "Endocrinologia",
+      "f1_mean": 0.7324464546250364,
+      "support": 51
+    }
+  ],
+  "hardest_specialties": [
+    {
+      "specialty": "Gastroenterologia",
+      "f1_mean": 0.37398944606898205,
+      "support": 16
+    },
+    {
+      "specialty": "Pediatria",
+      "f1_mean": 0.3804134693081944,
+      "support": 49
+    },
+    {
+      "specialty": "Psiquiatria",
+      "f1_mean": 0.47442333691983063,
+      "support": 11
+    },
+    {
+      "specialty": "Cirurgia Geral",
+      "f1_mean": 0.4751909445124417,
+      "support": 130
+    },
+    {
+      "specialty": "Neurologia Adulto",
+      "f1_mean": 0.5158258195328922,
+      "support": 33
+    }
+  ],
+  "largest_qlora_gains": [
+    {
+      "pipeline_name": "Qwen2.5-3B + QLoRA",
+      "specialty": "Cirurgia Geral",
+      "f1_base": 0.12244897959183673,
+      "f1_qlora": 0.6390977443609023,
+      "delta_f1": 0.5166487647690655
+    },
+    {
+      "pipeline_name": "Qwen2.5-3B + QLoRA",
+      "specialty": "Pneumologia",
+      "f1_base": 0.375,
+      "f1_qlora": 0.8484848484848485,
+      "delta_f1": 0.4734848484848485
+    },
+    {
+      "pipeline_name": "Qwen2.5-3B + QLoRA",
+      "specialty": "Neurologia Pediátrica",
+      "f1_base": 0.3108108108108108,
+      "f1_qlora": 0.6783625730994152,
+      "delta_f1": 0.36755176228860437
+    },
+    {
+      "pipeline_name": "Qwen2.5-3B + QLoRA",
+      "specialty": "Ortopedia e Traumatologia",
+      "f1_base": 0.462882096069869,
+      "f1_qlora": 0.7713004484304933,
+      "delta_f1": 0.30841835236062426
+    },
+    {
+      "pipeline_name": "Qwen2.5-3B + QLoRA",
+      "specialty": "Psiquiatria",
+      "f1_base": 0.17054263565891473,
+      "f1_qlora": 0.4,
+      "delta_f1": 0.2294573643410853
+    }
+  ]
+}

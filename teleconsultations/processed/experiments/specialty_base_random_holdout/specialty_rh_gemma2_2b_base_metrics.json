@@ -1,0 +1,23 @@
+{
+  "n_eval": 1315,
+  "accuracy": 0.7193916349809886,
+  "macro_f1": 0.5649319377496305,
+  "weighted_f1": 0.7368743610240391,
+  "critical_recall_macro": 0.6644919998607791,
+  "fallback_rate": 0.013688212927756654,
+  "latency_p50_ms": 1762.1319000027142,
+  "latency_p95_ms": 2228.028130007441,
+  "device": "cuda",
+  "mode": "eval_base_no_lora",
+  "experiment_id": "specialty_rh_gemma2_2b_base",
+  "paired_lora_experiment_id": "specialty_rh_gemma2_2b_lora",
+  "base_model": "google/gemma-2-2b-it",
+  "lora_enabled": false,
+  "prompt_version": "specialty_chat_json_v3",
+  "validation_mode": "random_holdout",
+  "cohort_split_id": "split_20260529_193236",
+  "n_classes_eval": 14,
+  "config_path": "configs\\lora\\specialty_random_holdout\\gemma2_2b.json",
+  "started_at": "2026-05-31T01:52:30.596102+00:00",
+  "finished_at": "2026-05-31T02:30:38.037588+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "n_eval": 1315,
+  "accuracy": 0.0,
+  "macro_f1": 0.0,
+  "weighted_f1": 0.0,
+  "critical_recall_macro": 0.0,
+  "fallback_rate": 1.0,
+  "latency_p50_ms": 16554.976499988697,
+  "latency_p95_ms": 26457.922689993575,
+  "device": "cuda",
+  "mode": "eval_only",
+  "base_model": "microsoft/Phi-3.5-mini-instruct",
+  "lora_enabled": true,
+  "adapter_dir": "teleconsultations\\processed\\experiments\\specialty_lora_random_holdout\\specialty_rh_phi35_mini_lora_full\\adapter",
+  "max_eval_samples": 1315,
+  "started_at": "2026-05-30T12:09:37.673219+00:00",
+  "finished_at": "2026-05-30T18:39:49.235685+00:00",
+  "experiment_id": "specialty_rh_phi35_mini_lora"
+}

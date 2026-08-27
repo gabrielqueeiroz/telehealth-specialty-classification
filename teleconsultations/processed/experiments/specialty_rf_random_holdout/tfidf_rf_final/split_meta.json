@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-05-29T19:32:36.694720+00:00",
+  "internal_csv": "C:\\Dev\\projeto-mestrado\\aps-poc\\teleconsultations\\internal\\teleconsultations_internal.csv",
+  "cohort_start": "2025-01-01",
+  "min_label_count": 5,
+  "min_class_n": 30,
+  "train_per_class": 25,
+  "random_state": 42,
+  "split_strategy": "random_holdout_stratified",
+  "n_cohort_total": 1736,
+  "n_classes_total": 19,
+  "n_classes_eligible": 14,
+  "n_classes_excluded": 5,
+  "n_train": 350,
+  "n_test": 1315,
+  "min_test_per_eligible_class": 5,
+  "output_files": {
+    "train_csv": "C:\\Dev\\projeto-mestrado\\aps-poc\\teleconsultations\\processed\\experiments\\cohort_random_holdout\\split_20260529_193236\\cohort_train.csv",
+    "test_csv": "C:\\Dev\\projeto-mestrado\\aps-poc\\teleconsultations\\processed\\experiments\\cohort_random_holdout\\split_20260529_193236\\cohort_test.csv",
+    "summary_csv": "C:\\Dev\\projeto-mestrado\\aps-poc\\teleconsultations\\processed\\experiments\\cohort_random_holdout\\split_20260529_193236\\class_eligibility_and_split.csv",
+    "assignments_csv": "C:\\Dev\\projeto-mestrado\\aps-poc\\teleconsultations\\processed\\experiments\\cohort_random_holdout\\split_20260529_193236\\split_assignments.csv"
+  }
+}

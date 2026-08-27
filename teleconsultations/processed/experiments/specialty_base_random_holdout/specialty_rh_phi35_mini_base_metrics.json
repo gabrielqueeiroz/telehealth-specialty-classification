@@ -1,0 +1,23 @@
+{
+  "n_eval": 1315,
+  "accuracy": 0.6395437262357414,
+  "macro_f1": 0.5090912667953955,
+  "weighted_f1": 0.6676037665011326,
+  "critical_recall_macro": 0.5565909013808871,
+  "fallback_rate": 0.08973384030418251,
+  "latency_p50_ms": 1329.357299982803,
+  "latency_p95_ms": 1923.8759000087157,
+  "device": "cuda",
+  "mode": "eval_base_no_lora",
+  "experiment_id": "specialty_rh_phi35_mini_base",
+  "paired_lora_experiment_id": "specialty_rh_phi35_mini_lora",
+  "base_model": "microsoft/Phi-3.5-mini-instruct",
+  "lora_enabled": false,
+  "prompt_version": "specialty_chat_json_v3",
+  "validation_mode": "random_holdout",
+  "cohort_split_id": "split_20260529_193236",
+  "n_classes_eval": 14,
+  "config_path": "configs\\lora\\specialty_random_holdout\\phi3.5_mini.json",
+  "started_at": "2026-05-31T01:19:48.350855+00:00",
+  "finished_at": "2026-05-31T01:52:24.261660+00:00"
+}

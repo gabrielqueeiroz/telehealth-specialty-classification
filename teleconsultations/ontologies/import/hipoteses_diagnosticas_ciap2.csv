@@ -1,0 +1,687 @@
+﻿tipo,codigo,descricao,codigo_codesystem
+CIAP2,A01,Dor generalizada /múltipla,A01
+CIAP2,A02,Arrepios/ calafrios,A02
+CIAP2,A03,Febre,A03
+CIAP2,A04,Debilidade/cansaço geral/fadiga,A04
+CIAP2,A05,Sentir-se doente,A05
+CIAP2,A06,Desmaio/síncope,A06
+CIAP2,A07,Coma,A07
+CIAP2,A08,Inchaço,A08
+CIAP2,A09,Problemas de sudorese,A09
+CIAP2,A10,Sangramento/Hemorragia NE,A10
+CIAP2,A11,Dores torácicas NE,A11
+CIAP2,A13,Receio/Medo do tratamento,A13
+CIAP2,A16,Criança irritável,A16
+CIAP2,A18,Preocupação com aparência,A18
+CIAP2,A20,Pedido/discussão eutanásia,A20
+CIAP2,A21,Fator de risco de malignidade,A21
+CIAP2,A23,Fator de risco NE,A23
+CIAP2,A25,Medo de morrer/medo da morte,A25
+CIAP2,A26,Medo de câncer NE,A26
+CIAP2,A27,Medo de outra doença NE,A27
+CIAP2,A28,Limitação funcional/incapacidade NE,A28
+CIAP2,A29,Outros sinais/sintomas gerais,A29
+CIAP2,A70,Tuberculose,A70
+CIAP2,A71,Sarampo,A71
+CIAP2,A72,Varicela,A72
+CIAP2,A73,Malária,A73
+CIAP2,A74,Rubéola,A74
+CIAP2,A75,Mononucleose infecciosa,A75
+CIAP2,A76,Outro exantema viral,A76
+CIAP2,A77,Dengue e outras doenças virais NE,A77
+CIAP2,A78,Hanseníase e outras doenças infecciosas NE,A78
+CIAP2,A79,Carcinomatose (localização primária desconhecida),A79
+CIAP2,A80,Lesão traumática/acidente NE,A80
+CIAP2,A81,Politraumatismos/ferimentos múltiplos,A81
+CIAP2,A82,Efeito secundário de lesão traumática,A82
+CIAP2,A84,Intoxicação por medicamento,A84
+CIAP2,A85,Efeito adverso de fármaco dose correta,A85
+CIAP2,A86,Efeito tóxico de substância não medicinal,A86
+CIAP2,A87,Complicações de tratamento médico,A87
+CIAP2,A88,Efeito adverso de fator físico,A88
+CIAP2,A89,Efeito da prótese,A89
+CIAP2,A90,Malformação congênita NE/múltiplas,A90
+CIAP2,A91,Investigação com resultado anormal NE,A91
+CIAP2,A92,Alergia/reação alérgica NE,A92
+CIAP2,A93,Recém nascido prematuro,A93
+CIAP2,A94,"Morbidade perinatal, outra",A94
+CIAP2,A95,Mortalidade perinatal,A95
+CIAP2,A96,Morte,A96
+CIAP2,A97,Sem doença,A97
+CIAP2,A98,Medicina preventiva/manutenção da saúde,A98
+CIAP2,A99,Outras doenças gerais NE,A99
+CIAP2,B02,Gânglio linfático aumentado/doloroso,B02
+CIAP2,B04,Sinais/sintomas sangue,B04
+CIAP2,B25,Medo de VIH/ HIV/SIDA/ AIDS,B25
+CIAP2,B26,Medo de câncer no sangue/linfático,B26
+CIAP2,B27,Medo de outras doenças do sangue /vasos linfáticos,B27
+CIAP2,B28,Limitação funcional/incapacidade,B28
+CIAP2,B29,Outros sinais/ sintomas do sangue/ sistema linfático/ baço NE,B29
+CIAP2,B70,Linfadenite aguda,B70
+CIAP2,B71,Linfadenite crónica NE,B71
+CIAP2,B72,Doença de Hodgkin/linfomas,B72
+CIAP2,B73,Leucemia,B73
+CIAP2,B74,Outra neoplasia maligna no sangue,B74
+CIAP2,B75,Neoplasia benigna NE,B75
+CIAP2,B76,Rotura traumática do baço,B76
+CIAP2,B77,Outras lesões traumáticas do sangue/linfa/baço,B77
+CIAP2,B78,Anemia hemolítica hereditária,B78
+CIAP2,B79,Outra malformação congênita do sangue/linfática,B79
+CIAP2,B80,Anemia por deficiência de ferro,B80
+CIAP2,B81,Anemia perniciosa/deficiência de folatos,B81
+CIAP2,B82,Outras anemias NE,B82
+CIAP2,B83,Púrpura/defeitos de coagulação,B83
+CIAP2,B84,Glóbulos brancos anormais,B84
+CIAP2,B87,Esplenomegalia,B87
+CIAP2,B90,Infecção por VIH/ HIV/SIDA/ AIDS,B90
+CIAP2,B99,Outra doença do sangue/linfáticos/baço,B99
+CIAP2,D01,Dor abdominal generalizada/cólicas,D01
+CIAP2,D02,"Dores abdominais, epigástricas",D02
+CIAP2,D03,Azia/ Queimação,D03
+CIAP2,D04,Dor anal/retal,D04
+CIAP2,D05,Irritação perianal,D05
+CIAP2,D06,Outras dores abdominais localizadas,D06
+CIAP2,D07,Dispepsia/indigestão,D07
+CIAP2,D08,Flatulência /gases/eructações,D08
+CIAP2,D09,Náusea,D09
+CIAP2,D10,Vomito,D10
+CIAP2,D11,Diarreia,D11
+CIAP2,D12,Obstipação,D12
+CIAP2,D13,Icterícia,D13
+CIAP2,D14,Hematêmese/vómito sangue,D14
+CIAP2,D15,Melena,D15
+CIAP2,D16,Hemorragia retal,D16
+CIAP2,D17,Incontinência fecal,D17
+CIAP2,D18,Alterações nas fezes/mov. intestinais,D18
+CIAP2,D19,Sinais/sintomas dos dentes/gengivas,D19
+CIAP2,D20,Sinais/sintomas da boca/língua/lábios,D20
+CIAP2,D21,Problemas de deglutição,D21
+CIAP2,D23,Hepatomegalia,D23
+CIAP2,D24,Massa abdominal NE,D24
+CIAP2,D25,Distensão abdominal,D25
+CIAP2,D26,Medo de câncer no aparelho digestivo,D26
+CIAP2,D27,Medo de outras doenças aparelho digestivo,D27
+CIAP2,D28,Limitação funcional/incapacidade,D28
+CIAP2,D29,Outros sinais/sintomas digestivos,D29
+CIAP2,D70,Infecção gastrointestinal,D70
+CIAP2,D71,Caxumba/parotidite epidêmica,D71
+CIAP2,D72,Hepatite viral,D72
+CIAP2,D73,"Gastroenterite, presumível infecção",D73
+CIAP2,D74,Neoplasia maligna do estômago,D74
+CIAP2,D75,Neoplasia maligna do cólon/reto,D75
+CIAP2,D76,Neoplasia maligna do pâncreas,D76
+CIAP2,D77,Neoplasia maligna do aparelho digestivo NE,D77
+CIAP2,D78,Neoplasia benigna do aparelho digestivo/incerta,D78
+CIAP2,D79,Corpo estranho no aparelho digestivo,D79
+CIAP2,D80,Outras lesões traumáticas,D80
+CIAP2,D81,Malformações congênitas do aparelho digestivo,D81
+CIAP2,D82,Doença dos dentes/gengivas,D82
+CIAP2,D83,Doença da boca/língua/lábios,D83
+CIAP2,D84,Doença do esôfago,D84
+CIAP2,D85,Úlcera do duodeno,D85
+CIAP2,D86,"Úlcera péptica, outra",D86
+CIAP2,D87,Alterações funcionais estômago,D87
+CIAP2,D88,Apendicite,D88
+CIAP2,D89,Hérnia inguinal,D89
+CIAP2,D90,Hérnia de hiato /diafragmática,D90
+CIAP2,D91,"Hérnia abdominal, outras",D91
+CIAP2,D92,Doença diverticular intestinal,D92
+CIAP2,D93,Síndrome do cólon irritável,D93
+CIAP2,D94,Enterite crónica/colite ulcerosa,D94
+CIAP2,D95,Fissura anal / abcesso perianal,D95
+CIAP2,D96,Lombrigas /outros parasitas,D96
+CIAP2,D97,Doenças do fígado /NE,D97
+CIAP2,D98,"Colecistite, colelitiase",D98
+CIAP2,D99,Outra doença do aparelho digestivo,D99
+CIAP2,F01,Dor no olho,F01
+CIAP2,F02,Olho vermelho,F02
+CIAP2,F03,Secreção ocular,F03
+CIAP2,F04,Moscas volantes/pontos luminosos/escotomas/ manchas,F04
+CIAP2,F05,Outras perturbações visuais,F05
+CIAP2,F13,Sensações oculares anormais,F13
+CIAP2,F14,Movimentos oculares anormais,F14
+CIAP2,F15,Aparência anormal nos olhos,F15
+CIAP2,F16,Sinais/sintomas das pálpebras,F16
+CIAP2,F17,Sinais/sintomas relacionados a óculos,F17
+CIAP2,F18,Sinais/sintomas relacionados a lentes de contato,F18
+CIAP2,F27,Medo de doença ocular,F27
+CIAP2,F28,Limitação funcional/incapacidade,F28
+CIAP2,F29,Outros sinais/sintomas oculares,F29
+CIAP2,F70,Conjuntivite infecciosa,F70
+CIAP2,F71,Conjuntivite alérgica,F71
+CIAP2,F72,Blefarite/hordéolo/calázio,F72
+CIAP2,F73,Outras infecções/inflamações oculares,F73
+CIAP2,F74,Neoplasia do olho/anexos,F74
+CIAP2,F75,Contusão/hemorragia ocular,F75
+CIAP2,F76,Corpo estranho ocular,F76
+CIAP2,F79,Outras lesões traumáticas oculares,F79
+CIAP2,F80,Obstrução canal lacrimal da criança,F80
+CIAP2,F81,Outras malformações congênitas do olho,F81
+CIAP2,F82,Descolamento da retina,F82
+CIAP2,F83,Retinopatia,F83
+CIAP2,F84,Degeneração macular,F84
+CIAP2,F85,Ulcera da córnea,F85
+CIAP2,F86,Tracoma,F86
+CIAP2,F91,Erro de refração,F91
+CIAP2,F92,Catarata,F92
+CIAP2,F93,Glaucoma,F93
+CIAP2,F94,Cegueira,F94
+CIAP2,F95,Estrabismo,F95
+CIAP2,F99,Outra doenças oculares/anexos,F99
+CIAP2,H01,Dor de ouvidos,H01
+CIAP2,H02,Problemas de audição,H02
+CIAP2,H03,"Acufeno, zumbidos, ruído, assobios",H03
+CIAP2,H04,Secreção no ouvido,H04
+CIAP2,H05,Hemorragia no ouvido,H05
+CIAP2,H13,Sensação de ouvido tapado,H13
+CIAP2,H15,Preocupação com a aparência das orelhas,H15
+CIAP2,H27,Medo de doença do ouvido,H27
+CIAP2,H28,Limitação funcional/incapacidade,H28
+CIAP2,H29,Outros sinais/sintomas ouvido,H29
+CIAP2,H70,Otite externa,H70
+CIAP2,H71,Otite media aguda/miringite,H71
+CIAP2,H72,Otite média serosa,H72
+CIAP2,H73,Infecção da Trompa de Eustáquio,H73
+CIAP2,H74,Otite media crónica,H74
+CIAP2,H75,Neoplasia do ouvido,H75
+CIAP2,H76,Corpo estranho do ouvido,H76
+CIAP2,H77,Perfuração do tímpano,H77
+CIAP2,H78,Traumatismo superficial do ouvido,H78
+CIAP2,H79,Outros traumatismos do ouvido,H79
+CIAP2,H80,Malformações congênitas do ouvido,H80
+CIAP2,H81,Cerúmen no ouvido em excesso,H81
+CIAP2,H82,Síndrome vertiginosa,H82
+CIAP2,H83,Otoesclerose,H83
+CIAP2,H84,Presbiacusia,H84
+CIAP2,H85,Lesão acústica,H85
+CIAP2,H86,Surdez,H86
+CIAP2,H99,Outra doença do ouvido/mastóide,H99
+CIAP2,K01,Dor atribuída ao coração,K01
+CIAP2,K02,Sensação de pressão/aperto atribuída ao coração,K02
+CIAP2,K03,Dores atribuídas ao aparelho circulatório NE,K03
+CIAP2,K04,Palpitações/percepção dos batimentos cardíacos,K04
+CIAP2,K05,Outras irregularidades dos batimentos cardíacos,K05
+CIAP2,K06,Veias proeminentes,K06
+CIAP2,K07,Tornozelos inchados/edema,K07
+CIAP2,K22,Fator de risco para doença cardiovascular,K22
+CIAP2,K24,Medo de doença cardíaca,K24
+CIAP2,K25,Medo de hipertensão,K25
+CIAP2,K27,Medo de outra doença cardiovascular,K27
+CIAP2,K28,Limitação funcional/incapacidade,K28
+CIAP2,K29,Outros sinais/sintomas cardiovasculares,K29
+CIAP2,K70,Doença infecciosa do aparelho circulatório,K70
+CIAP2,K71,Febre reumática/cardiopatia,K71
+CIAP2,K72,Neoplasia do aparelho circulatório,K72
+CIAP2,K73,Malformações congênitas do aparelho circulatório,K73
+CIAP2,K74,Doença cardíaca isquémica com angina,K74
+CIAP2,K75,Infarto ou Enfarte agudo miocárdio,K75
+CIAP2,K76,Doença cardíaca isquémica sem angina,K76
+CIAP2,K77,Insuficiência cardíaca,K77
+CIAP2,K78,Fibrilação/flutter auricular/ atrial,K78
+CIAP2,K79,Taquicardia Paroxística,K79
+CIAP2,K80,Arritmia cardíaca NE,K80
+CIAP2,K81,Sopro cardíaco/arterial NE,K81
+CIAP2,K82,Doença cardiopulmonar,K82
+CIAP2,K83,Doença valvular cardíaca NE,K83
+CIAP2,K84,Outras doenças cardíacas,K84
+CIAP2,K85,Pressão arterial elevada,K85
+CIAP2,K86,Hipertensão sem complicações,K86
+CIAP2,K87,Hipertensão com complicações,K87
+CIAP2,K88,Hipotensão postural,K88
+CIAP2,K89,Isquêmia/ acidente cerebral transitória(o),K89
+CIAP2,K90,Trombose/acidente vascular cerebral,K90
+CIAP2,K91,Doença vascular cerebral,K91
+CIAP2,K92,Aterosclerose/doença vascular periférica,K92
+CIAP2,K93,Embolia pulmonar,K93
+CIAP2,K94,Flebite/tromboflebite,K94
+CIAP2,K95,Veias varicosas da perna,K95
+CIAP2,K96,Hemorróidas,K96
+CIAP2,K99,Outras doenças do aparelho circulatório,K99
+CIAP2,L01,Sinais/sintomas do pescoço,L01
+CIAP2,L02,Sinais/sintomas da região dorsal,L02
+CIAP2,L03,Sinais/sintomas da região lombar,L03
+CIAP2,L04,Sinais/sintomas do tórax,L04
+CIAP2,L05,Sinais/sintomas da axila,L05
+CIAP2,L07,Sinais/sintomas da mandíbula,L07
+CIAP2,L08,Sinais/sintomas dos ombros,L08
+CIAP2,L09,Sinais/sintomas dos braços,L09
+CIAP2,L10,Sinais/sintomas dos cotovelos,L10
+CIAP2,L11,Sinais/sintomas dos punhos,L11
+CIAP2,L12,Sinais/sintomas das mãos e dedos,L12
+CIAP2,L13,Sinais/sintomas do quadril,L13
+CIAP2,L14,Sinais/sintomas da coxa/perna,L14
+CIAP2,L15,Sinais/sintomas do joelho,L15
+CIAP2,L16,Sinais/sintomas do tornozelo,L16
+CIAP2,L17,Sinais/sintomas do pé/dedos pé,L17
+CIAP2,L18,Dores musculares,L18
+CIAP2,L19,Sinais/sintomas musculares NE,L19
+CIAP2,L20,Sinais/sintomas das articulações NE,L20
+CIAP2,L26,Medo de câncer no aparelho músculo-esquelético,L26
+CIAP2,L27,"Medo de doença no aparelho músculo-esquelético, outro",L27
+CIAP2,L28,Limitação funcional/incapacidade,L28
+CIAP2,L29,Outros sinais/sintomas do aparelho músculo-esquelético,L29
+CIAP2,L70,Infecções do aparelho músculo-esquelético,L70
+CIAP2,L71,Neoplasia maligna do aparelho músculo-esquelético,L71
+CIAP2,L72,Fratura: rádio/cúbito,L72
+CIAP2,L73,Fratura: tíbia/perônio/ fíbula,L73
+CIAP2,L74,Fratura: osso da mão/pé,L74
+CIAP2,L75,Fratura: fémur,L75
+CIAP2,L76,Outras fraturas,L76
+CIAP2,L77,Entorses e distensões do tornozelo,L77
+CIAP2,L78,Entorses e distensões do joelho,L78
+CIAP2,L79,Entorses e distensões das articulações NE,L79
+CIAP2,L80,Luxação/subluxação,L80
+CIAP2,L81,Traumatismos do aparelho musculoesquelético NE,L81
+CIAP2,L82,Malformações congênitas do aparelho músculo-esquelético,L82
+CIAP2,L83,Doenças ou síndromes da coluna cervical,L83
+CIAP2,L84,Doenças ou síndromes da coluna sem irradiação de dor,L84
+CIAP2,L85,Deformação adquirida da coluna,L85
+CIAP2,L86,Síndrome vertebral com irradiação dor,L86
+CIAP2,L87,Bursite/tendinite/sinovite NE,L87
+CIAP2,L88,Artrite reumatóide/seropositiva,L88
+CIAP2,L89,Osteoartrose do quadril,L89
+CIAP2,L90,Osteoartrose do joelho,L90
+CIAP2,L91,Outras osteoartroses,L91
+CIAP2,L92,Síndrome do ombro doloroso,L92
+CIAP2,L93,Cotovelo de tenista,L93
+CIAP2,L94,Osteocondrose,L94
+CIAP2,L95,Osteoporose,L95
+CIAP2,L96,Lesão interna aguda do joelho,L96
+CIAP2,L97,Neoplasia benigna/incertas,L97
+CIAP2,L98,Malformação adquirida de um membro,L98
+CIAP2,L99,Outra doença do aparelho músculo-esquelético,L99
+CIAP2,N01,Cefaléia,N01
+CIAP2,N03,Dores da face,N03
+CIAP2,N04,Síndrome das pernas inquietas,N04
+CIAP2,N05,Formigamento/ parestesia nos dedos das mãos/pés,N05
+CIAP2,N06,Outras alterações da sensibilidade,N06
+CIAP2,N07,Convulsões/ataques,N07
+CIAP2,N08,Movimentos involuntários anormais,N08
+CIAP2,N16,Alterações do olfato/gosto,N16
+CIAP2,N17,Vertigens/tonturas,N17
+CIAP2,N18,Paralisia/fraqueza,N18
+CIAP2,N19,Perturbações da fala,N19
+CIAP2,N26,Medo de câncer do sistema neurológico,N26
+CIAP2,N27,Medo de outras doenças neurológicas,N27
+CIAP2,N28,Limitação funcional/incapacidade,N28
+CIAP2,N29,"Sinais/sintomas do sistema neurológico, outros",N29
+CIAP2,N70,Poliomielite,N70
+CIAP2,N71,Meningite/encefalite,N71
+CIAP2,N72,Tétano,N72
+CIAP2,N73,Outra infecção neurológica,N73
+CIAP2,N74,Neoplasia maligna do sistema neurológico,N74
+CIAP2,N75,Neoplasia benigna do sistema neurológico,N75
+CIAP2,N76,Neoplasia do sistema neurológico de natureza incerta,N76
+CIAP2,N79,Concussão,N79
+CIAP2,N80,Outras lesões cranianas,N80
+CIAP2,N81,Outra lesão do sistema neurológico,N81
+CIAP2,N85,Malformações congênitas,N85
+CIAP2,N86,Esclerose múltipla,N86
+CIAP2,N87,Parkinsonismo,N87
+CIAP2,N88,Epilepsia,N88
+CIAP2,N89,Enxaqueca,N89
+CIAP2,N90,Cefaléia de cluster,N90
+CIAP2,N91,Paralisia facial/paralisia de Bell,N91
+CIAP2,N92,Nevralgia do trigémio,N92
+CIAP2,N93,Síndrome do túnel do carpo/ Síndrome do canal cárpico,N93
+CIAP2,N94,Neurite/ Nevrite/neuropatia periférica,N94
+CIAP2,N95,Cefaléia tensional,N95
+CIAP2,N99,Outras doenças do sistema neurológico,N99
+CIAP2,P01,Sensação de ansiedade/nervosismo/tensão,P01
+CIAP2,P02,Reação aguda ao estresse,P02
+CIAP2,P03,Tristeza/ Sensação de depressão,P03
+CIAP2,P04,Sentir/comportar-se de forma irritável/zangada,P04
+CIAP2,P05,Sensação/comportamento senil,P05
+CIAP2,P06,Perturbação do sono,P06
+CIAP2,P07,Diminuição do desejo sexual,P07
+CIAP2,P08,Diminuição da satisfação sexual,P08
+CIAP2,P09,Preocupação com a preferência sexual,P09
+CIAP2,P10,Gaguejar/balbuciar/tiques,P10
+CIAP2,P11,Problemas de alimentação da criança,P11
+CIAP2,P12,Molhar a cama/enurese,P12
+CIAP2,P13,Encoprese/outros problemas de incontinência fecal,P13
+CIAP2,P15,Abuso crônico de álcool,P15
+CIAP2,P16,Abuso agudo de álcool,P16
+CIAP2,P17,Abuso do tabaco,P17
+CIAP2,P18,Abuso de medicação,P18
+CIAP2,P19,Abuso de drogas,P19
+CIAP2,P20,Alterações da memória,P20
+CIAP2,P22,Sinais/sintomas relacionados ao comportamento da criança,P22
+CIAP2,P23,Sinais/sintomas relacionados ao comportamento do adolescente,P23
+CIAP2,P24,Dificuldades especificas de aprendizagem,P24
+CIAP2,P25,Problemas da fase de vida de adulto,P25
+CIAP2,P27,Medo de perturbações mentais,P27
+CIAP2,P28,Limitação funcional/incapacidade,P28
+CIAP2,P29,"Sinais/sintomas psicológicos, outros",P29
+CIAP2,P70,Demência,P70
+CIAP2,P71,Outras psicoses orgânicas NE,P71
+CIAP2,P72,Esquizofrenia,P72
+CIAP2,P73,Psicose afetiva,P73
+CIAP2,P74,Distúrbio ansioso/estado de ansiedade,P74
+CIAP2,P75,Somatização,P75
+CIAP2,P76,Perturbações depressivas,P76
+CIAP2,P77,Suicídio/tentativa de suicídio,P77
+CIAP2,P78,Neurastenia,P78
+CIAP2,P79,Fobia/perturbação compulsiva,P79
+CIAP2,P80,Perturbações de personalidade,P80
+CIAP2,P81,Perturbação hipercinética,P81
+CIAP2,P82,Estresse pós traumático,P82
+CIAP2,P85,Retardo/ Atraso mental,P85
+CIAP2,P86,"Anorexia nervosa, bulimia",P86
+CIAP2,P98,Outras psicoses NE,P98
+CIAP2,P99,Outras perturbações psicológicas,P99
+CIAP2,R01,Dor atribuída ao aparelho respiratório,R01
+CIAP2,R02,"Dificuldade respiratória, dispneia",R02
+CIAP2,R03,Respiração ruidosa,R03
+CIAP2,R04,Outros problemas respiratórios,R04
+CIAP2,R05,Tosse,R05
+CIAP2,R06,Hemorragia nasal/epistaxe,R06
+CIAP2,R07,Espirro/congestão nasal,R07
+CIAP2,R08,Outros sinais/sintomas nasais,R08
+CIAP2,R09,Sinais/sintomas dos seios paranasais,R09
+CIAP2,R21,Sinais/sintomas da garganta,R21
+CIAP2,R23,Sinais/sintomas da voz,R23
+CIAP2,R24,Hemoptise,R24
+CIAP2,R25,Expectoração/mucosidade anormal,R25
+CIAP2,R26,Medo de câncer do aparelho respiratório,R26
+CIAP2,R27,Medo de outras doenças respiratórias,R27
+CIAP2,R28,Limitação funcional/incapacidade,R28
+CIAP2,R29,"Sinais/sintomas do aparelho respiratório, outros",R29
+CIAP2,R71,Tosse convulsa/ pertussis,R71
+CIAP2,R72,Infecção estreptocócica da orofaringe,R72
+CIAP2,R73,Abcesso/furúnculo no nariz,R73
+CIAP2,R74,Infecção aguda do aparelho respiratório superior (IVAS),R74
+CIAP2,R75,Sinusite crónica/aguda,R75
+CIAP2,R76,Amigdalite aguda,R76
+CIAP2,R77,Laringite/traqueíte aguda,R77
+CIAP2,R78,Bronquite/bronquiolite aguda,R78
+CIAP2,R79,Bronquite crônica,R79
+CIAP2,R80,Gripe,R80
+CIAP2,R81,Pneumonia,R81
+CIAP2,R82,Pleurite/derrame pleural,R82
+CIAP2,R83,Outra infecção respiratória,R83
+CIAP2,R84,Neoplasia maligna dos brônquios/pulmão,R84
+CIAP2,R85,Outra neoplasia respiratória maligna,R85
+CIAP2,R86,Neoplasia benigna respiratória,R86
+CIAP2,R87,Corpo estranho nariz/laringe/brônquios,R87
+CIAP2,R88,Outra lesão respiratória,R88
+CIAP2,R89,Malformação congénita do aparelho respiratório,R89
+CIAP2,R90,Hipertrofia das amígdalas/adenóides,R90
+CIAP2,R92,Neoplasia respiratória NE,R92
+CIAP2,R95,Doença pulmonar obstrutiva crónica,R95
+CIAP2,R96,Asma,R96
+CIAP2,R97,Rinite alérgica,R97
+CIAP2,R98,Síndrome de hiperventilação,R98
+CIAP2,R99,Outras doenças respiratórias,R99
+CIAP2,S01,Dor/sensibilidade dolorosa da pele,S01
+CIAP2,S02,Prurido,S02
+CIAP2,S03,Verrugas,S03
+CIAP2,S04,Tumor/inchaço localizado,S04
+CIAP2,S05,Tumores/inchaços generalizados,S05
+CIAP2,S06,Erupção cutânea localizada,S06
+CIAP2,S07,Erupção cutânea generalizada,S07
+CIAP2,S08,Alterações da cor da pele,S08
+CIAP2,S09,Infecção dos dedos das mãos/pés,S09
+CIAP2,S10,Furúnculo/carbúnculo,S10
+CIAP2,S11,Infecção pós-traumática da pele,S11
+CIAP2,S12,Picada ou mordedura de inseto,S12
+CIAP2,S13,Mordedura animal/humana,S13
+CIAP2,S14,Queimadura/escaldão,S14
+CIAP2,S15,Corpo estranho na pele,S15
+CIAP2,S16,Traumatismo/contusão,S16
+CIAP2,S17,Abrasão/arranhão/bolhas,S17
+CIAP2,S18,Laceração/corte,S18
+CIAP2,S19,Outra lesão cutânea,S19
+CIAP2,S20,Calos/calosidades,S20
+CIAP2,S21,Sinais/sintomas da textura da pele,S21
+CIAP2,S22,Sinais/sintomas das unhas,S22
+CIAP2,S23,Queda de cabelo/calvície,S23
+CIAP2,S24,Sinais/sintomas do cabelo/couro cabeludo,S24
+CIAP2,S26,Medo de câncer de pele,S26
+CIAP2,S27,Medo de outra doença da pele,S27
+CIAP2,S28,Limitação funcional/incapacidade,S28
+CIAP2,S29,"Sinais/sintomas da pele, outros",S29
+CIAP2,S70,Herpes zoster,S70
+CIAP2,S71,Herpes simples,S71
+CIAP2,S72,Escabiose/outras acaríases,S72
+CIAP2,S73,Pediculose/outras infecções da pele,S73
+CIAP2,S74,Dermatofitose,S74
+CIAP2,S75,Monilíase oral/candidíase na pele,S75
+CIAP2,S76,Outras infecções da pele,S76
+CIAP2,S77,Neoplasias malignas da pele,S77
+CIAP2,S78,Lipoma,S78
+CIAP2,S79,Neoplasia cutânea benigna/incerta,S79
+CIAP2,S80,Ceratose/ Queratose solar/queimadura solar,S80
+CIAP2,S81,Hemangioma/linfangioma,S81
+CIAP2,S82,Nevos/sinais da pele,S82
+CIAP2,S83,"Lesões da pele congênitas, outras",S83
+CIAP2,S84,Impetigo,S84
+CIAP2,S85,Cisto pilonidal/fistula,S85
+CIAP2,S86,Dermatite seborreica,S86
+CIAP2,S87,Dermatite/eczema atópico,S87
+CIAP2,S88,Dermatite de contato/alérgica,S88
+CIAP2,S89,Dermatite das fraldas,S89
+CIAP2,S90,Pitiríase rosada,S90
+CIAP2,S91,Psoríase,S91
+CIAP2,S92,Doença das glândulas sudoríparas,S92
+CIAP2,S93,Cisto sebáceo,S93
+CIAP2,S94,Unha encravada,S94
+CIAP2,S95,Molusco contagioso,S95
+CIAP2,S96,Acne,S96
+CIAP2,S97,Úlcera crónica da pele,S97
+CIAP2,S98,Urticária,S98
+CIAP2,S99,Outras doenças da pele,S99
+CIAP2,T01,Sede excessiva,T01
+CIAP2,T02,Apetite excessivo,T02
+CIAP2,T03,Perda de apetite,T03
+CIAP2,T04,Problemas alimentares de lactente/criança,T04
+CIAP2,T05,Problemas alimentares do adulto,T05
+CIAP2,T07,Aumento de peso,T07
+CIAP2,T08,Perda de peso,T08
+CIAP2,T10,Atraso do crescimento,T10
+CIAP2,T11,Desidratação,T11
+CIAP2,T26,Medo de câncer do sistema endócrino,T26
+CIAP2,T27,Medo de outra doença endócrina/metabólica,T27
+CIAP2,T28,Limitação funcional/incapacidade,T28
+CIAP2,T29,"Sinais/sintomas endocrinológicos/metabolicos/nutricionais, outros",T29
+CIAP2,T70,Infecção endócrina,T70
+CIAP2,T71,Neoplasia maligna da tiróide,T71
+CIAP2,T72,Neoplasia benigna da tiróide,T72
+CIAP2,T73,Outra neoplasia endócrina NE,T73
+CIAP2,T78,Cisto do canal tiroglosso,T78
+CIAP2,T80,Malformação congénita endócrina/metabólica,T80
+CIAP2,T81,Bócio,T81
+CIAP2,T82,Obesidade,T82
+CIAP2,T83,Excesso de peso,T83
+CIAP2,T85,Hipertiroidismo/tireotoxicose,T85
+CIAP2,T86,Hipotiroidismo/mixedema,T86
+CIAP2,T87,Hipoglicemia,T87
+CIAP2,T89,Diabetes insulino-dependente,T89
+CIAP2,T90,Diabetes não insulino-dependente,T90
+CIAP2,T91,Deficiência vitamínica/nutricional,T91
+CIAP2,T92,Gota,T92
+CIAP2,T93,Alteração no metabolismo dos lípidos,T93
+CIAP2,T99,Outras doenças endocrinológica/metabólica/nutricionais,T99
+CIAP2,U01,Disúria/micção dolorosa,U01
+CIAP2,U02,Micção frequente/urgência urinária/ polaciúria,U02
+CIAP2,U04,Incontinência urinária,U04
+CIAP2,U05,Outros problemas com a micção,U05
+CIAP2,U06,Hematúria,U06
+CIAP2,U07,Outros sinais/sintomas urinários,U07
+CIAP2,U08,Retenção urinária,U08
+CIAP2,U13,"Sinais/sintomas da bexiga, outros",U13
+CIAP2,U14,Sinais/sintomas dos rins,U14
+CIAP2,U26,Medo de câncer no aparelho urinário,U26
+CIAP2,U27,Medo de outra doença urinária,U27
+CIAP2,U28,Limitação funcional/incapacidade,U28
+CIAP2,U29,"Sinais/sintomas aparelho urinário, outros",U29
+CIAP2,U70,Pielonefrite,U70
+CIAP2,U71,Cistite/outra infecção urinária,U71
+CIAP2,U72,Uretrite,U72
+CIAP2,U75,Neoplasia maligna do rim,U75
+CIAP2,U76,Neoplasia benigna do rim,U76
+CIAP2,U77,"Neoplasia maligna do aparelho urinário, outra",U77
+CIAP2,U78,Neoplasia benigna do aparelho urinário,U78
+CIAP2,U79,Neoplasia do aparelho urinário NE,U79
+CIAP2,U80,Lesões traumáticas do aparelho urinário,U80
+CIAP2,U85,Malformação congénita do aparelho urinário,U85
+CIAP2,U88,Glomerulonefrite/ sindrome nefrótica,U88
+CIAP2,U90,Albuminúria/proteinúria ortostática,U90
+CIAP2,U95,Cálculo urinário,U95
+CIAP2,U98,Análise de urina anormal NE,U98
+CIAP2,U99,Outras doenças urinárias,U99
+CIAP2,W01,Questão sobre gravidez,W01
+CIAP2,W02,Medo de estar grávida,W02
+CIAP2,W03,Hemorragia antes do parto,W03
+CIAP2,W05,Vómitos/náuseas durante a gravidez,W05
+CIAP2,W10,Contracepção pós-coital,W10
+CIAP2,W11,Contracepção oral,W11
+CIAP2,W12,Contracepção intra-uterina/ Dispositivo Intrauterino/ DIU,W12
+CIAP2,W13,Esterilização,W13
+CIAP2,W14,Contracepção/outros,W14
+CIAP2,W15,Infertilidade/subfertildade,W15
+CIAP2,W17,Hemorragia pós-parto,W17
+CIAP2,W18,Sinais/sintomas pós-parto,W18
+CIAP2,W19,Sinais/sintomas da mama/lactação,W19
+CIAP2,W21,Preocupação com a imagem corporal na gravidez,W21
+CIAP2,W27,Medo de complicações na gravidez,W27
+CIAP2,W28,Limitação funcional/incapacidade,W28
+CIAP2,W29,"Sinais/sintomas da gravidez, outros",W29
+CIAP2,W70,Sepsis/infecção puerperal,W70
+CIAP2,W71,Infecções que complicam a gravidez,W71
+CIAP2,W72,Neoplasia maligna relacionada com gravidez,W72
+CIAP2,W73,Neoplasia benigna/incerta relacionada com a gravidez,W73
+CIAP2,W75,Lesões traumáticas que complicam a gravidez,W75
+CIAP2,W76,Malformação congénita que complica a gravidez,W76
+CIAP2,W78,Gravidez,W78
+CIAP2,W79,Gravidez não desejada,W79
+CIAP2,W80,Gravidez ectópica,W80
+CIAP2,W81,Toxemia gravídica/ DHEG,W81
+CIAP2,W82,Aborto espontâneo,W82
+CIAP2,W83,Aborto provocado,W83
+CIAP2,W84,Gravidez de alto risco,W84
+CIAP2,W85,Diabetes gestacional,W85
+CIAP2,W90,Parto sem complicações de nascido vivo,W90
+CIAP2,W91,Parto sem complicações de natimorto,W91
+CIAP2,W92,Parto com complicações de nascido vivo,W92
+CIAP2,W93,Parto com complicações de natimorto,W93
+CIAP2,W94,Mastite puerperal,W94
+CIAP2,W95,Outros problemas da mama durante gravidez/puerpério,W95
+CIAP2,W96,Outras complicações do puerpério,W96
+CIAP2,W99,Outros problemas da gravidez/parto,W99
+CIAP2,X01,Dor genital,X01
+CIAP2,X02,Dores menstruais,X02
+CIAP2,X03,Dores intermenstruais,X03
+CIAP2,X04,Relação sexual dolorosa na mulher,X04
+CIAP2,X05,Menstruação escassa/ausente,X05
+CIAP2,X06,Menstruação excessiva,X06
+CIAP2,X07,Menstruação irregular/frequente,X07
+CIAP2,X08,Hemorragia intermenstrual,X08
+CIAP2,X09,Sinais/sintomas pré-menstruais,X09
+CIAP2,X10,Desejo de alterar a data menstruação,X10
+CIAP2,X11,Sinais/sintomas da menopausa/ climatério,X11
+CIAP2,X12,Hemorragia pós-menopausa,X12
+CIAP2,X13,Hemorragia pós-coital,X13
+CIAP2,X14,Secreção vaginal,X14
+CIAP2,X15,Sinais/sintomas da vagina,X15
+CIAP2,X16,Sinais/sintomas da vulva,X16
+CIAP2,X17,Sinais/sintomas da pélvis feminina,X17
+CIAP2,X18,Dor na mama feminina,X18
+CIAP2,X19,Tumor ou nódulo na mama feminina,X19
+CIAP2,X20,Sinais/sintomas do mamilo da mulher,X20
+CIAP2,X21,"Sinais/sintomas da mama feminina, outros",X21
+CIAP2,X22,Preocupação com a aparência da mama feminina,X22
+CIAP2,X23,Medo de doença de transmissão sexual,X23
+CIAP2,X24,Medo de disfunção sexual,X24
+CIAP2,X25,Medo de câncer genital,X25
+CIAP2,X26,Medo de câncer na mama,X26
+CIAP2,X27,Medo de outra doença genital/mama,X27
+CIAP2,X28,Limitação funcional/incapacidade,X28
+CIAP2,X29,"Sinais/sintomas do aparelho genital feminino, outra",X29
+CIAP2,X70,Sífilis feminina,X70
+CIAP2,X71,Gonorréia feminina,X71
+CIAP2,X72,Candidíase genital feminina,X72
+CIAP2,X73,Tricomoníase genital feminina,X73
+CIAP2,X74,Doença inflamatória pélvica,X74
+CIAP2,X75,Neoplasia maligna do colo,X75
+CIAP2,X76,Neoplasia maligna da mama feminina,X76
+CIAP2,X77,"Neoplasia maligna genital feminina, outra",X77
+CIAP2,X78,Fibromioma uterino,X78
+CIAP2,X79,Neoplasia benigna da mama feminina/ fibroadenoma,X79
+CIAP2,X80,Neoplasia benigna genital,X80
+CIAP2,X81,"Neoplasia genital feminina, outra/NE",X81
+CIAP2,X82,Lesão traumática genital feminina,X82
+CIAP2,X83,Malformações congênitas genitais,X83
+CIAP2,X84,Vaginite/vulvite NE,X84
+CIAP2,X85,Doença do colo NE,X85
+CIAP2,X86,Esfregaço de Papanicolau/colpocitologia oncótica anormal,X86
+CIAP2,X87,Prolapso utero-vaginal,X87
+CIAP2,X88,Doença fibrocística da mama,X88
+CIAP2,X89,Síndrome da tensão pré-menstrual,X89
+CIAP2,X90,Herpes genital feminino,X90
+CIAP2,X91,Condiloma acuminado feminino,X91
+CIAP2,X92,Infecção por clamídia,X92
+CIAP2,X99,"Doença genital feminina, outra",X99
+CIAP2,Y01,Dor no pênis,Y01
+CIAP2,Y02,Dor no escroto/testículos,Y02
+CIAP2,Y03,Secreção uretral,Y03
+CIAP2,Y04,"Sinais/sintomas do pênis, outros",Y04
+CIAP2,Y05,"Sinais/sintomas do escroto/testículos, outros",Y05
+CIAP2,Y06,Sinais/sintomas da próstata,Y06
+CIAP2,Y07,Impotência NE,Y07
+CIAP2,Y08,"Sinais/sintomas da função sexual masculina, outros",Y08
+CIAP2,Y10,Infertilidade/subfertildade masculina,Y10
+CIAP2,Y13,Esterilização masculina,Y13
+CIAP2,Y14,"Planejamento familiar, outros",Y14
+CIAP2,Y16,Sinais/sintomas da mama masculina,Y16
+CIAP2,Y24,Medo de disfunção sexual masculina,Y24
+CIAP2,Y25,Medo de doença sexualmente transmissível,Y25
+CIAP2,Y26,Medo de câncer genital masculino,Y26
+CIAP2,Y27,"Medo de doença genital masculina, outra",Y27
+CIAP2,Y28,Limitação funcional/incapacidade,Y28
+CIAP2,Y29,"Sinais/sintomas, outros",Y29
+CIAP2,Y70,Sífilis masculina,Y70
+CIAP2,Y71,Gonorréia masculina,Y71
+CIAP2,Y72,Herpes genital,Y72
+CIAP2,Y73,Prostatite/vesiculite seminal,Y73
+CIAP2,Y74,Orquite/epididimite,Y74
+CIAP2,Y75,Balanite/ Balanopostite,Y75
+CIAP2,Y76,Condiloma acuminado,Y76
+CIAP2,Y77,Neoplasia maligna da próstata,Y77
+CIAP2,Y78,"Neoplasia maligna genital masculina, outra",Y78
+CIAP2,Y79,Neoplasia benigna genital masculina NE,Y79
+CIAP2,Y80,"Traumatismo genital masculino, outro",Y80
+CIAP2,Y81,Fimose/prepúcio redundante,Y81
+CIAP2,Y82,Hipospádias,Y82
+CIAP2,Y83,Testículo não descido/ Criptorquidia/ Testículo ectópico,Y83
+CIAP2,Y84,"Malformação genital congénita masculina, outra",Y84
+CIAP2,Y85,Hipertrofia benigna da próstata/ hiperplasia prostática benigna,Y85
+CIAP2,Y86,Hidrocele,Y86
+CIAP2,Y99,"Doença genital masculina, outra",Y99
+CIAP2,Z01,Pobreza/problemas econômicos,Z01
+CIAP2,Z02,Problemas relacionados a água/alimentação,Z02
+CIAP2,Z03,Problemas de habitação/vizinhança,Z03
+CIAP2,Z04,Problema socio-cultural,Z04
+CIAP2,Z05,Problemas com condições de trabalho,Z05
+CIAP2,Z06,Problemas de desemprego,Z06
+CIAP2,Z07,Problemas relacionados com educação,Z07
+CIAP2,Z08,Problema relacionado com sistema de segurança social,Z08
+CIAP2,Z09,Problema de ordem legal,Z09
+CIAP2,Z10,Problema relacionado com sistema de saúde,Z10
+CIAP2,Z11,Problema relacionado com estar doente,Z11
+CIAP2,Z12,Problema de relacionamento com parceiro/ conjugal,Z12
+CIAP2,Z13,Problema comportamental do parceiro/  companheiro,Z13
+CIAP2,Z14,Problema por doença do parceiro/ companheiro,Z14
+CIAP2,Z15,Perda ou falecimento do parceiro/ companheiro,Z15
+CIAP2,Z16,Problema de relacionamento com criança,Z16
+CIAP2,Z18,Problema com criança doente,Z18
+CIAP2,Z19,Perda ou falecimento de criança,Z19
+CIAP2,Z20,Problema de relacionamento com familiares,Z20
+CIAP2,Z21,Problema comportamental de familiar,Z21
+CIAP2,Z22,Problema por doença familiar,Z22
+CIAP2,Z23,Perda/falecimento de familiar,Z23
+CIAP2,Z24,Problema de relacionamento com amigos,Z24
+CIAP2,Z25,Ato ou acontecimento violento,Z25
+CIAP2,Z27,Medo de problema social,Z27
+CIAP2,Z28,Limitação funcional/incapacidade,Z28
+CIAP2,Z29,Problema social NE,Z29

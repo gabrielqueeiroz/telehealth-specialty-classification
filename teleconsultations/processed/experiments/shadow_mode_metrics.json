@@ -1,0 +1,33 @@
+{
+  "n_samples": 1580,
+  "n_classes": 19,
+  "n_features_ciap": 30,
+  "n_features_text": 14412,
+  "feature_mode": "text+ciap",
+  "threshold": 0.35,
+  "low_confidence_threshold": 0.25,
+  "top_k": 3,
+  "accuracy": 0.740506329113924,
+  "top3_accuracy": 0.8607594936708861,
+  "cohen_kappa": 0.6998111655603054,
+  "brier_score": 0.4696232067510549,
+  "macro_f1": 0.4799937270793333,
+  "weighted_f1": 0.7108956751982413,
+  "critical_recall_macro": 0.4166666666666667,
+  "critical_classes_evaluated": [
+    "Cardiologia",
+    "Neurologia"
+  ],
+  "fallback_count": 108,
+  "fallback_rate": 0.34177215189873417,
+  "avg_suggestions_count": 0.6677215189873418,
+  "latency_p50_ms": 53.597000005538575,
+  "latency_p95_ms": 62.594265009101946,
+  "validation_mode": "temporal_holdout",
+  "test_size": 0.2,
+  "time_col": "registration_datetime",
+  "explainability_enabled": false,
+  "explainability_method": null,
+  "explainability_top_features": null,
+  "explainability_rows": null
+}

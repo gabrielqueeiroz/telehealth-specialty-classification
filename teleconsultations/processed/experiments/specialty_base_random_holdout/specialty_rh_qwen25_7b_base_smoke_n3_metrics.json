@@ -1,0 +1,22 @@
+{
+  "n_eval": 3,
+  "accuracy": 0.6666666666666666,
+  "macro_f1": 0.4,
+  "weighted_f1": 0.8000000000000002,
+  "critical_recall_macro": 0.6666666666666666,
+  "fallback_rate": 0.0,
+  "latency_p50_ms": 393.276999999955,
+  "latency_p95_ms": 402.0281500000124,
+  "device": "cuda",
+  "backend": "gguf_llama_cpp",
+  "mode": "eval_base_no_lora_gguf",
+  "experiment_id": "specialty_rh_qwen25_7b_base",
+  "base_model": "Qwen2.5-7B-Instruct Q4_K_M",
+  "gguf_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "lora_enabled": false,
+  "prompt_version": "specialty_chat_json_v3",
+  "validation_mode": "random_holdout",
+  "cohort_split_id": "split_20260529_193236",
+  "started_at": "2026-05-31T03:19:28.137305+00:00",
+  "finished_at": "2026-05-31T03:19:29.234324+00:00"
+}

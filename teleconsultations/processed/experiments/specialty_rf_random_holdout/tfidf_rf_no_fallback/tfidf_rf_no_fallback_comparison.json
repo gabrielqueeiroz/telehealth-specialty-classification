@@ -1,0 +1,90 @@
+{
+  "published_argmax_y_pred_model": {
+    "accuracy": 0.7224334600760456,
+    "macro_precision": 0.5748651528198764,
+    "macro_recall": 0.6954580242557065,
+    "macro_f1": 0.6065161733907638,
+    "weighted_f1": 0.7361873510676894,
+    "coverage": 1.0,
+    "fallback_rate": 0.0,
+    "source": "specialty_rh_tfidf_rf_predictions.csv::y_pred_model"
+  },
+  "published_with_fallback_y_pred_threshold": {
+    "accuracy": 0.3467680608365019,
+    "macro_precision": 0.7638043024082763,
+    "macro_recall": 0.31681756795773214,
+    "macro_f1": 0.3999353670908408,
+    "weighted_f1": 0.4701440697681129,
+    "coverage": 0.38250950570342207,
+    "fallback_rate": 0.617490494296578,
+    "accuracy_on_covered": 0.9065606361829026,
+    "n_fallback": 812,
+    "n_covered": 503,
+    "source": "specialty_rh_tfidf_rf_predictions.csv::y_pred_threshold"
+  },
+  "this_run_argmax": {
+    "accuracy": 0.7224334600760456,
+    "macro_precision": 0.5748651528198764,
+    "macro_recall": 0.6954580242557065,
+    "macro_f1": 0.6065161733907638,
+    "weighted_f1": 0.7361873510676894,
+    "coverage": 1.0,
+    "fallback_rate": 0.0
+  },
+  "fallback_cases": {
+    "n": 812,
+    "argmax_would_be_correct": 494,
+    "argmax_would_be_incorrect": 318,
+    "assigned_class_distribution": {
+      "Dermatologia": 198,
+      "Cirurgia Geral": 97,
+      "Cardiologia": 83,
+      "Neurologia Pediátrica": 80,
+      "Oftalmologia": 62,
+      "Ortopedia e Traumatologia": 60,
+      "Pediatria": 51,
+      "Neurologia Adulto": 42,
+      "Endocrinologia": 38,
+      "Pneumologia": 33,
+      "Psiquiatria": 26,
+      "Gastroenterologia": 18,
+      "Nefrologia": 17,
+      "Mastologia": 7
+    },
+    "true_class_distribution": {
+      "Dermatologia": 217,
+      "Cardiologia": 124,
+      "Neurologia Pediátrica": 89,
+      "Oftalmologia": 81,
+      "Ortopedia e Traumatologia": 80,
+      "Cirurgia Geral": 75,
+      "Pediatria": 41,
+      "Endocrinologia": 35,
+      "Neurologia Adulto": 32,
+      "Gastroenterologia": 11,
+      "Psiquiatria": 11,
+      "Nefrologia": 6,
+      "Pneumologia": 6,
+      "Mastologia": 4
+    }
+  },
+  "mcnemar_this_folder_only": {
+    "qwen7b_vs_rf_no_fallback": {
+      "both_correct": 767,
+      "qwen7b_only": 254,
+      "rf_only": 183,
+      "both_wrong": 111,
+      "chi2": 11.212814645308924,
+      "p_value": 0.0008123441558066486,
+      "note": "McNemar com correcao de continuidade; nao sobrescreve mcnemar_holdout_results.json"
+    },
+    "qwen3b_qlora_vs_rf_no_fallback": {
+      "both_correct": 741,
+      "qlora_only": 233,
+      "rf_only": 209,
+      "both_wrong": 132,
+      "chi2": 1.1968325791855203,
+      "p_value": 0.2739556639095606
+    }
+  }
+}

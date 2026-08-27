@@ -1,0 +1,206 @@
+{
+  "pipelines_same_holdout": true,
+  "mcnemar_g2_new": {
+    "model_a": "Qwen2.5-7B-Instruct base",
+    "model_b": "TF-IDF-only + Random Forest",
+    "n": 1315,
+    "both_correct": 787,
+    "a_correct_b_incorrect": 234,
+    "a_incorrect_b_correct": 189,
+    "both_wrong": 105,
+    "accuracy_a": 0.776425855513308,
+    "accuracy_b": 0.7422053231939163,
+    "chi2_continuity_correction": 4.576832151300237,
+    "p_value": 0.032407073445917534,
+    "method": "McNemar chi-square with continuity correction: stat = (|b-c|-1)^2 / (b+c), df=1; scipy.stats.chi2.sf. Same as scripts/run_mcnemar_specialty_holdout.py::mcnemar_test.",
+    "alpha": 0.05,
+    "significant_alpha_05": true,
+    "better_accuracy": "Qwen2.5-7B-Instruct base"
+  },
+  "mcnemar_g4_new": {
+    "model_a": "Qwen2.5-3B + QLoRA",
+    "model_b": "TF-IDF-only + Random Forest",
+    "n": 1315,
+    "both_correct": 756,
+    "a_correct_b_incorrect": 218,
+    "a_incorrect_b_correct": 220,
+    "both_wrong": 121,
+    "accuracy_a": 0.7406844106463878,
+    "accuracy_b": 0.7422053231939163,
+    "chi2_continuity_correction": 0.00228310502283105,
+    "p_value": 0.9618901030236587,
+    "method": "McNemar chi-square with continuity correction: stat = (|b-c|-1)^2 / (b+c), df=1; scipy.stats.chi2.sf. Same as scripts/run_mcnemar_specialty_holdout.py::mcnemar_test.",
+    "alpha": 0.05,
+    "significant_alpha_05": false,
+    "better_accuracy": "TF-IDF-only + Random Forest"
+  },
+  "mcnemar_g2_historical_ciap_rf": {
+    "model_a": "Qwen2.5-7B-Instruct base",
+    "model_b": "TF-IDF+CIAP + RF (historico y_pred_model)",
+    "n": 1315,
+    "both_correct": 767,
+    "a_correct_b_incorrect": 254,
+    "a_incorrect_b_correct": 183,
+    "both_wrong": 111,
+    "accuracy_a": 0.776425855513308,
+    "accuracy_b": 0.7224334600760456,
+    "chi2_continuity_correction": 11.212814645308924,
+    "p_value": 0.0008123441558066486,
+    "method": "McNemar chi-square with continuity correction: stat = (|b-c|-1)^2 / (b+c), df=1; scipy.stats.chi2.sf. Same as scripts/run_mcnemar_specialty_holdout.py::mcnemar_test.",
+    "alpha": 0.05,
+    "significant_alpha_05": true,
+    "better_accuracy": "Qwen2.5-7B-Instruct base"
+  },
+  "mcnemar_g4_historical_ciap_rf": {
+    "model_a": "Qwen2.5-3B + QLoRA",
+    "model_b": "TF-IDF+CIAP + RF (historico y_pred_model)",
+    "n": 1315,
+    "both_correct": 741,
+    "a_correct_b_incorrect": 233,
+    "a_incorrect_b_correct": 209,
+    "both_wrong": 132,
+    "accuracy_a": 0.7406844106463878,
+    "accuracy_b": 0.7224334600760456,
+    "chi2_continuity_correction": 1.1968325791855203,
+    "p_value": 0.2739556639095606,
+    "method": "McNemar chi-square with continuity correction: stat = (|b-c|-1)^2 / (b+c), df=1; scipy.stats.chi2.sf. Same as scripts/run_mcnemar_specialty_holdout.py::mcnemar_test.",
+    "alpha": 0.05,
+    "significant_alpha_05": false,
+    "better_accuracy": "Qwen2.5-3B + QLoRA"
+  },
+  "conclusion_change_g2": false,
+  "vs_ciap_variant": {
+    "tfidf_plus_extracted_codes": {
+      "accuracy": 0.7224334600760456,
+      "macro_f1": 0.6065161733907638,
+      "weighted_f1": 0.7361873510676894
+    },
+    "tfidf_only": {
+      "accuracy": 0.7422053231939163,
+      "macro_f1": 0.6239660742541459,
+      "weighted_f1": 0.7548313043769278
+    },
+    "n_predictions_changed": 118,
+    "correct_to_incorrect": 25,
+    "incorrect_to_correct": 51
+  },
+  "per_class_winners": {
+    "rf": [
+      "Cirurgia Geral",
+      "Gastroenterologia",
+      "Mastologia",
+      "Neurologia Pediátrica",
+      "Psiquiatria"
+    ],
+    "qwen7b": [
+      "Cardiologia",
+      "Dermatologia",
+      "Endocrinologia",
+      "Nefrologia",
+      "Neurologia Adulto",
+      "Oftalmologia",
+      "Ortopedia e Traumatologia",
+      "Pediatria"
+    ],
+    "qwen3b_qlora": [
+      "Pneumologia"
+    ]
+  },
+  "low_f1_all_three": [
+    "Pediatria",
+    "Psiquiatria"
+  ],
+  "rare_classes_support_lt_20": [
+    "Gastroenterologia",
+    "Mastologia",
+    "Nefrologia",
+    "Pneumologia",
+    "Psiquiatria"
+  ],
+  "top_directional_errors": {
+    "tfidf_rf_final": [
+      {
+        "true": "Cardiologia",
+        "pred": "Pneumologia",
+        "n": 27
+      },
+      {
+        "true": "Cardiologia",
+        "pred": "Cirurgia Geral",
+        "n": 23
+      },
+      {
+        "true": "Dermatologia",
+        "pred": "Cardiologia",
+        "n": 16
+      },
+      {
+        "true": "Oftalmologia",
+        "pred": "Dermatologia",
+        "n": 16
+      },
+      {
+        "true": "Neurologia Pediátrica",
+        "pred": "Pediatria",
+        "n": 15
+      }
+    ],
+    "qwen25_7b": [
+      {
+        "true": "Cardiologia",
+        "pred": "Cirurgia Geral",
+        "n": 54
+      },
+      {
+        "true": "Cirurgia Geral",
+        "pred": "Gastroenterologia",
+        "n": 50
+      },
+      {
+        "true": "Neurologia Pediátrica",
+        "pred": "Psiquiatria",
+        "n": 37
+      },
+      {
+        "true": "Neurologia Pediátrica",
+        "pred": "Pediatria",
+        "n": 25
+      },
+      {
+        "true": "Ortopedia e Traumatologia",
+        "pred": "Neurologia Adulto",
+        "n": 12
+      }
+    ],
+    "qwen25_3b_qlora": [
+      {
+        "true": "Cardiologia",
+        "pred": "Cirurgia Geral",
+        "n": 42
+      },
+      {
+        "true": "Dermatologia",
+        "pred": "Pediatria",
+        "n": 38
+      },
+      {
+        "true": "Cirurgia Geral",
+        "pred": "Gastroenterologia",
+        "n": 27
+      },
+      {
+        "true": "Oftalmologia",
+        "pred": "Ortopedia e Traumatologia",
+        "n": 21
+      },
+      {
+        "true": "Neurologia Pediátrica",
+        "pred": "Pediatria",
+        "n": 19
+      }
+    ]
+  },
+  "g2_significance_changed": false,
+  "g4_significance_changed": false,
+  "g2_winner_changed": false
+}

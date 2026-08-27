@@ -1,0 +1,92 @@
+true,pred,n
+Cardiologia,Pneumologia,27
+Cardiologia,Cirurgia Geral,23
+Dermatologia,Cardiologia,16
+Oftalmologia,Dermatologia,16
+Neurologia Pediátrica,Pediatria,15
+Cirurgia Geral,Endocrinologia,13
+Neurologia Pediátrica,Neurologia Adulto,10
+Neurologia Pediátrica,Psiquiatria,8
+Dermatologia,Endocrinologia,8
+Pediatria,Neurologia Pediátrica,8
+Cardiologia,Endocrinologia,7
+Ortopedia e Traumatologia,Cirurgia Geral,7
+Dermatologia,Pediatria,7
+Ortopedia e Traumatologia,Endocrinologia,6
+Oftalmologia,Endocrinologia,6
+Pediatria,Dermatologia,6
+Ortopedia e Traumatologia,Dermatologia,5
+Oftalmologia,Neurologia Pediátrica,5
+Neurologia Adulto,Neurologia Pediátrica,5
+Cardiologia,Neurologia Adulto,5
+Cirurgia Geral,Cardiologia,5
+Endocrinologia,Oftalmologia,5
+Endocrinologia,Gastroenterologia,4
+Dermatologia,Oftalmologia,4
+Dermatologia,Neurologia Pediátrica,4
+Cirurgia Geral,Dermatologia,4
+Cardiologia,Nefrologia,4
+Endocrinologia,Pediatria,3
+Neurologia Adulto,Dermatologia,3
+Pediatria,Pneumologia,3
+Pediatria,Endocrinologia,3
+Psiquiatria,Neurologia Pediátrica,3
+Oftalmologia,Cirurgia Geral,3
+Dermatologia,Nefrologia,3
+Endocrinologia,Cirurgia Geral,3
+Dermatologia,Ortopedia e Traumatologia,3
+Cirurgia Geral,Gastroenterologia,3
+Dermatologia,Cirurgia Geral,2
+Cirurgia Geral,Nefrologia,2
+Neurologia Adulto,Gastroenterologia,2
+Cirurgia Geral,Ortopedia e Traumatologia,2
+Oftalmologia,Nefrologia,2
+Oftalmologia,Pediatria,2
+Pediatria,Cirurgia Geral,2
+Pediatria,Neurologia Adulto,2
+Pediatria,Gastroenterologia,2
+Neurologia Adulto,Cardiologia,2
+Ortopedia e Traumatologia,Neurologia Pediátrica,2
+Ortopedia e Traumatologia,Nefrologia,2
+Neurologia Adulto,Psiquiatria,2
+Nefrologia,Cirurgia Geral,2
+Neurologia Adulto,Endocrinologia,2
+Neurologia Adulto,Oftalmologia,2
+Gastroenterologia,Endocrinologia,2
+Endocrinologia,Neurologia Adulto,2
+Endocrinologia,Psiquiatria,2
+Endocrinologia,Dermatologia,2
+Endocrinologia,Nefrologia,2
+Dermatologia,Psiquiatria,2
+Dermatologia,Neurologia Adulto,1
+Dermatologia,Mastologia,1
+Dermatologia,Gastroenterologia,1
+Cirurgia Geral,Pediatria,1
+Cirurgia Geral,Neurologia Adulto,1
+Cardiologia,Ortopedia e Traumatologia,1
+Cardiologia,Pediatria,1
+Cardiologia,Psiquiatria,1
+Cardiologia,Dermatologia,1
+Endocrinologia,Cardiologia,1
+Endocrinologia,Pneumologia,1
+Neurologia Pediátrica,Gastroenterologia,1
+Gastroenterologia,Psiquiatria,1
+Gastroenterologia,Mastologia,1
+Gastroenterologia,Oftalmologia,1
+Gastroenterologia,Pediatria,1
+Oftalmologia,Cardiologia,1
+Neurologia Adulto,Pediatria,1
+Neurologia Adulto,Pneumologia,1
+Ortopedia e Traumatologia,Neurologia Adulto,1
+Oftalmologia,Mastologia,1
+Ortopedia e Traumatologia,Gastroenterologia,1
+Ortopedia e Traumatologia,Cardiologia,1
+Oftalmologia,Psiquiatria,1
+Pediatria,Nefrologia,1
+Pediatria,Mastologia,1
+Ortopedia e Traumatologia,Psiquiatria,1
+Pediatria,Oftalmologia,1
+Pediatria,Psiquiatria,1
+Pneumologia,Cirurgia Geral,1
+Pneumologia,Dermatologia,1
+Pneumologia,Ortopedia e Traumatologia,1

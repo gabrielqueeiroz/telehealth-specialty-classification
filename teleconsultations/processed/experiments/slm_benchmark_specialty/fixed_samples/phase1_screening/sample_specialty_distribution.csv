@@ -1,0 +1,20 @@
+especialidade,n_amostra,pct_amostra,n_coorte_v2_stable,pct_coorte_v2_stable
+Dermatologia,19,0.1583,315,0.1815
+Oftalmologia,18,0.15,291,0.1676
+Cardiologia,16,0.1333,252,0.1452
+Cirurgia Geral,10,0.0833,155,0.0893
+Neurologia Pediátrica,8,0.0667,126,0.0726
+Ortopedia e Traumatologia,8,0.0667,122,0.0703
+Endocrinologia,6,0.05,76,0.0438
+Pediatria,5,0.0417,74,0.0426
+Gastroenterologia,4,0.0333,41,0.0236
+Nefrologia,4,0.0333,44,0.0253
+Neurologia Adulto,4,0.0333,58,0.0334
+Mastologia,3,0.025,35,0.0202
+Pneumologia,3,0.025,40,0.023
+Psiquiatria,3,0.025,36,0.0207
+Estomaterapia,2,0.0167,13,0.0075
+Neurocirurgia,2,0.0167,21,0.0121
+Reumatologia Adulto,2,0.0167,23,0.0132
+Reumatologia Pediátrica,2,0.0167,8,0.0046
+Medicina de Família e Comunidade,1,0.0083,6,0.0035

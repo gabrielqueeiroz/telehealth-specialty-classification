@@ -1,0 +1,17 @@
+{
+  "n_eval": 1315,
+  "accuracy": 0.6965779467680608,
+  "macro_f1": 0.6116439428385186,
+  "weighted_f1": 0.7427686373421115,
+  "critical_recall_macro": 0.6349449922965865,
+  "fallback_rate": 0.08517110266159696,
+  "latency_p50_ms": 10953.240800008643,
+  "latency_p95_ms": 11379.80561000586,
+  "device": "cuda",
+  "mode": "full",
+  "base_model": "google/gemma-2-2b-it",
+  "lora_enabled": true,
+  "started_at": "2026-05-30T19:54:33.614559+00:00",
+  "finished_at": "2026-05-31T00:38:36.542298+00:00",
+  "experiment_id": "specialty_rh_gemma2_2b_lora"
+}

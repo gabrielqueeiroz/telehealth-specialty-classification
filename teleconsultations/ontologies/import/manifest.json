@@ -1,0 +1,22 @@
+{
+  "oracle_ciap2": {
+    "file": "CodeSystem-BRCIAP2.json",
+    "url": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCIAP2",
+    "version": "1.0.3",
+    "n": 686
+  },
+  "oracle_cid10": {
+    "file": "CodeSystem-BRCID10.json",
+    "n": 14230,
+    "codigo_format": "banco usa ponto (M54.5); CodeSystem FHIR usa compacto (M545)"
+  },
+  "target_table": "hipoteses_diagnosticas",
+  "upsert_key": [
+    "tipo",
+    "codigo"
+  ],
+  "import_files": [
+    "teleconsultations/ontologies/import/hipoteses_diagnosticas_ciap2.csv",
+    "teleconsultations/ontologies/import/hipoteses_diagnosticas_cid10.csv"
+  ]
+}

@@ -1,0 +1,14 @@
+﻿error_category,count
+erro de fronteira entre especialidades,707
+abstenção / baixa confiança,241
+sobreposição semântica (abdome / cirurgia digestiva),185
+sobreposição semântica (risco cirúrgico / encaminhamento),183
+sobreposição semântica (lesão de pele em criança),107
+sobreposição semântica (faixa etária / neuro-pediátrica),100
+sobreposição semântica (comportamento / neurodesenvolvimento),77
+sobreposição semântica (procedimento cirúrgico),68
+sobreposição semântica (faixa etária mal inferida),55
+sobreposição semântica (dispneia / SRAG / cardiopulmonar),47
+sobreposição semântica (lesão em cabeça/rosto),42
+sobreposição semântica (dor/limitação motora),31
+classes raras (baixo suporte no holdout),28

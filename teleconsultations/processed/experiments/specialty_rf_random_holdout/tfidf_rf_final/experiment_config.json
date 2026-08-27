@@ -1,0 +1,54 @@
+{
+  "experiment_id": "tfidf_rf_final",
+  "candidate_for": "dissertation_final_textual_baseline",
+  "does_not_replace_historical_files": true,
+  "cohort_split_id": "split_20260529_193236",
+  "train_csv": "teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_train.csv",
+  "test_csv": "teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_test.csv",
+  "n_train": 350,
+  "n_eval": 1315,
+  "n_classes": 14,
+  "labels": [
+    "Cardiologia",
+    "Cirurgia Geral",
+    "Dermatologia",
+    "Endocrinologia",
+    "Gastroenterologia",
+    "Mastologia",
+    "Nefrologia",
+    "Neurologia Adulto",
+    "Neurologia Pediátrica",
+    "Oftalmologia",
+    "Ortopedia e Traumatologia",
+    "Pediatria",
+    "Pneumologia",
+    "Psiquiatria"
+  ],
+  "text_column": "primary_text",
+  "features": "TF-IDF(primary_text) only",
+  "excluded_features": [
+    "CIAP code_dict",
+    "CID-10",
+    "demographics",
+    "tabular context"
+  ],
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 20000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "n_features_after_fit": 5292
+  },
+  "random_forest": {
+    "n_estimators": 300,
+    "random_state": 42,
+    "n_jobs": -1,
+    "class_weight": "balanced_subsample"
+  },
+  "decision": "y_hat = argmax P(y=i|x); equivalent to sklearn predict() in this run",
+  "coverage": 1.0,
+  "historical_rf_kept_as_ablation": "teleconsultations\\processed\\experiments\\specialty_rf_random_holdout\\specialty_rh_tfidf_rf_predictions.csv"
+}

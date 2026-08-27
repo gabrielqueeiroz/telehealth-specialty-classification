@@ -1,0 +1,17 @@
+{
+  "n_eval": 1315,
+  "accuracy": 0.7406844106463878,
+  "macro_f1": 0.6261718040416617,
+  "weighted_f1": 0.7670184957641131,
+  "critical_recall_macro": 0.6542856928864693,
+  "fallback_rate": 0.00532319391634981,
+  "latency_p50_ms": 2779.3251000111923,
+  "latency_p95_ms": 3762.2766999993473,
+  "device": "cuda",
+  "mode": "full",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "lora_enabled": true,
+  "started_at": "2026-05-29T20:20:55.492282+00:00",
+  "finished_at": "2026-05-29T22:09:20.578126+00:00",
+  "experiment_id": "specialty_rh_qwen25_3b_lora"
+}

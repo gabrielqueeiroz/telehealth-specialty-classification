@@ -1,0 +1,6 @@
+{
+  "experiment_id": "specialty_rh_qwen25_3b_base",
+  "paired_lora_experiment_id": "specialty_rh_qwen25_3b_lora",
+  "metrics_path": "C:\\Dev\\projeto-mestrado\\aps-poc\\teleconsultations\\processed\\experiments\\specialty_base_random_holdout\\specialty_rh_qwen25_3b_base_metrics.json",
+  "predictions_path": "C:\\Dev\\projeto-mestrado\\aps-poc\\teleconsultations\\processed\\experiments\\specialty_base_random_holdout\\specialty_rh_qwen25_3b_base_predictions.csv"
+}

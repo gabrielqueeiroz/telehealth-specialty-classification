@@ -1,0 +1,88 @@
+{
+  "cohort": {
+    "name": "v2_stable",
+    "registration_start": "2025-01-01",
+    "status": "completed",
+    "min_label_count": 5,
+    "target_mode": "single"
+  },
+  "sampling": {
+    "n_cases": 120,
+    "random_state": 42,
+    "stratify_column": "specialty_label",
+    "sample_tag": "benchmark_v2_stable_stratified"
+  },
+  "prompt": {
+    "template_id": "ciap_extraction_v1",
+    "language": "pt-BR"
+  },
+  "inference": {
+    "backend": "llama_cpp_completion",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 40,
+    "n_predict": 256,
+    "runs_per_case": 3,
+    "request_timeout_s": 120,
+    "force_json_object": true,
+    "strict_ciap_filter": true,
+    "chat_multi_turn": false
+  },
+  "hardware_reference": {
+    "cpu": "Ryzen 7 5800H",
+    "gpu": "NVIDIA RTX 3060 6GB",
+    "ram_gb": 16
+  },
+  "models": [
+    {
+      "id": "tinyllama_1.1b_q4",
+      "display_name": "TinyLlama 1.1B Chat Q4_K_M",
+      "gguf_file": "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8080/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda"
+    },
+    {
+      "id": "qwen2.5_3b_q4",
+      "display_name": "Qwen2.5-3B-Instruct Q4_K_M",
+      "gguf_file": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8081/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda"
+    },
+    {
+      "id": "phi3.5_mini_q4",
+      "display_name": "Phi-3.5-mini-instruct Q4_K_M",
+      "gguf_file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8082/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda"
+    },
+    {
+      "id": "llama3.2_3b_q4",
+      "display_name": "Llama-3.2-3B-Instruct Q4_K_M",
+      "gguf_file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8083/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda"
+    },
+    {
+      "id": "qwen2.5_7b_q4",
+      "display_name": "Qwen2.5-7B-Instruct Q4_K_M",
+      "gguf_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "context_size": 4096,
+      "url": "http://127.0.0.1:8084/completion",
+      "n_gpu_layers": 99,
+      "device_hint": "cuda"
+    }
+  ]
+}

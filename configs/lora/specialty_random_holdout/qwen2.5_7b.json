@@ -1,0 +1,36 @@
+{
+  "experiment_id": "specialty_rh_qwen25_7b_lora",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "dataset": {
+    "name": "cohort_random_holdout_14_eligible",
+    "train_csv": "teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_train.csv",
+    "test_csv": "teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_test.csv",
+    "specialty_vocab_json": "teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/vocabulario_14_elegiveis.json",
+    "prompt_version": "specialty_chat_json_v3",
+    "cohort_split_id": "split_20260529_193236"
+  },
+  "training": {
+    "method": "qlora",
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float16",
+    "max_seq_length": 1024,
+    "gradient_checkpointing": true,
+    "fp16": true,
+    "seed": 42
+  },
+  "evaluation": {
+    "validation_mode": "random_holdout",
+    "critical_classes": [
+      "Cardiologia",
+      "Neurologia Adulto",
+      "Neurologia Pediátrica"
+    ],
+    "max_eval_samples": null
+  },
+  "artifacts": {
+    "output_dir": "teleconsultations/processed/experiments/specialty_base_random_holdout",
+    "model_tag": "qwen25_7b_base"
+  }
+}

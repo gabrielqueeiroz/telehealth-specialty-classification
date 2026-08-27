@@ -1,0 +1,23 @@
+{
+  "n_eval": 1315,
+  "accuracy": 0.5764258555133079,
+  "macro_f1": 0.4689600352029398,
+  "weighted_f1": 0.6223880284484823,
+  "critical_recall_macro": 0.5516340180273535,
+  "fallback_rate": 0.06007604562737642,
+  "latency_p50_ms": 1664.1818000061903,
+  "latency_p95_ms": 2145.206940008211,
+  "device": "cuda",
+  "mode": "eval_base_no_lora",
+  "experiment_id": "specialty_rh_qwen25_3b_base",
+  "paired_lora_experiment_id": "specialty_rh_qwen25_3b_lora",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "lora_enabled": false,
+  "prompt_version": "specialty_chat_json_v3",
+  "validation_mode": "random_holdout",
+  "cohort_split_id": "split_20260529_193236",
+  "n_classes_eval": 14,
+  "config_path": "configs\\lora\\specialty_random_holdout\\qwen2.5_3b.json",
+  "started_at": "2026-05-31T00:39:27.503019+00:00",
+  "finished_at": "2026-05-31T01:19:42.487823+00:00"
+}
