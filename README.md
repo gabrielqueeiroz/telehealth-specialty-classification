@@ -6,23 +6,29 @@ This is **ongoing master's research**, not a production triage system and not a 
 
 ## Current experiment
 
-The comparison kept for the qualification/dissertation uses one stratified random holdout and five pipelines:
-
 ```text
-Telehealth specialty classification
-        |
-        +-- TF-IDF + Random Forest baseline
-        |
-        +-- Base language-model evaluation
-        |
-        +-- QLoRA-adapted SLM evaluation
-        |
-        +-- Qwen2.5-7B base GGUF evaluation
-        |
-        +-- Predictive + computational benchmarking
+Updated telehealth holdout
+    |
+    +-- TF-IDF + Random Forest
+    |     - primary_text only
+    |     - no CIAP feature block
+    |     - no fallback
+    |
+    +-- QLoRA SLMs
+    |     - Gemma-2-2B
+    |     - Qwen2.5-3B
+    |     - Phi-3.5-mini
+    |
+    +-- Base local model
+          - Qwen2.5-7B-Instruct
+          - GGUF
+          - llama.cpp
+          - no LoRA
 ```
 
 These are **separate pipelines** on the same holdout, not a stacked production system.
+
+Evaluation covers predictive performance and computational/runtime benchmarking where the original holdout logs support it.
 
 | Item | Value | Source |
 |------|--------|--------|
@@ -36,7 +42,9 @@ These are **separate pipelines** on the same holdout, not a stacked production s
 
 ### TF-IDF + Random Forest
 
-Sparse TF-IDF on `primary_text` and `RandomForestClassifier` with argmax (sklearn `predict()`). Retained artifact: [`tfidf_rf_final/metrics.json`](teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/metrics.json) (`n_features_ciap=0`, `coverage=1.0`). Runner used to produce that baseline: `scripts/consolidate_tfidf_rf_final_baseline.py`. Config for the matching text-only holdout: `configs/lora/specialty_random_holdout/tfidf_rf_text_only.json`.
+Retained classical baseline: sparse TF-IDF on `primary_text` and `RandomForestClassifier` with argmax (sklearn `predict()`). No CIAP indicator block. Artifact: [`tfidf_rf_final/metrics.json`](teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/metrics.json) (`n_features_ciap=0`). Runner: `scripts/consolidate_tfidf_rf_final_baseline.py`. Config: `configs/lora/specialty_random_holdout/tfidf_rf_text_only.json`.
+
+The baseline was simplified to a text-only TF-IDF + Random Forest pipeline so that the classical baseline matches the final textual specialty-classification formulation.
 
 ### Base language-model evaluation
 
@@ -74,7 +82,9 @@ Hardware observed in experiment docs: AMD Ryzen 7 5800H, NVIDIA RTX 3060 Laptop 
 
 ## Results
 
-Figures are copied from versioned artifacts. They were **not** recomputed for this snapshot. SLM accuracy / macro-F1 come from the original holdout metrics JSON. The Random Forest row is the retained TF-IDF-only argmax baseline (`tfidf_rf_final`), not an earlier CIAP+threshold run.
+Figures are copied from versioned artifacts. They were **not** recomputed for this snapshot. SLM accuracy / macro-F1 come from the original holdout metrics JSON. The Random Forest row is the retained text-only baseline (`tfidf_rf_final`).
+
+The public aggregate table was updated after the methodological scope was finalized.
 
 | Pipeline | Accuracy | Macro-F1 | Source |
 |----------|----------|----------|--------|
@@ -84,15 +94,9 @@ Figures are copied from versioned artifacts. They were **not** recomputed for th
 | Qwen2.5-3B + QLoRA | 0.741 | 0.626 | `specialty_rh_qwen25_3b_lora_full_metrics.json` |
 | Qwen2.5-7B-Instruct (base GGUF, no QLoRA) | 0.776 | 0.640 | `specialty_rh_qwen25_7b_base_metrics.json` |
 
-Evaluation also logs critical-class recall (Cardiologia, Neurologia Adulto, Neurologia Pediátrica), latency p50/p95 where available, and McNemar tests. See [`results/README.md`](results/README.md) and [`docs/methodology.md`](docs/methodology.md).
+Evaluation also logs critical-class recall (Cardiologia, Neurologia Adulto, Neurologia Pediátrica) and latency p50/p95 where the original holdout artifacts recorded them. Pairwise McNemar tests for the retained RF are in `tfidf_rf_final/mcnemar_g2_g4.json`. See [`results/README.md`](results/README.md) and [`docs/methodology.md`](docs/methodology.md).
 
 Case-level predictions and clinical error excerpts are omitted.
-
-## What this repository does not present as current methodology
-
-Exploratory work that was **not retained** for the current experiment is not part of the public comparison. That includes confidence-threshold fallback routing, dense SLM embeddings + Random Forest, SHAP/XAI tied to that embedding line, modular Ax/shadow qualification pipelines, and older dataset/cohort snapshots.
-
-The private research repository remains the historical archive.
 
 ## Repository structure
 

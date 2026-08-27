@@ -14,9 +14,9 @@ OUT_CSV = OUT_DIR / "pipelines_final_aggregate.csv"
 PIPELINES = [
     {
         "pipeline_name": "TF-IDF + Random Forest",
-        "pipeline_key": "tfidf_rf",
+        "pipeline_key": "tfidf_rf_final",
         "metrics_path": ROOT
-        / "teleconsultations/processed/experiments/specialty_rf_random_holdout/specialty_rh_tfidf_rf_metrics.json",
+        / "teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/metrics.json",
         "lora_enabled": False,
         "benchmark_model_id": None,
     },
@@ -83,8 +83,8 @@ def main() -> None:
             "accuracy": m.get("accuracy"),
             "macro_f1": m.get("macro_f1"),
             "weighted_f1": m.get("weighted_f1"),
-            "precision_macro": m.get("precision_macro"),
-            "recall_macro": m.get("recall_macro"),
+            "precision_macro": m.get("precision_macro", m.get("macro_precision")),
+            "recall_macro": m.get("recall_macro", m.get("macro_recall")),
             "fallback_rate": m.get("fallback_rate"),
             "critical_recall_macro": m.get("critical_recall_macro"),
             "latency_p50_ms": m.get("latency_p50_ms"),

@@ -28,13 +28,13 @@ Public: `PHASE1_TRIAGEM_INICIAL.md`, `PHASE2_DEEP_DIVE.md`, aggregate CSVs, spec
 
 **Omitted:** `fixed_samples/**/sample_*_specialty.csv` (`primary_text`).
 
-## Older holdout RF file (not the retained baseline)
+## Older holdout RF file (provenance only)
 
-`specialty_rh_tfidf_rf_metrics.json` is the earlier text+extracted-code RF run on the **same** split. Its accuracy/macro-F1 (0.722 / 0.607) come from `y_pred_model` (argmax). That run also recorded a confidence-threshold fallback rate that is **not** part of the current methodology. Keep the file as provenance of the older aggregate tables; do not cite it as the current classical baseline.
+`specialty_rh_tfidf_rf_metrics.json` records an earlier TF-IDF + extracted-CIAP-indicator RF run on the **same** split. It is kept because `tfidf_rf_final/comparison.json` and `tfidf_rf_final/mcnemar_g2_g4.json` (`G2_historical` / `G4_historical`) compare against it. It is **not** the retained classical baseline and is not shown in the main README comparison.
 
-[`PIPELINES_RESULTADOS_FINAIS.md`](../teleconsultations/processed/experiments/specialty_pipelines/PIPELINES_RESULTADOS_FINAIS.md) still contains that older RF row and a fallback-rate column. Numeric values in that file were not edited. Use `tfidf_rf_final` for the retained RF baseline.
+The public aggregate table (`PIPELINES_RESULTADOS_FINAIS.md`, `pipelines_final_aggregate.csv`) was updated after the methodological scope was finalized so that the RF row points to `tfidf_rf_final`.
 
-McNemar results in `specialty_pipelines/MCNEMAR_HOLDOUT.md` used the earlier RF predictions. Pairwise tests against the retained TF-IDF-only RF are in `tfidf_rf_final/mcnemar_g2_g4.json`.
+McNemar G2/G4 against the retained text-only RF: `tfidf_rf_final/mcnemar_g2_g4.json`. The original `specialty_pipelines/mcnemar_holdout_results.json` used the earlier RF predictions and remains as provenance.
 
 ## Weights
 

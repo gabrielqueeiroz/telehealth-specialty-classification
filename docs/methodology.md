@@ -31,6 +31,8 @@ Critical classes for recall: Cardiologia, Neurologia Adulto, Neurologia Pediátr
 
 Supervised classifier on sparse TF-IDF of `primary_text` only. Decision is argmax (`coverage=1.0`). Canonical public artifact: `teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/`.
 
+The retained baseline was simplified to a text-only TF-IDF + Random Forest pipeline so that the classical baseline reflects the final textual specialty-classification formulation. An earlier iteration concatenated regex-extracted CIAP indicator features; that configuration is provenance-only (`specialty_rh_tfidf_rf_metrics.json`) and is not the current baseline.
+
 Hyperparameters recorded in `tfidf_rf_final/experiment_config.json`: TF-IDF ngram (1,2), `max_features=20000`, `min_df=2`, `sublinear_tf=True` (5,292 features after fit); Random Forest 300 trees, `class_weight=balanced_subsample`, `random_state=42`.
 
 ### 2. Base SLM evaluation
@@ -62,6 +64,8 @@ Class set was 19 specialties. Aggregate tables are public; **fixed sample CSVs w
 
 ## Metrics
 
-Holdout aggregation: accuracy, macro-F1, weighted-F1, critical_recall_macro, latency p50/p95 when logged. Pairwise tests: `scripts/run_mcnemar_specialty_holdout.py` (original five-pipeline file) and `tfidf_rf_final/mcnemar_g2_g4.json` (retained TF-IDF-only RF vs Qwen 7B / Qwen 3B QLoRA).
+Holdout aggregation: accuracy, macro-F1, weighted-F1, critical_recall_macro, latency p50/p95 when logged. Pairwise tests against the retained text-only RF: `tfidf_rf_final/mcnemar_g2_g4.json`. The original five-pipeline McNemar file (`mcnemar_holdout_results.json`) compared SLMs with an earlier CIAP-augmented RF and is kept as provenance.
+
+Public aggregate presentation files (`PIPELINES_RESULTADOS_FINAIS.md`, `pipelines_final_aggregate.csv`) were updated after the methodological scope was finalized. Underlying experiment JSON values were not recomputed.
 
 No metrics were recomputed for the public snapshot.

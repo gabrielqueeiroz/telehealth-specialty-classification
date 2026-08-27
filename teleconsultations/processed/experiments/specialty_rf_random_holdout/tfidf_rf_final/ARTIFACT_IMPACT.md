@@ -1,8 +1,10 @@
 # Inventário de impacto — baseline TF-IDF-only (não substitui históricos)
 
+> **Status atual (documentação):** `tfidf_rf_final` foi promovido a baseline clássico retido por decisão metodológica (pipeline textual TF-IDF + RF). Este inventário foi gerado quando o artefato ainda era candidato e **não foi reescrito**. A promoção está na documentação corrente (`README.md`, `PIPELINES_RESULTADOS_FINAIS.md`, `pipelines_final_aggregate.csv`). Os campos históricos em `experiment_config.json` foram preservados.
+
 Gerado com `scripts/consolidate_tfidf_rf_final_baseline.py`.
 Pasta canônica antiga: `specialty_rf_random_holdout/specialty_rh_tfidf_rf_*`.
-Candidato novo: `specialty_rf_random_holdout/tfidf_rf_final/`.
+Artefato retido: `specialty_rf_random_holdout/tfidf_rf_final/`.
 
 ## Artefatos que dependem do RF anterior
 

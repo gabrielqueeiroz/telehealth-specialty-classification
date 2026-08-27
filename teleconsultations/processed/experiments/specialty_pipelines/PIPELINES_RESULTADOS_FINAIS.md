@@ -1,8 +1,6 @@
 # Resultados finais dos pipelines experimentais — classificação de especialidade
 
-> **Public portfolio note:** Numeric values in this file were **not** edited. The TF-IDF + RF row still describes an earlier holdout run that also logged a confidence-threshold fallback rate. That fallback policy is **not** part of the retained methodology. The retained classical baseline is TF-IDF-only argmax in [`../specialty_rf_random_holdout/tfidf_rf_final/`](../specialty_rf_random_holdout/tfidf_rf_final/). SLM figures below are the original holdout metrics.
-
-Documento consolidado para o capítulo de **Resultados e Discussão** da dissertação.
+> **Atualização de apresentação:** após a decisão metodológica de reter o baseline clássico como TF-IDF sobre `primary_text` + Random Forest (sem bloco de indicadores CIAP e sem fallback), esta tabela consolidada aponta para [`../specialty_rf_random_holdout/tfidf_rf_final/metrics.json`](../specialty_rf_random_holdout/tfidf_rf_final/metrics.json). Os JSON originais de holdout dos SLMs **não** foram recalculados. O artefato histórico `specialty_rh_tfidf_rf_metrics.json` permanece só como proveniência e **não** entra na comparação principal. A promoção do baseline textual é uma decisão de escopo metodológico, não um critério de desempenho.
 
 Documento consolidado para o capítulo de **Resultados e Discussão** da dissertação.
 
@@ -10,7 +8,6 @@ Documento consolidado para o capítulo de **Resultados e Discussão** da dissert
 
 **CSV consolidado:** [`pipelines_final_aggregate.csv`](pipelines_final_aggregate.csv)  
 **Análise por especialidade:** [`ANALISE_POR_ESPECIALIDADE.md`](ANALISE_POR_ESPECIALIDADE.md)  
-**Análise de erros:** [`ANALISE_DE_ERROS.md`](ANALISE_DE_ERROS.md)  
 **Viabilidade operacional:** [`VIABILIDADE_OPERACIONAL.md`](VIABILIDADE_OPERACIONAL.md)
 
 ---
@@ -26,13 +23,13 @@ Documento consolidado para o capítulo de **Resultados e Discussão** da dissert
 | Teste | **1.315 casos** |
 | Classes no holdout | **14** (excluídas 5 classes raras — ver `cohort_random_holdout/.../vocabulario_14_elegiveis.json`) |
 | Prompt SLM | `specialty_chat_json_v3` |
-| Métricas | Accuracy, macro-F1, weighted-F1, fallback_rate sobre o conjunto de teste |
+| Métricas | Accuracy, macro-F1, weighted-F1 sobre o conjunto de teste |
 
 ### Pipelines
 
 | Pipeline | Tipo | Detalhe |
 |----------|------|---------|
-| **TF-IDF + Random Forest** | Clássico | Features texto (TF-IDF) + CIAP; `threshold=0.35`, `top_k=3`, fallback por baixa confiança |
+| **TF-IDF + Random Forest** | Clássico | TF-IDF de `primary_text` only; Random Forest; decisão argmax; sem bloco CIAP |
 | **Gemma-2-2B + QLoRA** | SLM fine-tuned | QLoRA r=16, α=32, 2 épocas, base 4-bit NF4 |
 | **Phi-3.5-mini + QLoRA** | SLM fine-tuned | Mesmo protocolo QLoRA |
 | **Qwen2.5-3B + QLoRA** | SLM fine-tuned | Mesmo protocolo QLoRA |
@@ -42,21 +39,25 @@ Documento consolidado para o capítulo de **Resultados e Discussão** da dissert
 
 ## 2. Tabela consolidada final
 
-| pipeline_name | accuracy | macro_f1 | weighted_f1 | precision_macro | recall_macro | fallback_rate |
-|---------------|----------|----------|-------------|-----------------|--------------|---------------|
-| Qwen2.5-7B-Instruct (baseline, sem QLoRA) | **0,776** | **0,640** | **0,792** | não encontrado | não encontrado | **0,4%** |
-| Qwen2.5-3B + QLoRA | 0,741 | 0,626 | 0,767 | não encontrado | não encontrado | 0,5% |
-| TF-IDF + Random Forest | 0,722 | 0,607 | 0,736 | não encontrado | não encontrado | 61,7% |
-| Gemma-2-2B + QLoRA | 0,697 | 0,612 | 0,743 | não encontrado | não encontrado | 8,5% |
-| Phi-3.5-mini + QLoRA | 0,641 | 0,504 | 0,670 | não encontrado | não encontrado | 8,9% |
+Accuracy / macro-F1 / weighted-F1 do RF: `tfidf_rf_final/metrics.json`. SLMs: JSON originais de holdout.
+
+| pipeline_name | accuracy | macro_f1 | weighted_f1 | precision_macro | recall_macro |
+|---------------|----------|----------|-------------|-----------------|--------------|
+| Qwen2.5-7B-Instruct (baseline, sem QLoRA) | **0,776** | **0,640** | **0,792** | não encontrado | não encontrado |
+| TF-IDF + Random Forest | 0,742 | 0,624 | 0,755 | 0,594 | 0,705 |
+| Qwen2.5-3B + QLoRA | 0,741 | 0,626 | 0,767 | não encontrado | não encontrado |
+| Gemma-2-2B + QLoRA | 0,697 | 0,612 | 0,743 | não encontrado | não encontrado |
+| Phi-3.5-mini + QLoRA | 0,641 | 0,504 | 0,670 | não encontrado | não encontrado |
 
 ### Métricas complementares (quando disponíveis)
+
+O artefato retido `tfidf_rf_final/metrics.json` não registra `critical_recall_macro` nem latência de inferência. As latências SLM abaixo vêm dos JSON originais de holdout.
 
 | pipeline_name | critical_recall_macro | latency_p50 (ms) | latency_p95 (ms) | experiment_id |
 |---------------|----------------------:|-----------------:|-----------------:|---------------|
 | Qwen2.5-7B baseline | 0,610 | 339 | 539 | `specialty_rh_qwen25_7b_base` |
 | Qwen2.5-3B + QLoRA | 0,654 | 2.779 | 3.762 | `specialty_rh_qwen25_3b_lora` |
-| TF-IDF + RF | 0,554 | 53 | 57 | `specialty_rh_tfidf_rf` |
+| TF-IDF + RF | — | — | — | `tfidf_rf_final` |
 | Gemma-2-2B + QLoRA | 0,635 | 10.953 | 11.380 | `specialty_rh_gemma2_2b_lora` |
 | Phi-3.5-mini + QLoRA | 0,558 | 1.688 | 2.435 | `specialty_rh_phi35_mini_lora` |
 
@@ -72,8 +73,8 @@ Documento consolidado para o capítulo de **Resultados e Discussão** da dissert
 |---------|----------|----------|
 | 1 | Qwen2.5-7B-Instruct (baseline) | **0,640** |
 | 2 | Qwen2.5-3B + QLoRA | 0,626 |
-| 3 | Gemma-2-2B + QLoRA | 0,612 |
-| 4 | TF-IDF + Random Forest | 0,607 |
+| 3 | TF-IDF + Random Forest | 0,624 |
+| 4 | Gemma-2-2B + QLoRA | 0,612 |
 | 5 | Phi-3.5-mini + QLoRA | 0,504 |
 
 ### Por accuracy
@@ -81,8 +82,8 @@ Documento consolidado para o capítulo de **Resultados e Discussão** da dissert
 | Posição | Pipeline | accuracy |
 |---------|----------|----------|
 | 1 | Qwen2.5-7B-Instruct (baseline) | **0,776** |
-| 2 | Qwen2.5-3B + QLoRA | 0,741 |
-| 3 | TF-IDF + Random Forest | 0,722 |
+| 2 | TF-IDF + Random Forest | 0,742 |
+| 3 | Qwen2.5-3B + QLoRA | 0,741 |
 | 4 | Gemma-2-2B + QLoRA | 0,697 |
 | 5 | Phi-3.5-mini + QLoRA | 0,641 |
 
@@ -92,7 +93,7 @@ Documento consolidado para o capítulo de **Resultados e Discussão** da dissert
 
 **Referência:** benchmark zero-shot, Fase 2 deep dive ([`PHASE2_DEEP_DIVE.md`](../slm_benchmark_specialty/PHASE2_DEEP_DIVE.md)) — **n=50**, **19 classes**, T=0,7, 10 runs/caso, predição = moda.
 
-**Atenção:** o holdout dos pipelines usa **n=1.315**, **14 classes** e protocolo de produção/shadow. Os deltas abaixo são **indicativos**, não comparação pareada.
+**Atenção:** o holdout dos pipelines usa **n=1.315** e **14 classes**. Os deltas abaixo são **indicativos**, não comparação pareada.
 
 ### 4.1 Pipelines QLoRA vs. benchmark zero-shot (macro-F1)
 
@@ -129,23 +130,17 @@ Esta é a métrica mais adequada para avaliar o **efeito do fine-tuning**.
 
 ### Melhor pipeline global
 
-**Qwen2.5-7B-Instruct (baseline GGUF, sem QLoRA)** lidera em accuracy (77,6%) e macro-F1 (0,640), com fallback mínimo (0,4%) e latência p50 de 339 ms — melhor equilíbrio entre qualidade e tempo de inferência entre os SLMs.
+**Qwen2.5-7B-Instruct (baseline GGUF, sem QLoRA)** lidera em accuracy (77,6%) e macro-F1 (0,640), com latência p50 de 339 ms no holdout original.
 
-### Melhor custo-benefício
+### Qualidade com modelo menor
 
-**Qwen2.5-3B + QLoRA** aproxima-se do 7B (macro-F1 0,626 vs. 0,640; accuracy 74,1% vs. 77,6%) com modelo menor e ganho massivo sobre o base (+0,157 F1). Trade-off: latência p50 ~2,8 s (inferência HF com adapter).
+**Qwen2.5-3B + QLoRA** aproxima-se do 7B (macro-F1 0,626 vs. 0,640; accuracy 74,1% vs. 77,6%) com modelo menor e ganho sobre o base no mesmo holdout (+0,157 F1). Trade-off: latência p50 ~2,8 s (inferência HF com adapter).
 
-Para **latência mínima**, **TF-IDF + RF** (p50 53 ms), porém com fallback de 61,7% — a maior parte das predições é “Sem sugestão”.
-
-### Baseline RF competitivo?
-
-**Sim, parcialmente.** TF-IDF+RF fica em **4º lugar no macro-F1** (0,607), acima do Phi QLoRA e próximo do Gemma QLoRA. Em accuracy (72,2%) supera Gemma e Phi.
-
-Porém o **fallback de 61,7%** limita a utilidade operacional direta: o classificador abstém na maioria dos casos. Os SLMs (exceto Phi) operam com fallback < 9%.
+O baseline clássico retido é **TF-IDF + Random Forest** sobre `primary_text` (accuracy 0,742; macro-F1 0,624). McNemar contra o 7B: ver [`../specialty_rf_random_holdout/tfidf_rf_final/mcnemar_g2_g4.json`](../specialty_rf_random_holdout/tfidf_rf_final/mcnemar_g2_g4.json).
 
 ### Maior ganho com QLoRA
 
-**Qwen2.5-3B:** +0,157 macro-F1 e +16,4 pp de accuracy vs. base no mesmo holdout. O base 3B sem fine-tuning era o pior SLM do grupo (F1 0,469).
+**Qwen2.5-3B:** +0,157 macro-F1 e +16,4 pp de accuracy vs. base no mesmo holdout.
 
 ### Comportamentos inesperados
 
@@ -153,16 +148,14 @@ Porém o **fallback de 61,7%** limita a utilidade operacional direta: o classifi
 2. **Gemma-2-2B:** QLoRA **aumentou macro-F1** (+0,047) mas **reduziu accuracy** (−2,3 pp) — possível troca de erros entre classes frequentes e raras.
 3. **Gemma latência:** p50 de **10,9 s** no holdout com QLoRA — ordens de magnitude acima dos demais SLMs.
 4. **7B benchmark vs. holdout:** F1 superior no benchmark (0,784) que no holdout (0,640) — avaliações não são diretamente comparáveis (n, classes, split).
-5. **RF vs. SLM:** RF competitivo em F1 quando se ignora fallback; com cobertura operacional, SLMs são claramente superiores.
 
 ### Síntese para discussão
 
-| Objetivo | Pipeline recomendado |
-|----------|---------------------|
-| Máxima qualidade | Qwen2.5-7B baseline |
+| Objetivo | Pipeline |
+|----------|----------|
+| Máxima qualidade preditiva no holdout | Qwen2.5-7B baseline |
 | Qualidade com modelo menor + fine-tuning | Qwen2.5-3B + QLoRA |
-| Latência / custo computacional mínimo | TF-IDF + RF (com ressalva de fallback) |
-| Evitar | Phi QLoRA (sem ganho); Gemma QLoRA se latência for crítica |
+| Baseline clássico textual | TF-IDF + RF (`primary_text` only) |
 
 ---
 
@@ -179,11 +172,13 @@ Porém o **fallback de 61,7%** limita a utilidade operacional direta: o classifi
 
 | Pipeline | Arquivo de métricas |
 |----------|---------------------|
-| TF-IDF + RF | `teleconsultations/processed/experiments/specialty_rf_random_holdout/specialty_rh_tfidf_rf_metrics.json` |
+| TF-IDF + RF (retido) | `teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/metrics.json` |
 | Gemma QLoRA | `teleconsultations/processed/experiments/specialty_lora_random_holdout/specialty_rh_gemma2_2b_lora_full_metrics.json` |
 | Phi QLoRA | `teleconsultations/processed/experiments/specialty_lora_random_holdout/specialty_rh_phi35_mini_lora_full_metrics.json` |
 | Qwen3B QLoRA | `teleconsultations/processed/experiments/specialty_lora_random_holdout/specialty_rh_qwen25_3b_lora_full_metrics.json` |
 | Qwen7B baseline | `teleconsultations/processed/experiments/specialty_base_random_holdout/specialty_rh_qwen25_7b_base_metrics.json` |
+
+O JSON `specialty_rh_tfidf_rf_metrics.json` é proveniência de uma iteração anterior (TF-IDF + indicadores CIAP extraídos do texto) e não faz parte da comparação retida.
 
 ### Bases pareadas (pré-QLoRA, mesmo holdout)
 
@@ -195,22 +190,17 @@ Porém o **fallback de 61,7%** limita a utilidade operacional direta: o classifi
 
 ### Predições e artefatos auxiliares
 
-| Pipeline | Predições |
-|----------|-----------|
-| TF-IDF + RF | `specialty_rf_random_holdout/specialty_rh_tfidf_rf_predictions.csv` |
-| Qwen3B QLoRA | `specialty_lora_random_holdout/specialty_rh_qwen25_3b_lora_full_predictions.csv` |
-| Gemma QLoRA | `specialty_lora_random_holdout/specialty_rh_gemma2_2b_lora_full_predictions.csv` |
-| Phi QLoRA | `specialty_lora_random_holdout/specialty_rh_phi35_mini_lora_full_predictions.csv` |
-| Qwen7B base | `specialty_base_random_holdout/specialty_rh_qwen25_7b_base_predictions.csv` |
+Predições com texto clínico não são publicadas. McNemar do RF retido: `tfidf_rf_final/mcnemar_g2_g4.json`.
 
 ### Split, vocabulário e configuração
 
 | Arquivo | Conteúdo |
 |---------|----------|
-| `teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_train.csv` | Treino (350) |
-| `teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_test.csv` | Teste (1.315) |
+| `teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_train.csv` | Treino (350; privado) |
+| `teleconsultations/processed/experiments/cohort_random_holdout/split_20260529_193236/cohort_test.csv` | Teste (1.315; privado) |
 | `.../vocabulario_14_elegiveis.json` | 14 classes do holdout |
 | `configs/lora/specialty_random_holdout/*.json` | Hiperparâmetros QLoRA por modelo |
+| `configs/lora/specialty_random_holdout/tfidf_rf_text_only.json` | Configuração do baseline textual |
 
 ### Benchmark SLM (referência zero-shot)
 
@@ -242,15 +232,15 @@ python scripts/build_specialty_rh_comparison_table.py
   \caption{Resultados finais dos pipelines de classificação de especialidade (holdout $n=1.315$, 14 classes).}
   \label{tab:pipelines-finais}
   \small
-  \begin{tabular}{lrrrr}
+  \begin{tabular}{lrrr}
     \toprule
-    Pipeline & Acc. & Macro-F1 & Weighted-F1 & Fallback \\
+    Pipeline & Acc. & Macro-F1 & Weighted-F1 \\
     \midrule
-    Qwen2.5-7B (baseline) & 0,776 & 0,640 & 0,792 & 0,4\% \\
-    Qwen2.5-3B + QLoRA    & 0,741 & 0,626 & 0,767 & 0,5\% \\
-    TF-IDF + RF           & 0,722 & 0,607 & 0,736 & 61,7\% \\
-    Gemma-2-2B + QLoRA    & 0,697 & 0,612 & 0,743 & 8,5\% \\
-    Phi-3.5-mini + QLoRA  & 0,641 & 0,504 & 0,670 & 8,9\% \\
+    Qwen2.5-7B (baseline) & 0,776 & 0,640 & 0,792 \\
+    TF-IDF + RF           & 0,742 & 0,624 & 0,755 \\
+    Qwen2.5-3B + QLoRA    & 0,741 & 0,626 & 0,767 \\
+    Gemma-2-2B + QLoRA    & 0,697 & 0,612 & 0,743 \\
+    Phi-3.5-mini + QLoRA  & 0,641 & 0,504 & 0,670 \\
     \bottomrule
   \end{tabular}
 \end{table}
