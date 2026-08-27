@@ -33,7 +33,7 @@ REPO = Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from scripts.run_slm_benchmark_v2_stable import (  # noqa: E402
+from scripts.slm_benchmark_runtime import (  # noqa: E402
     _call_llama_cpp,
     _gpu_mem_used_mb,
     _process_ram_mb,

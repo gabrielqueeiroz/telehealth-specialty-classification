@@ -1,10 +1,10 @@
 """
-Runner LoRA v2-lite (HF/PEFT) para smoke/full/cpu_vs_gpu.
+QLoRA training/eval runner (Hugging Face Transformers + PEFT).
 
 Uso:
-  python teleconsultations/train_lora_hf.py --config configs/lora/v2_lite_qwen25_3b.json --mode smoke
-  python teleconsultations/train_lora_hf.py --config configs/lora/v2_lite_qwen25_3b.json --mode full
-  python teleconsultations/train_lora_hf.py --config configs/lora/v2_lite_qwen25_3b.json --mode cpu_vs_gpu
+  python teleconsultations/train_lora_hf.py --config configs/lora/specialty_random_holdout/qwen2.5_3b.json --mode smoke
+  python teleconsultations/train_lora_hf.py --config configs/lora/specialty_random_holdout/qwen2.5_3b.json --mode full
+  python teleconsultations/train_lora_hf.py --config configs/lora/specialty_random_holdout/gemma2_2b.json --mode full
 """
 
 from __future__ import annotations

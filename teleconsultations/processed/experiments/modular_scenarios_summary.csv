@@ -1,6 +1,0 @@
-scenario_id,description,n_samples,n_classes,n_features_text,n_features_ontology,n_features_context,threshold,low_confidence_threshold,accuracy,macro_f1,weighted_f1,fallback_count,fallback_rate
-A9,Completo sem ontologia (texto+contexto),1580,18,8000,0,99,,,0.7816455696202531,0.5903435126457305,0.7495557525779516,0,0.0
-A6,Completo + fallback confianca,1580,18,8000,25,99,0.2,0.25,0.7816455696202531,0.5778494704264685,0.7438455498295025,39,0.12341772151898735
-A5,Completo desacoplado (texto+ontologia+contexto),1580,18,8000,25,99,,,0.7816455696202531,0.5778494704264685,0.7438455498295025,0,0.0
-A3,Texto + ontologia (CIAP),1580,18,8000,25,0,,,0.7658227848101266,0.5675084507532754,0.7324697526947167,0,0.0
-A1,Texto puro monolitico,1580,18,8000,0,0,,,0.7563291139240507,0.5551779725629626,0.7227862175562624,0,0.0

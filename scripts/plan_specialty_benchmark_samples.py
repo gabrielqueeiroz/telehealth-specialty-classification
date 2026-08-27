@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from scripts.run_slm_benchmark_v2_stable import (  # noqa: E402
+from scripts.slm_benchmark_runtime import (  # noqa: E402
     load_v2_stable_cohort,
     specialty_distribution_table,
     stratified_sample,
@@ -86,7 +86,7 @@ def main() -> None:
     for phase_key, (sample, dist, n_cases, fname) in phase_dirs.items():
         pdir = FIXED_ROOT / phase_key
         pdir.mkdir(parents=True, exist_ok=True)
-        from scripts.run_slm_benchmark_v2_stable import build_sample_export
+        from scripts.slm_benchmark_runtime import build_sample_export
 
         export = build_sample_export(sample, TAG)
         export.to_csv(pdir / fname, index=False, encoding="utf-8")

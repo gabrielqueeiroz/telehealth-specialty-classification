@@ -3,7 +3,6 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from teleconsultations.run_modular_scenarios import _compute_split_indices as modular_split_indices
 from teleconsultations.run_shadow_mode_experiment import _compute_split_indices as shadow_split_indices
 
 
@@ -81,13 +80,6 @@ class SplitIndicesTests(unittest.TestCase):
                 test_size=0.4,
                 time_col="registration_datetime",
             )
-
-    def test_modular_split_indices_rules(self):
-        self._assert_temporal_split_shapes(modular_split_indices)
-        self._assert_random_split_shapes(modular_split_indices)
-        self._assert_invalid_mode_raises(modular_split_indices)
-        self._assert_missing_time_col_raises(modular_split_indices)
-        self._assert_not_enough_valid_dates_raises(modular_split_indices)
 
     def test_shadow_split_indices_rules(self):
         self._assert_temporal_split_shapes(shadow_split_indices)

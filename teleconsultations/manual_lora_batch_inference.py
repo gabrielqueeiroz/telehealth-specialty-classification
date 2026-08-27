@@ -1,14 +1,13 @@
 """
-Inferencia manual em lote para SLM + LoRA (dados fora do dataset).
+Batch inference for a QLoRA-adapted SLM (private data, not in this snapshot).
 
-Uso exemplo:
+Example:
   python teleconsultations/manual_lora_batch_inference.py \
-    --config configs/lora/v2_lite_qwen25_3b_explain_20260428.json \
-    --input-csv data/manual_cases_20.csv \
+    --config configs/lora/specialty_random_holdout/qwen2.5_3b.json \
+    --input-csv path/to/private_cases.csv \
     --text-col primary_text \
     --label-col specialty_label \
-    --output-csv teleconsultations/processed/experiments/v2_latest_slm_lora/manual_cases_20_predictions.csv \
-    --operational-explain
+    --output-csv path/to/predictions.csv
 """
 
 from __future__ import annotations
