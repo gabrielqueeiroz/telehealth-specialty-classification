@@ -2,11 +2,15 @@
 TF-IDF + Random Forest — random holdout fixo (mesma coorte dos experimentos SLM).
 
 Treina no cohort_train.csv e avalia no cohort_test.csv (1315 casos, 14 classes).
-Features: TF-IDF(primary_text) + CIAP extraido do texto (code_dict).
+O baseline retido usa somente TF-IDF de `primary_text`
+(`configs/lora/specialty_random_holdout/tfidf_rf_text_only.json` /
+`scripts/consolidate_tfidf_rf_final_baseline.py`).
+
+Este runner ainda aceita flags de features do JSON de holdout para reproduzir
+execucoes historicas; nao redefine o baseline retido.
 
 Uso:
-  python scripts/run_specialty_tfidf_rf_holdout.py
-  python scripts/run_specialty_tfidf_rf_holdout.py --config configs/lora/specialty_random_holdout/qwen2.5_3b.json
+  python scripts/run_specialty_tfidf_rf_holdout.py --config configs/lora/specialty_random_holdout/tfidf_rf_text_only.json
 """
 
 from __future__ import annotations
@@ -32,10 +36,10 @@ if str(REPO) not in sys.path:
 
 from teleconsultations.dataset import _extract_code_dict  # noqa: E402
 from teleconsultations.inference import suggest_labels_with_threshold  # noqa: E402
-from teleconsultations.run_shadow_mode_experiment import (  # noqa: E402
-    _compute_critical_recall,
-    _measure_inference_latency_ms,
-    _multiclass_brier_score,
+from scripts.evaluation_utils import (  # noqa: E402
+    compute_critical_recall,
+    measure_inference_latency_ms,
+    multiclass_brier_score,
 )
 
 DEFAULT_CONFIG = REPO / "configs/lora/specialty_random_holdout/qwen2.5_3b.json"
@@ -205,13 +209,13 @@ def run_tfidf_rf_holdout(
         output_dict=True,
         zero_division=0,
     )
-    critical_recall, critical_available = _compute_critical_recall(
+    critical_recall, critical_available = compute_critical_recall(
         y_test,
         pred,
         le.classes_.tolist(),
         critical_classes,
     )
-    latency_p50_ms, latency_p95_ms = _measure_inference_latency_ms(clf, x_test)
+    latency_p50_ms, latency_p95_ms = measure_inference_latency_ms(clf, x_test)
 
     top1_from_threshold = []
     for s in suggestions:
@@ -250,7 +254,7 @@ def run_tfidf_rf_holdout(
             top_k_accuracy_score(y_test, proba_full, k=3, labels=np.arange(len(le.classes_)))
         ),
         "cohen_kappa": float(cohen_kappa_score(y_test, pred)),
-        "brier_score": float(_multiclass_brier_score(y_test, proba_full, len(le.classes_))),
+        "brier_score": float(multiclass_brier_score(y_test, proba_full, len(le.classes_))),
         "critical_recall_macro": critical_recall,
         "critical_classes_evaluated": critical_available,
         "fallback_rate": float(fallback_count / len(suggestions)),
@@ -272,7 +276,7 @@ def run_tfidf_rf_holdout(
         "low_confidence_threshold": low_confidence_threshold,
         "top_k": top_k,
         "experiment_id": exp_id,
-        "pipeline": "tfidf_rf_shadow",
+        "pipeline": "tfidf_rf_holdout",
         "validation_mode": ev_cfg.get("validation_mode", "random_holdout"),
         "cohort_split_id": cfg.get("dataset", {}).get("cohort_split_id"),
         "prompt_version": None,

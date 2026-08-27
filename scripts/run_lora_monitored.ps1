@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$logsDir = Join-Path $projectRoot "teleconsultations\processed\experiments\v2_latest_slm_lora\logs"
+$logsDir = Join-Path $projectRoot "teleconsultations\processed\experiments\specialty_lora_random_holdout\logs"
 New-Item -ItemType Directory -Force -Path $logsDir | Out-Null
 
 $runId = "{0}_{1}" -f ([System.IO.Path]::GetFileNameWithoutExtension($ConfigPath)), $Mode
@@ -22,13 +22,7 @@ $telemetryCsv = Join-Path $logsDir "$runId`_$stamp.telemetry.csv"
 
 "timestamp,process_id,cpu_seconds,working_set_mb,gpu_util_percent,gpu_mem_used_mb,gpu_mem_total_mb,gpu_temp_c,gpu_power_w" | Out-File -FilePath $telemetryCsv -Encoding utf8
 
-$externalCmd = "python teleconsultations/train_lora_hf.py --config `"$ConfigPath`" --mode `"$Mode`""
-# cpu_vs_gpu nao precisa do orquestrador; executar direto evita problemas de quoting aninhado no Windows.
-if ($Mode -eq "cpu_vs_gpu") {
-  $cmdArgs = "teleconsultations/train_lora_hf.py --config `"$ConfigPath`" --mode `"$Mode`""
-} else {
-  $cmdArgs = "teleconsultations/run_v2_lora_experiment.py --config `"$ConfigPath`" --mode `"$Mode`" --external-command `"$externalCmd`""
-}
+$cmdArgs = "teleconsultations/train_lora_hf.py --config `"$ConfigPath`" --mode `"$Mode`""
 
 "[$(Get-Date -Format o)] START python $cmdArgs" | Tee-Object -FilePath $metaLog -Append | Out-Null
 

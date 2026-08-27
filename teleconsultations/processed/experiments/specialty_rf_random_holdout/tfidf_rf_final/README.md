@@ -1,6 +1,10 @@
-# TF-IDF-only + Random Forest — candidato a baseline final
+# TF-IDF-only + Random Forest — retained classical baseline
 
-Artefato **novo**. Nao substitui `specialty_rh_tfidf_rf_*`.
+This directory is the **retained / current** classical baseline for the master's specialty-classification experiment: TF-IDF on `primary_text` + Random Forest, without a CIAP indicator block and without confidence-threshold fallback.
+
+Metric values below were **not** edited. Historical fields in `experiment_config.json` (for example `candidate_for`) record how the artifact was originally generated and were left unchanged.
+
+`specialty_rh_tfidf_rf_*` remains as provenance of an earlier text+CIAP iteration and is not the current baseline.
 
 ## Pipeline
 

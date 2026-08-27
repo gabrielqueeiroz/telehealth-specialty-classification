@@ -28,7 +28,7 @@ AGGREGATE = OUT / "pipelines_final_aggregate.csv"
 FALLBACK = {"", "Sem sugestao", "sem sugestao", "nan"}
 
 PREDICTIONS: dict[str, tuple[Path, str]] = {
-    "tfidf_rf": (EXP / "specialty_rf_random_holdout/specialty_rh_tfidf_rf_predictions.csv", "y_pred_model"),
+    "tfidf_rf": (EXP / "specialty_rf_random_holdout/tfidf_rf_final/predictions.csv", "y_pred"),
     "qwen25_7b": (
         EXP / "specialty_base_random_holdout/specialty_rh_qwen25_7b_base_predictions.csv",
         "y_pred",

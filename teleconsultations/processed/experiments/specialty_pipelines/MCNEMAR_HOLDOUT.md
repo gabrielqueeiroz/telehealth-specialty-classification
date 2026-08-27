@@ -6,6 +6,8 @@ Comparação pareada por acerto/erro (predição vs. rótulo humano). McNemar co
 
 **Melhor QLoRA (G3/G4):** Qwen2.5-3B + QLoRA (macro-F1 = 0.626 no holdout).
 
+G1 e G3 (somente SLM) usam `mcnemar_holdout_results.json`. G2 e G4 contra o baseline clássico **retido** usam [`../specialty_rf_random_holdout/tfidf_rf_final/mcnemar_g2_g4.json`](../specialty_rf_random_holdout/tfidf_rf_final/mcnemar_g2_g4.json) (TF-IDF textual). Os pares históricos contra o RF com indicadores CIAP permanecem em `mcnemar_holdout_results.json` / `G2_historical` / `G4_historical`.
+
 ---
 
 ## G1 — Impacto do QLoRA (base vs fine-tuned)
@@ -75,24 +77,24 @@ Comparação pareada por acerto/erro (predição vs. rótulo humano). McNemar co
 
 ## G2 — SLM de referência vs baseline clássico
 
-### Qwen2.5-7B-Instruct (baseline GGUF) vs. TF-IDF + Random Forest
+### Qwen2.5-7B-Instruct (baseline GGUF) vs. TF-IDF + Random Forest (text-only)
+
+Fonte: `tfidf_rf_final/mcnemar_g2_g4.json` (`G2`).
 
 | Métrica | Qwen2.5-7B-Instruct (baseline GGUF) | TF-IDF + Random Forest |
 |---------|------------------:|------------------:|
-| Accuracy | 77.6% | 72.2% |
+| Accuracy | 77.6% | 74.2% |
 
 | Célula | n | Interpretação |
 |--------|--:|---------------|
-| Ambos corretos | 767 | — |
-| Só A correto | 254 | discordante |
-| Só B correto | 183 | discordante |
-| Ambos errados | 111 | — |
+| Ambos corretos | 787 | — |
+| Só A correto | 234 | discordante |
+| Só B correto | 189 | discordante |
+| Ambos errados | 105 | — |
 
-- χ² = 11.213
-- p = 0.0008123
-- p (Bonferroni no grupo) = 0.0008123
+- χ² = 4.577
+- p = 0.03241
 - Significativo (α=0,05): sim
-- Significativo (Bonferroni): sim
 - Melhor accuracy: **Qwen2.5-7B-Instruct (baseline GGUF)**
 
 ## G3 — Melhor QLoRA vs Qwen2.5-7B baseline
@@ -120,22 +122,22 @@ Comparação pareada por acerto/erro (predição vs. rótulo humano). McNemar co
 
 ## G4 — Melhor QLoRA vs baseline clássico
 
-### Qwen2.5-3B + QLoRA vs. TF-IDF + Random Forest
+### Qwen2.5-3B + QLoRA vs. TF-IDF + Random Forest (text-only)
+
+Fonte: `tfidf_rf_final/mcnemar_g2_g4.json` (`G4`).
 
 | Métrica | Qwen2.5-3B + QLoRA | TF-IDF + Random Forest |
 |---------|------------------:|------------------:|
-| Accuracy | 74.1% | 72.2% |
+| Accuracy | 74.1% | 74.2% |
 
 | Célula | n | Interpretação |
 |--------|--:|---------------|
-| Ambos corretos | 741 | — |
-| Só A correto | 233 | discordante |
-| Só B correto | 209 | discordante |
-| Ambos errados | 132 | — |
+| Ambos corretos | 756 | — |
+| Só A correto | 218 | discordante |
+| Só B correto | 220 | discordante |
+| Ambos errados | 121 | — |
 
-- χ² = 1.197
-- p = 0.274
-- p (Bonferroni no grupo) = 0.274
+- χ² = 0.002
+- p = 0.962
 - Significativo (α=0,05): não
-- Significativo (Bonferroni): não
-- Melhor accuracy: **Qwen2.5-3B + QLoRA**
+- Melhor accuracy (empate estatístico): **TF-IDF-only + Random Forest** (diferença de 2 casos)

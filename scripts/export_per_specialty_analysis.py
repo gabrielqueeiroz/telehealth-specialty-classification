@@ -62,8 +62,8 @@ PIPELINES = [
     {
         "pipeline_name": "TF-IDF + Random Forest",
         "key": "tfidf_rf",
-        "predictions": BASE / "specialty_rf_random_holdout/specialty_rh_tfidf_rf_predictions.csv",
-        "pred_col": "y_pred_model",
+        "predictions": BASE / "specialty_rf_random_holdout/tfidf_rf_final/predictions.csv",
+        "pred_col": "y_pred",
         "base_predictions": None,
     },
 ]

@@ -4,6 +4,7 @@ Gera tabela comparativa LoRA vs base (random holdout, JSON v3).
 Le metricas em:
   specialty_lora_random_holdout/specialty_rh_*_full_metrics.json
   specialty_base_random_holdout/specialty_rh_*_base_metrics.json
+  specialty_rf_random_holdout/tfidf_rf_final/metrics.json
 """
 
 from __future__ import annotations
@@ -14,7 +15,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 LORA_DIR = REPO / "teleconsultations/processed/experiments/specialty_lora_random_holdout"
 BASE_DIR = REPO / "teleconsultations/processed/experiments/specialty_base_random_holdout"
-RF_DIR = REPO / "teleconsultations/processed/experiments/specialty_rf_random_holdout"
+RF_METRICS = (
+    REPO
+    / "teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/metrics.json"
+)
 OUT_MD = REPO / "docs/tabela_specialty_rh_lora_vs_base.md"
 
 MODELS = (
@@ -55,14 +59,13 @@ def _ms(x: float | int | None) -> str:
 
 def _row(model: str, lora: str, m: dict | None) -> str:
     if m is None:
-        return f"| {model} | {lora} | — | — | — | — | — | — | — |"
+        return f"| {model} | {lora} | — | — | — | — | — | — |"
     return (
         f"| {model} | {lora} "
         f"| {m.get('n_eval', '—')} "
         f"| {_pct(m.get('accuracy'))} "
         f"| {_f1(m.get('macro_f1'))} "
         f"| {_f1(m.get('weighted_f1'))} "
-        f"| {_pct(m.get('fallback_rate'))} "
         f"| {_ms(m.get('latency_p50_ms'))} "
         f"| {_ms(m.get('latency_p95_ms'))} |"
     )
@@ -73,11 +76,12 @@ def main() -> None:
         "# Especialidade — random holdout (14 classes): LoRA vs base",
         "",
         "Protocolo: `specialty_chat_json_v3`, holdout estratificado (1315 teste).",
-        "Qwen 2.5-7B base: inferencia **GGUF Q4_K_M** via llama.cpp (ambiente de deploy). Demais bases: HF 4-bit.",
-        "TF-IDF+RF: treino 350 / teste 1315, features texto+CIAP, threshold 0.35 (`run_shadow_mode_experiment`).",
+        "Qwen 2.5-7B base: inferencia **GGUF Q4_K_M** via llama.cpp. Demais bases: HF 4-bit.",
+        "TF-IDF + RF: baseline clássico retido — `primary_text` only, sem bloco CIAP, decisão argmax (`tfidf_rf_final`).",
+        "Latência p50/p95 dos SLMs vem dos JSON originais de holdout. O artefato `tfidf_rf_final` não registra latência de inferência.",
         "",
-        "| Modelo | LoRA | n | Accuracy | Macro-F1 | Weighted-F1 | Fallback | p50 ms | p95 ms |",
-        "|---|:---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Modelo | LoRA | n | Accuracy | Macro-F1 | Weighted-F1 | p50 ms | p95 ms |",
+        "|---|:---:|---:|---:|---:|---:|---:|---:|",
     ]
 
     missing: list[str] = []
@@ -98,9 +102,9 @@ def main() -> None:
             missing.append(f"{stem}_base_metrics.json")
         lines.append(_row(display, "não", base))
 
-    rf = _load(RF_DIR / "specialty_rh_tfidf_rf_metrics.json")
+    rf = _load(RF_METRICS)
     if rf is None:
-        missing.append("specialty_rh_tfidf_rf_metrics.json")
+        missing.append("tfidf_rf_final/metrics.json")
     lines.append(_row("TF-IDF + RF", "n/a", rf))
 
     if missing:

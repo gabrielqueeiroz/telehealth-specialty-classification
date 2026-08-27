@@ -1,4 +1,4 @@
-"""Consolida TF-IDF-only + RF como candidato a baseline final (sem sobrescrever historicos).
+"""Consolida TF-IDF-only + RF como baseline classico retido (sem sobrescrever historicos).
 
 Uso:
   python scripts/consolidate_tfidf_rf_final_baseline.py
@@ -469,9 +469,9 @@ def main() -> None:
         return "\n".join(lines)
 
     md = []
-    md.append("# TF-IDF-only + Random Forest — candidato a baseline final")
+    md.append("# TF-IDF-only + Random Forest — retained classical baseline")
     md.append("")
-    md.append("Artefato **novo**. Nao substitui `specialty_rh_tfidf_rf_*`.")
+    md.append("Baseline classico retido. Nao sobrescreve `specialty_rh_tfidf_rf_*` (proveniencia).")
     md.append("")
     md.append("## Pipeline")
     md.append("")

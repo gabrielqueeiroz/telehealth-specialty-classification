@@ -1,40 +1,58 @@
 # Telehealth Medical-Specialty Classification
 
-Graduate research on **medical-specialty classification** from teleconsultation request text. The work compares a classical baseline (TF-IDF + Random Forest), parameter-efficient fine-tuning (QLoRA on small instruction models), and a larger **base** language model served locally as GGUF.
-
-This repository is a **sanitized public snapshot** of the experiment code, configs, and aggregate metrics. The underlying healthcare dataset is private and is not included.
-
-## Overview
-
-Telehealth regulation often requires routing a free-text clinical request to an appropriate medical specialty. This project studies that **recommendation / classification** problem on a private Brazilian teleconsultation corpus.
-
-The retained experimental comparison uses a stratified random holdout (`split_20260529_193236`), **14 eligible specialties**, **350** training cases and **1,315** test cases. Models emit a **structured JSON** specialty label (or an abstention). Evaluation covers predictive metrics and computational cost (latency, fallback rate).
+Graduate research on **medical-specialty classification** from teleconsultation request text. This public repository is a sanitized snapshot of the **retained** master's experiment: code, configs, and aggregate metrics. The healthcare dataset is private and is not included.
 
 This is **ongoing master's research**, not a production triage system and not a published paper.
 
-## Research question / objective
+## Current experiment
 
-How well can classical text classification and locally run small language models (with and without QLoRA) recommend a medical specialty from teleconsultation text, under a shared holdout, closed specialty vocabulary, and JSON output contract?
+```text
+Updated telehealth holdout
+    |
+    +-- TF-IDF + Random Forest
+    |     - primary_text only
+    |     - no CIAP feature block
+    |     - no fallback
+    |
+    +-- QLoRA SLMs
+    |     - Gemma-2-2B
+    |     - Qwen2.5-3B
+    |     - Phi-3.5-mini
+    |
+    +-- Base local model
+          - Qwen2.5-7B-Instruct
+          - GGUF
+          - llama.cpp
+          - no LoRA
+```
 
-A parallel earlier line of work extracted CIAP-2 codes with SLMs; that protocol is documented as experimental history, not as the retained specialty-holdout ranking.
+These are **separate pipelines** on the same holdout, not a stacked production system.
 
-## Experimental approaches
+Evaluation covers predictive performance and computational/runtime benchmarking where the original holdout logs support it.
 
-These were **separate pipelines** on the same holdout, not a single stacked production system.
+| Item | Value | Source |
+|------|--------|--------|
+| Split | `split_20260529_193236` | holdout configs / `vocabulario_14_elegiveis.json` |
+| Cohort | v2-stable: `completed`, `min_label_count=5`, registration ≥ 2025-01-01 | cohort builder / methodology notes |
+| Classes | **14** eligible specialties | `vocabulario_14_elegiveis.json` |
+| Train / test | **350** / **1,315** | 25 train cases per class (`min_class_n=30`) |
+| SLM output | JSON `{"specialty": "<label>"}` or `{"specialty": ""}` | prompt `specialty_chat_json_v3` |
 
-### Classical ML baseline
+## Pipelines
 
-TF-IDF on `primary_text` plus CIAP-derived features, `RandomForestClassifier`, confidence threshold and operational fallback (`Sem sugestao` / empty specialty). Holdout runner: `scripts/run_specialty_tfidf_rf_holdout.py`. Older qualification ablations (feature blocks A1–A9, SHAP explanations) live in `teleconsultations/run_modular_scenarios.py` and related scripts; they are **not** the final five-pipeline table.
+### TF-IDF + Random Forest
+
+Retained classical baseline: sparse TF-IDF on `primary_text` and `RandomForestClassifier` with argmax (sklearn `predict()`). No CIAP indicator block. Artifact: [`tfidf_rf_final/metrics.json`](teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/metrics.json) (`n_features_ciap=0`). Runner: `scripts/consolidate_tfidf_rf_final_baseline.py`. Config: `configs/lora/specialty_random_holdout/tfidf_rf_text_only.json`.
+
+The baseline was simplified to a text-only TF-IDF + Random Forest pipeline so that the classical baseline matches the final textual specialty-classification formulation.
 
 ### Base language-model evaluation
 
-Qwen2.5-7B-Instruct was evaluated **without QLoRA**, as local **GGUF Q4_K_M** inference through llama.cpp (`scripts/eval_specialty_base_gguf_holdout.py`), using prompt version `specialty_chat_json_v3`.
+The 2B–3.8B instruction models were also evaluated **without** adapters on the same holdout (`teleconsultations/processed/experiments/specialty_base_random_holdout/`). Zero-shot GGUF screening with structured JSON (different n and 19 classes) is under `teleconsultations/processed/experiments/slm_benchmark_specialty/` and is **not** the 14-class ranking.
 
-Zero-shot SLM screening (GGUF, structured JSON, multiple samples per case) is documented under `teleconsultations/processed/experiments/slm_benchmark_specialty/`. That screening used a different sample size and class set than the holdout ranking.
+### QLoRA-adapted SLMs
 
-### Parameter-efficient fine-tuning
-
-QLoRA (4-bit NF4, Hugging Face Transformers + PEFT) was applied to:
+QLoRA (4-bit NF4, Hugging Face Transformers + PEFT) on:
 
 - `google/gemma-2-2b-it`
 - `Qwen/Qwen2.5-3B-Instruct`
@@ -42,11 +60,15 @@ QLoRA (4-bit NF4, Hugging Face Transformers + PEFT) was applied to:
 
 Shared holdout configs: `configs/lora/specialty_random_holdout/`. Training entrypoint: `teleconsultations/train_lora_hf.py`.
 
-**Qwen2.5-7B was not QLoRA fine-tuned.** A config file sits under `configs/lora/` for path convenience; the executed 7B holdout used GGUF base evaluation (`lora_enabled: false` in the metrics artifact).
+### Qwen2.5-7B-Instruct (base GGUF)
+
+Evaluated **without QLoRA**, as local **GGUF Q4_K_M** inference through **llama.cpp** (`scripts/eval_specialty_base_gguf_holdout.py`). Metrics: `specialty_rh_qwen25_7b_base_metrics.json` (`lora_enabled: false`, `backend: gguf_llama_cpp`).
+
+`configs/lora/specialty_random_holdout/qwen2.5_7b.json` is used for dataset paths. It still contains a legacy `"method": "qlora"` field; that field does **not** describe the executed 7B run.
+
+Docker Compose (`docker-compose.slm-benchmark.yml`) starts **local llama.cpp servers** for GGUF experiments. It is not a production deployment.
 
 ## Models
-
-Values below are taken from repository configs and result artifacts. Do not treat the 7B row as a QLoRA run.
 
 | Model | Role | Runtime | Adaptation |
 |-------|------|---------|------------|
@@ -56,49 +78,37 @@ Values below are taken from repository configs and result artifacts. Do not trea
 | Qwen2.5-3B-Instruct | SLM | Hugging Face 4-bit | QLoRA r=16, α=32, 2 epochs |
 | Qwen2.5-7B-Instruct Q4_K_M | Base SLM | llama.cpp GGUF | **None (not QLoRA)** |
 
-QLoRA target modules and other hyperparameters are in `configs/lora/specialty_random_holdout/*.json`. Hardware observed in experiment docs: AMD Ryzen 7 5800H, NVIDIA RTX 3060 Laptop (6 GB), 16 GB RAM.
-
-## Evaluation
-
-On the specialty holdout, scripts report:
-
-- accuracy, macro-F1, weighted-F1
-- fallback / abstention rate
-- critical-class recall (Cardiologia, Neurologia Adulto, Neurologia Pediátrica)
-- latency p50 / p95 where logged
-- McNemar tests between pipelines (`scripts/run_mcnemar_specialty_holdout.py`)
-
-SLM outputs follow a JSON object `{"specialty": "<label>"}` or abstention `{"specialty": ""}`. Parsing helpers: `teleconsultations/slm_benchmark_specialty_prompt.py`.
+Hardware observed in experiment docs: AMD Ryzen 7 5800H, NVIDIA RTX 3060 Laptop (6 GB), 16 GB RAM.
 
 ## Results
 
-**Final retained comparison** (same holdout, 14 classes, n=1,315 test). Source: [`pipelines_final_aggregate.csv`](teleconsultations/processed/experiments/specialty_pipelines/pipelines_final_aggregate.csv) and [`PIPELINES_RESULTADOS_FINAIS.md`](teleconsultations/processed/experiments/specialty_pipelines/PIPELINES_RESULTADOS_FINAIS.md).
+Figures are copied from versioned artifacts. They were **not** recomputed for this snapshot. SLM accuracy / macro-F1 come from the original holdout metrics JSON. The Random Forest row is the retained text-only baseline (`tfidf_rf_final`).
 
-| Pipeline | Accuracy | Macro-F1 | Fallback rate |
-|----------|----------|----------|----------------|
-| Qwen2.5-7B-Instruct (base GGUF, no QLoRA) | 0.776 | 0.640 | 0.4% |
-| Qwen2.5-3B + QLoRA | 0.741 | 0.626 | 0.5% |
-| TF-IDF + Random Forest | 0.722 | 0.607 | 61.7% |
-| Gemma-2-2B + QLoRA | 0.697 | 0.612 | 8.5% |
-| Phi-3.5-mini + QLoRA | 0.641 | 0.504 | 8.9% |
+The public aggregate table was updated after the methodological scope was finalized.
 
-These figures are copied from versioned aggregate artifacts. They were not recomputed for this public snapshot.
+| Pipeline | Accuracy | Macro-F1 | Source |
+|----------|----------|----------|--------|
+| TF-IDF + Random Forest | 0.742 | 0.624 | [`tfidf_rf_final/metrics.json`](teleconsultations/processed/experiments/specialty_rf_random_holdout/tfidf_rf_final/metrics.json) |
+| Gemma-2-2B + QLoRA | 0.697 | 0.612 | `specialty_rh_gemma2_2b_lora_full_metrics.json` |
+| Phi-3.5-mini + QLoRA | 0.641 | 0.504 | `specialty_rh_phi35_mini_lora_full_metrics.json` |
+| Qwen2.5-3B + QLoRA | 0.741 | 0.626 | `specialty_rh_qwen25_3b_lora_full_metrics.json` |
+| Qwen2.5-7B-Instruct (base GGUF, no QLoRA) | 0.776 | 0.640 | `specialty_rh_qwen25_7b_base_metrics.json` |
 
-**Qualification-era RF / shadow-mode numbers** (modular Ax scenarios, different class sets and protocols) are **not comparable** to the table above. See [`results/README.md`](results/README.md). Case-level predictions and clinical error excerpts are omitted from this public snapshot.
+Evaluation also logs critical-class recall (Cardiologia, Neurologia Adulto, Neurologia Pediátrica) and latency p50/p95 where the original holdout artifacts recorded them. Pairwise McNemar tests for the retained RF are in `tfidf_rf_final/mcnemar_g2_g4.json`. See [`results/README.md`](results/README.md) and [`docs/methodology.md`](docs/methodology.md).
+
+Case-level predictions and clinical error excerpts are omitted.
 
 ## Repository structure
 
-```
+```text
 configs/lora/          Holdout and QLoRA JSON configs
 teleconsultations/     Dataset, RF, QLoRA, prompts, inference
 scripts/               Experiment runners and analysis
 tests/                 Unit tests with synthetic fixtures
-docs/                  Methodology (English entry points + Portuguese research notes)
-results/               Map of public aggregate artifacts vs private files
+docs/                  Methodology and reproducibility
+results/               Map of public aggregate artifacts
 data/synthetic/        Synthetic input examples only
 ```
-
-Docker Compose files start **local llama.cpp servers** for GGUF experiments. They are not a production deployment.
 
 ## Reproducing the experiments
 
@@ -110,23 +120,13 @@ Full training and holdout evaluation **cannot be reproduced without the private 
 4. Optional: `docker compose -f docker-compose.slm-benchmark.yml --profile qwen7b up` after placing GGUF files in `./models/` (gitignored).
 5. Unit tests that do not load private CSVs (see `docs/reproducibility.md`).
 
-`requirements.txt` is a freeze of a broader local environment and includes unused packages (including LangChain). Experiment code does not import LangChain.
-
-Expected private inputs are described in [`data/README.md`](data/README.md).
+Expected private inputs: [`data/README.md`](data/README.md).
 
 ## Data availability / privacy
 
-The teleconsultation dataset is **private healthcare data** and is not distributed. This public snapshot excludes raw requests, patient identifiers, cohort CSVs with clinical text, prediction files with `primary_text`, and error analyses that quote cases.
+The teleconsultation dataset is **private healthcare data** and is not distributed. This snapshot excludes raw requests, patient identifiers, cohort CSVs with clinical text, prediction files with `primary_text`, and error analyses that quote cases.
 
 Synthetic examples in `data/synthetic/` are labeled as such and are not substitutes for the research corpus.
-
-## Experimental history
-
-Earlier work evaluated **TinyLlama and other SLMs** via GGUF / llama.cpp (CIAP-2 extraction and specialty zero-shot screening). TinyLlama did not produce usable structured JSON for specialty classification in the screening protocol.
-
-A qualification pipeline compared TF-IDF + Random Forest feature blocks and SHAP-style explanations. Dense-embedding / SHAP work remains in the code as an exploratory branch; it is **not** the retained holdout ranking.
-
-There is no Raspberry Pi or RAG implementation in this repository. Details: [`docs/experimental-history.md`](docs/experimental-history.md).
 
 ## Research status
 

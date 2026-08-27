@@ -1,5 +1,7 @@
 # Análise por especialidade — pipelines finais
 
+> A tabela RF da seção 1 usa [`../specialty_rf_random_holdout/tfidf_rf_final/per_class.csv`](../specialty_rf_random_holdout/tfidf_rf_final/per_class.csv). Rankings e colunas RF nas seções 2+ ainda refletem o holdout anterior (texto+indicadores CIAP) em `f1_by_specialty_wide.csv` e não foram recalculados.
+
 Documento consolidado para a subseção **Análise por especialidade** do capítulo de Resultados e Discussão.
 
 **Protocolo:** holdout estratificado `split_20260529_193236`, **14 classes**, **n=1.315** teste.  
@@ -7,7 +9,7 @@ Documento consolidado para a subseção **Análise por especialidade** do capít
 
 **CSVs gerados:** [`per_class_all_pipelines.csv`](per_class_all_pipelines.csv) · [`f1_by_specialty_wide.csv`](f1_by_specialty_wide.csv) · [`specialty_rankings.csv`](specialty_rankings.csv) · [`qlora_delta_f1_by_specialty.csv`](qlora_delta_f1_by_specialty.csv)
 
-**Nota RF:** P/R/F1 por classe usam `y_pred_model` (top-1 do classificador). O `fallback_rate` global (61,7%) refere-se à regra de confiança `y_pred_threshold`.
+**Nota RF (seção 1):** P/R/F1 por classe do baseline retido (`tfidf_rf_final`, argmax sobre TF-IDF de `primary_text`).
 
 ---
 
@@ -91,22 +93,24 @@ Documento consolidado para a subseção **Análise por especialidade** do capít
 
 ### TF-IDF + Random Forest
 
+Fonte: `tfidf_rf_final/per_class.csv`.
+
 | Especialidade | Precision | Recall | F1 | Support |
 |---------------|----------:|-------:|---:|--------:|
-| Cardiologia | 0,848 | 0,665 | 0,746 | 227 |
-| Cirurgia Geral | 0,658 | 0,754 | 0,703 | 130 |
-| Dermatologia | 0,866 | 0,803 | 0,834 | 290 |
-| Endocrinologia | 0,391 | 0,490 | 0,435 | 51 |
-| Gastroenterologia | 0,435 | 0,625 | 0,513 | 16 |
-| Mastologia | 0,667 | 1,000 | 0,800 | 10 |
-| Nefrologia | 0,545 | 0,947 | 0,692 | 19 |
-| Neurologia Adulto | 0,279 | 0,364 | 0,316 | 33 |
-| Neurologia Pediátrica | 0,681 | 0,634 | 0,656 | 101 |
-| Oftalmologia | 0,942 | 0,853 | 0,895 | 266 |
-| Ortopedia e Traumatologia | 0,865 | 0,660 | 0,749 | 97 |
-| Pediatria | 0,309 | 0,347 | 0,327 | 49 |
-| Pneumologia | 0,255 | 0,867 | 0,394 | 15 |
-| Psiquiatria | 0,308 | 0,727 | 0,432 | 11 |
+| Cardiologia | 0,858 | 0,692 | 0,766 | 227 |
+| Cirurgia Geral | 0,697 | 0,762 | 0,728 | 130 |
+| Dermatologia | 0,862 | 0,821 | 0,841 | 290 |
+| Endocrinologia | 0,356 | 0,510 | 0,419 | 51 |
+| Gastroenterologia | 0,417 | 0,625 | 0,500 | 16 |
+| Mastologia | 0,714 | 1,000 | 0,833 | 10 |
+| Nefrologia | 0,515 | 0,895 | 0,654 | 19 |
+| Neurologia Adulto | 0,371 | 0,394 | 0,382 | 33 |
+| Neurologia Pediátrica | 0,713 | 0,663 | 0,687 | 101 |
+| Oftalmologia | 0,946 | 0,861 | 0,902 | 266 |
+| Ortopedia e Traumatologia | 0,910 | 0,732 | 0,811 | 97 |
+| Pediatria | 0,380 | 0,388 | 0,384 | 49 |
+| Pneumologia | 0,273 | 0,800 | 0,407 | 15 |
+| Psiquiatria | 0,296 | 0,727 | 0,421 | 11 |
 
 ---
 
@@ -267,7 +271,7 @@ O melhor modelo global (Qwen7B) tem o **pior F1 relativo** em Neuro Pediátrica 
 | Qwen2.5-3B QLoRA | `specialty_lora_random_holdout/specialty_rh_qwen25_3b_lora_full_predictions.csv` | `y_pred` |
 | Gemma-2-2B QLoRA | `specialty_lora_random_holdout/specialty_rh_gemma2_2b_lora_full_predictions.csv` | `y_pred` |
 | Phi-3.5-mini QLoRA | `specialty_lora_random_holdout/specialty_rh_phi35_mini_lora_full_predictions.csv` | `y_pred` |
-| TF-IDF + RF | `specialty_rf_random_holdout/specialty_rh_tfidf_rf_predictions.csv` | `y_pred_model` |
+| TF-IDF + RF | `specialty_rf_random_holdout/tfidf_rf_final/per_class.csv` (público); `tfidf_rf_final/predictions.csv` (privado) | `y_pred` |
 
 Base path: `teleconsultations/processed/experiments/`
 
