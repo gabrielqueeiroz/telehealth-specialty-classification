@@ -1,5 +1,9 @@
 # Viabilidade computacional e operacional — pipelines finais
 
+> **Public portfolio note:** Latency and memory tables below were **not** edited. Narrative recommendations that treat confidence-threshold fallback as an operational policy are **not** part of the retained methodology. Use the latency/memory figures as computational benchmarking only.
+
+Consolidação para o capítulo de **Resultados e Discussão**.
+
 Consolidação para o capítulo de **Resultados e Discussão**.
 
 **Holdout:** `split_20260529_193236`, n=1.315 teste, 14 classes.

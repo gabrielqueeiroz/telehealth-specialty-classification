@@ -1,4 +1,6 @@
-# TF-IDF-only + Random Forest — candidato a baseline final
+# TF-IDF-only + Random Forest — retained classical baseline
+
+> **Public portfolio note:** This artifact is the retained TF-IDF + Random Forest baseline (argmax on `primary_text` only). Metric values below were **not** edited. It does not overwrite `specialty_rh_tfidf_rf_*`.
 
 Artefato **novo**. Nao substitui `specialty_rh_tfidf_rf_*`.
 

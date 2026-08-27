@@ -1,5 +1,9 @@
 # Resultados finais dos pipelines experimentais — classificação de especialidade
 
+> **Public portfolio note:** Numeric values in this file were **not** edited. The TF-IDF + RF row still describes an earlier holdout run that also logged a confidence-threshold fallback rate. That fallback policy is **not** part of the retained methodology. The retained classical baseline is TF-IDF-only argmax in [`../specialty_rf_random_holdout/tfidf_rf_final/`](../specialty_rf_random_holdout/tfidf_rf_final/). SLM figures below are the original holdout metrics.
+
+Documento consolidado para o capítulo de **Resultados e Discussão** da dissertação.
+
 Documento consolidado para o capítulo de **Resultados e Discussão** da dissertação.
 
 **Escopo:** cinco pipelines no protocolo **random holdout estratificado** (`split_20260529_193236`), **14 classes elegíveis**, **n=1.315** casos de teste (350 treino para RF e QLoRA).

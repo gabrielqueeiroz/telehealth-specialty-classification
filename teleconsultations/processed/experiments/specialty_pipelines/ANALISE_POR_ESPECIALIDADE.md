@@ -1,5 +1,9 @@
 # Análise por especialidade — pipelines finais
 
+> **Public portfolio note:** Numeric per-class tables were **not** edited. The RF note below refers to an earlier holdout RF run. The retained TF-IDF-only baseline uses `tfidf_rf_final/per_class.csv`. Confidence-threshold fallback is not part of the current methodology.
+
+Documento consolidado para a subseção **Análise por especialidade** do capítulo de Resultados e Discussão.
+
 Documento consolidado para a subseção **Análise por especialidade** do capítulo de Resultados e Discussão.
 
 **Protocolo:** holdout estratificado `split_20260529_193236`, **14 classes**, **n=1.315** teste.  

@@ -7,11 +7,11 @@ Detectar exatamente **quando** e **como** a execucao encerra (erro silencioso, O
 Executar o runner monitorado:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/run_lora_monitored.ps1 -ConfigPath "configs/lora/v2_lite_qwen25_3b.json" -Mode "smoke"
+powershell -ExecutionPolicy Bypass -File scripts/run_lora_monitored.ps1 -ConfigPath "configs/lora/specialty_random_holdout/qwen2.5_3b.json" -Mode "smoke"
 ```
 
 ## O que este runner gera
-Em `teleconsultations/processed/experiments/v2_latest_slm_lora/logs/`:
+Em `teleconsultations/processed/experiments/specialty_lora_random_holdout/logs/`:
 - `*.stdout.log`: saida padrao do processo
 - `*.stderr.log`: erros com stacktrace
 - `*.meta.log`: inicio/fim, PID, exit_code e caminhos dos logs

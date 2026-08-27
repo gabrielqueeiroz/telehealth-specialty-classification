@@ -1,6 +1,6 @@
 # Benchmark SLM — classificação de especialidade
 
-Experimento isolado nesta branch (`experiment/slm-benchmark-especialidade`). Não misturar com `slm_benchmark_v2_stable_*` (tarefa CIAP-2).
+Experimento isolado de triagem zero-shot (JSON estruturado). Não é o ranking holdout de 14 classes.
 
 ## Estrutura de diretórios
 

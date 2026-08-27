@@ -1,47 +1,18 @@
-# Pipeline SADC - Contexto do Projeto
+# Project context
 
-## Objetivo
-Classificar solicitações clínicas em CIAP-2 e sugerir especialidade(s) com grau de confiança e justificativa textual para apoiar a regulação em telessaúde.
+This repository holds the **retained** master's experiment on medical-specialty classification from teleconsultation text.
 
-## Entrada
-- Texto clínico livre da solicitação.
-- Metadados estruturados quando disponíveis (ex.: data de solicitação, unidade, tipo de teleconsulta).
+## Objective
 
-## Saída esperada
-- CIAP-2 sugerido (quando houver evidência suficiente).
-- Especialidade(s) sugerida(s).
-- Confiança numérica e rótulo de confiança.
-- Justificativa textual baseada no caso.
-- Sinalização de revisão humana quando necessário.
+Compare, on a shared stratified holdout (`split_20260529_193236`, 14 classes, 350 train / 1,315 test):
 
-## Regras importantes
-- Nunca inventar dados ausentes.
-- Em caso ambíguo ou inespecífico, sinalizar baixa confiança.
-- Se confiança abaixo do limiar, usar fallback operacional (`Sem sugestao` e/ou revisão humana).
-- Justificativas devem usar somente sinais presentes no texto de entrada.
+1. TF-IDF + Random Forest (sparse text features, argmax).
+2. Base instruction-model evaluation.
+3. QLoRA-adapted SLMs (Gemma-2-2B-IT, Qwen2.5-3B-Instruct, Phi-3.5-mini-instruct).
+4. Qwen2.5-7B-Instruct as **base GGUF** inference via llama.cpp (not QLoRA).
 
-## Decisões atuais
-- CIAP-2 como codificação primária nesta fase.
-- CID-10 é opcional e não é saída principal do pipeline atual.
-- Execução em shadow mode antes de qualquer interferência no fluxo real.
-- Comparação de cenários modulares (texto, ontologia, contexto e fallback) para validar robustez.
+## Out of current scope
 
-## Critérios mínimos de validação
-- Caso claro para cardiologia.
-- Caso claro para dermatologia.
-- Caso ambíguo com múltiplas especialidades plausíveis.
-- Caso com informação clínica insuficiente.
-- Caso com múltiplas queixas.
-- Caso com possível urgência para priorização de revisão humana.
+This snapshot does not present confidence-threshold fallback routing, dense SLM embeddings, SHAP/XAI, or older qualification pipelines (modular Ax / shadow) as part of the current experiment.
 
-## Fora de escopo (fase atual)
-- Gerar diagnóstico médico fechado.
-- Substituir decisão do regulador.
-- Alterar o fluxo real antes de validação em shadow mode.
-- Usar CID-10 como saída principal.
-
-## Padrões de implementação
-- Separar preprocessing, features, classificação e explicabilidade em módulos.
-- Toda regra de decisão nova deve ter teste automatizado.
-- Toda sugestão clínica deve retornar confiança e rastreabilidade.
-- Justificativas devem evitar inferências não observadas nos dados de entrada.
+The dataset is private healthcare data and is not distributed.

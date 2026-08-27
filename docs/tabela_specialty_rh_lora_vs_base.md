@@ -1,8 +1,9 @@
 # Especialidade — random holdout (14 classes): LoRA vs base
 
+> **Public portfolio note:** SLM accuracy / F1 / latency values below were **not** edited. The "Fallback" column mixes JSON-empty-specialty rates for SLMs with a discarded RF confidence-threshold rate. Do not read that column as current methodology. The retained TF-IDF + RF baseline is `tfidf_rf_final` (Accuracy 0.742, macro-F1 0.624), not the 72.2% / 61.7% RF row.
+
 Protocolo: `specialty_chat_json_v3`, holdout estratificado (1315 teste).
-Qwen 2.5-7B base: inferencia **GGUF Q4_K_M** via llama.cpp (ambiente de deploy). Demais bases: HF 4-bit.
-TF-IDF+RF: treino 350 / teste 1315, features texto+CIAP, threshold 0.35 (`run_shadow_mode_experiment`).
+Qwen 2.5-7B base: inferencia **GGUF Q4_K_M** via llama.cpp. Demais bases: HF 4-bit.
 
 | Modelo | LoRA | n | Accuracy | Macro-F1 | Weighted-F1 | Fallback | p50 ms | p95 ms |
 |---|:---:|---:|---:|---:|---:|---:|---:|---:|
