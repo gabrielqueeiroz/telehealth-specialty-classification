@@ -1,0 +1,65 @@
+# Production-like specialty classification serving stack.
+# Research/benchmark multi-model servers remain in docker-compose.slm-benchmark.yml
+# (unchanged). This file only wires FastAPI + the Qwen2.5-7B GGUF llama.cpp server.
+#
+# Usage:
+#   docker compose -f docker-compose.serving.yml up -d
+#   curl http://localhost:8000/health
+#   docker compose -f docker-compose.serving.yml down
+#
+# Requires: models/Qwen2.5-7B-Instruct-Q4_K_M.gguf (gitignored) + NVIDIA GPU.
+
+services:
+  inference:
+    image: ${LLAMA_CPP_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda}
+    container_name: specialty_serving_inference
+    volumes:
+      - ./models:/models:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    # Same model + runtime flags as docker-compose.slm-benchmark.yml service qwen7b.
+    command: >
+      -m /models/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+      --host 0.0.0.0
+      --port 8080
+      --n-gpu-layers 99
+      --ctx-size 4096
+    # Internal only — FastAPI reaches this via http://inference:8080
+    expose:
+      - "8080"
+    gpus: all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # Wait until llama.cpp finishes loading the GGUF (TCP open alone is not enough:
+    # /health returns 503 {"error":"Loading model"} while weights load).
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 36
+      start_period: 240s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: serving/Dockerfile
+    container_name: specialty_serving_api
+    ports:
+      - "8000:8000"
+    environment:
+      LLAMA_URL: http://inference:8080
+      MODEL_ID: qwen2.5_7b_q4
+      VOCAB_PATH: /app/serving/vocab/vocabulario_14_elegiveis.json
+      INFERENCE_TIMEOUT_S: "120"
+      CHAT_MODEL_ID: Qwen/Qwen2.5-7B-Instruct
+    depends_on:
+      inference:
+        condition: service_healthy
+    restart: unless-stopped

@@ -1,0 +1,54 @@
+# Keep API image build context small and free of clinical/model artifacts.
+.git
+.github
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+
+# Model weights — mounted at runtime, never baked into images
+models
+**/*.gguf
+**/*.safetensors
+**/*.joblib
+**/*.pkl
+**/adapter/
+
+# Research data / experiment outputs / private extracts
+teleconsultations/processed
+teleconsultations/internal
+data
+data_pg
+datasets
+results
+eda
+coleta
+*.xlsx
+*.csv
+*.parquet
+
+# Docs / presentation / notebooks not needed at runtime
+docs
+presentation
+notebooks
+*.ipynb
+*.md
+!serving/README.md
+
+# Local tooling / IDE
+.cursor
+.vscode
+agent-transcripts
+tmp
+_tmp*
+*.log
+.env
+.env.*
+
+# Unused legacy service stubs and research compose (not part of serving image)
+service-classification
+service-slm
+docker-compose.yml
+docker-compose.slm-benchmark.yml
