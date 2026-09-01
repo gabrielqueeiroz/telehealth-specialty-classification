@@ -68,19 +68,33 @@ models/
 *.pt
 *.pth
 *.safetensors
+*.joblib
+*.pkl
 **/adapter/
 **/hf_checkpoints/
 **/tokenizer.json
 .cache/
 **/huggingface/
 
+# Latency / case-level run dumps (may include clinical text)
+teleconsultations/processed/experiments/**/cases.csv
+teleconsultations/processed/experiments/**/_cache/
+
+# Large local presentation / manuscript build products
+presentation/assets/preview/
+presentation/qualification.pdf
+docs/texto/main.pdf
+docs/figures/package-lock.json
+
 # Logs and temporary outputs
 *.log
 logs/
 tmp/
 temp/
+_tmp*
 results/tmp/
 scripts/analysis/output/
+Painel_Executivo_*.xlsx
 
 # Internal infrastructure notes (hostnames / collection runbooks)
 docs/ONTOLOGY_DIFF_CODESYSTEM.md

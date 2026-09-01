@@ -9,7 +9,8 @@ This project is **research code** for private healthcare experiments. External r
 | Python | Not pinned. Local experiment logs observed **3.13.5**. |
 | Classical / analysis | `requirements.txt` (pip freeze of a local environment) |
 | QLoRA stack | `requirements-lora.txt` (`torch`, `transformers`, `peft`, `bitsandbytes`, `datasets`, `accelerate`, `sentencepiece`) **without version pins** |
-| GGUF inference | Docker image `ghcr.io/ggml-org/llama.cpp:server-cuda` via `docker-compose.slm-benchmark.yml` |
+| GGUF inference | Docker image `ghcr.io/ggml-org/llama.cpp:server-cuda` via `docker-compose.slm-benchmark.yml` (research) or `docker-compose.serving.yml` (FastAPI + Qwen 7B) |
+| Serving API | `requirements-serving.txt` (FastAPI / uvicorn; tests mock llama.cpp) |
 | Hardware (documented) | Ryzen 7 5800H, RTX 3060 Laptop 6 GB, 16 GB RAM |
 
 Copy `.env.example` to `.env` only if you run private collection scripts. Never commit `.env`.
@@ -20,9 +21,19 @@ From the repository root:
 
 ```text
 python -m unittest discover -s tests -p "test_*.py"
+docker compose -f docker-compose.serving.yml config
 ```
 
-These tests use synthetic or mocked rows. They do not validate reported holdout scores.
+These tests use synthetic or mocked rows. They do not validate reported holdout scores. Serving API tests mock llama.cpp and do not require GPU or GGUF weights.
+
+Optional application stack (requires a local gitignored GGUF under `./models/` and an NVIDIA GPU):
+
+```text
+pip install -r requirements-serving.txt
+docker compose -f docker-compose.serving.yml up -d
+```
+
+That Compose file is a research prototype, not a production deployment.
 
 Synthetic input examples: `data/synthetic/specialty_examples.json`.
 

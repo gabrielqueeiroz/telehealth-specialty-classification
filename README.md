@@ -2,7 +2,7 @@
 
 Graduate research on **medical-specialty classification** from teleconsultation request text. This public repository is a sanitized snapshot of the **retained** master's experiment: code, configs, and aggregate metrics. The healthcare dataset is private and is not included.
 
-This is **ongoing master's research**, not a production triage system and not a published paper.
+This is **ongoing master's research** and a **decision-support / research prototype**. It is **not** a production triage system, **not** an autonomous clinical router, **not** a clinically certified medical product, and **not** a published paper. A human professional remains in the loop.
 
 ## Current experiment
 
@@ -94,9 +94,37 @@ The public aggregate table was updated after the methodological scope was finali
 | Qwen2.5-3B + QLoRA | 0.741 | 0.626 | `specialty_rh_qwen25_3b_lora_full_metrics.json` |
 | Qwen2.5-7B-Instruct (base GGUF, no QLoRA) | 0.776 | 0.640 | `specialty_rh_qwen25_7b_base_metrics.json` |
 
+**Qwen2.5-7B-Instruct (base GGUF)** has the **best aggregate** accuracy in this table. A nominal McNemar test vs the retained text-only TF-IDF + Random Forest was *p* = 0.032; after **Holm** correction, **adjusted *p* = 0.065** — **not** statistically significant. Do **not** claim that 7B significantly outperformed Random Forest after multiple-comparison correction.
+
 Evaluation also logs critical-class recall (Cardiologia, Neurologia Adulto, Neurologia Pediátrica) and latency p50/p95 where the original holdout artifacts recorded them. Pairwise McNemar tests for the retained RF are in `tfidf_rf_final/mcnemar_g2_g4.json`. See [`results/README.md`](results/README.md) and [`docs/methodology.md`](docs/methodology.md).
 
 Case-level predictions and clinical error excerpts are omitted.
+
+## Serving (Phase 1)
+
+The serving milestone exposes **only** the Qwen2.5-7B GGUF path as a thin FastAPI layer over persistent llama.cpp. It does **not** change the holdout methodology or recompute metrics.
+
+```text
+Client → FastAPI → validate five clinical fields → primary_text
+      → specialty_chat_json_v3 → llama.cpp (internal network)
+      → Qwen2.5-7B-Instruct GGUF Q4_K_M → structured API response
+```
+
+- **FastAPI** (`serving/`): validation, preprocessing, prompting, parsing
+- **llama.cpp**: GPU inference in a separate Compose service
+- Only FastAPI is published to the host (`localhost:8000`)
+- Inference stays on the internal Compose network (`http://inference:8080`)
+- The GGUF is mounted at runtime from `models/` and is **not** stored in Git
+- Research multi-model servers remain in `docker-compose.slm-benchmark.yml` (unchanged)
+
+Runbook: [`serving/README.md`](serving/README.md). Architecture rationale: [`docs/serving-architecture-assessment.md`](docs/serving-architecture-assessment.md).
+
+```bash
+docker compose -f docker-compose.serving.yml up -d
+curl -s http://localhost:8000/health
+```
+
+Serving tests mock llama.cpp (`python -m unittest discover -s tests`). GPU end-to-end smoke is optional and requires the external GGUF.
 
 ## Repository structure
 
@@ -104,10 +132,12 @@ Case-level predictions and clinical error excerpts are omitted.
 configs/lora/          Holdout and QLoRA JSON configs
 teleconsultations/     Dataset, RF, QLoRA, prompts, inference
 scripts/               Experiment runners and analysis
+serving/               FastAPI application layer + serving Dockerfile
 tests/                 Unit tests with synthetic fixtures
-docs/                  Methodology and reproducibility
+docs/                  Methodology, reproducibility, serving assessment
 results/               Map of public aggregate artifacts
 data/synthetic/        Synthetic input examples only
+models/                Local GGUF weights (gitignored)
 ```
 
 ## Reproducing the experiments
@@ -117,8 +147,9 @@ Full training and holdout evaluation **cannot be reproduced without the private 
 1. Python environment (version **not pinned**; local runs were observed on **3.13.5**).
 2. `pip install -r requirements.txt` for the classical / analysis stack.
 3. `pip install -r requirements-lora.txt` for Hugging Face QLoRA (PyTorch/transformers/peft/bitsandbytes are unpinned there).
-4. Optional: `docker compose -f docker-compose.slm-benchmark.yml --profile qwen7b up` after placing GGUF files in `./models/` (gitignored).
-5. Unit tests that do not load private CSVs (see `docs/reproducibility.md`).
+4. Optional research servers: `docker compose -f docker-compose.slm-benchmark.yml --profile qwen7b up` after placing GGUF files in `./models/` (gitignored).
+5. Optional serving prototype: `pip install -r requirements-serving.txt` then `docker compose -f docker-compose.serving.yml up -d`.
+6. Unit tests that do not load private CSVs (see `docs/reproducibility.md`).
 
 Expected private inputs: [`data/README.md`](data/README.md).
 

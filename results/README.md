@@ -39,3 +39,5 @@ McNemar G2/G4 against the retained text-only RF: `tfidf_rf_final/mcnemar_g2_g4.j
 ## Weights
 
 LoRA adapters, GGUF files, Hugging Face checkpoints, and tokenizer dumps are gitignored and are not part of this snapshot.
+
+The Phase-1 serving prototype (`serving/`, `docker-compose.serving.yml`) uses the same 14-class vocabulary and Qwen2.5-7B GGUF path. It does not add new holdout metrics.
