@@ -24,7 +24,7 @@ python -m unittest discover -s tests -p "test_*.py"
 docker compose -f docker-compose.serving.yml config
 ```
 
-These tests use synthetic or mocked rows. They do not validate reported holdout scores. Serving API tests mock llama.cpp and do not require GPU or GGUF weights.
+These tests use synthetic or mocked rows. They do not validate reported holdout scores. Serving API tests mock llama.cpp and do not require GPU or GGUF weights. Registry tests load local YAML only (no HTTP); they require PyYAML from `requirements.txt`.
 
 Optional application stack (requires a local gitignored GGUF under `./models/` and an NVIDIA GPU):
 

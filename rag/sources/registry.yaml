@@ -1,0 +1,14 @@
+# Official-document source registry (Phase 1).
+#
+# Human-reviewed allowlist for future RAG ingestion. Committed to Git.
+# Downloaded PDFs, parsed caches, embeddings, and indexes are NOT committed.
+#
+# Do not add guessed official URLs, publication dates, versions, or statuses.
+# A source is ingestible only when approved: true (and status is not superseded).
+#
+# Validate: python -m rag.sources
+# Schema:   rag/sources/schema.py
+# Policy:   docs/rag-source-registry.md
+
+registry_version: 1
+documents: []

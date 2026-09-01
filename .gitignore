@@ -86,6 +86,17 @@ presentation/qualification.pdf
 docs/texto/main.pdf
 docs/figures/package-lock.json
 
+# RAG generated artifacts (registry YAML under rag/sources/ is committed)
+rag/raw/
+rag/parsed/
+rag/cache/
+rag/index/
+rag/**/*.faiss
+rag/**/*.npy
+rag/**/*.npz
+rag/**/*.sqlite
+rag/**/*.db
+
 # Logs and temporary outputs
 *.log
 logs/
