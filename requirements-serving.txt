@@ -1,0 +1,13 @@
+# Phase 1 serving dependencies (local + Docker API image).
+# pip install -r requirements-serving.txt
+#
+# pandas/numpy are required because serving imports teleconsultations.dataset
+# / teleconsultations.__init__ (package integrity), even though the request
+# path only uses default_text_columns + normalize_clinical_text + prompt helpers.
+
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+requests==2.32.5
+pydantic==2.11.9
+numpy==2.2.6
+pandas==2.3.2
