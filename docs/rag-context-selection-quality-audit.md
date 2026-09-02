@@ -9,6 +9,8 @@
 
 This is a **development benchmark of context grouping and budget-aware selection**, not clinical validation.
 
+> **Later status:** Art. 2º vs Art. 3º responsibility split in this document remains in force. The combined 4096-token envelope for **generation** is enforced with **real rendered Qwen tokens** (`token_budget_v1`), not the 400-token scaffold placeholder used here as an estimate. Full Art. 3º was kept. Offline generation v4 is terminal; `/v1/assist` remains unimplemented.
+
 ```text
 python -m rag.eval context-selection --token-report --output <utf8.json>
 ```
@@ -214,5 +216,7 @@ Conditions:
 5. Two acquisition misses remain. Generation cannot cite Motivação / 2.2 Foco when retrieval never returned them.
 6. Historical requests stay inputs only, never retrieval evidence.
 7. This is not clinical validation. Measure generation quality on synthetic cases first.
+
+> **Superseded for generation-time envelope accounting.** Conditions 2–3 used character budgets plus a 400-token scaffold **estimate**. The generation experiment replaced that with exact ChatML token accounting (safety margin 64, reserved output 384, ctx 4096; 18/18 preflight; compact serialization; full Art. 3º). Character packing results above remain valid as a packing study. Terminal generation recommendation is **B** ([`docs/rag-grounded-generation-quality-audit.md`](rag-grounded-generation-quality-audit.md)). Do not implement `/v1/assist`.
 
 Unresolved: greedy nested-budget replacements of supporting sections; parent 2.1 vs 2.1.1 acquisition grain; whether later prompts need only Art. 3º item IV; 18 synthetic scenarios only.

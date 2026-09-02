@@ -1,9 +1,9 @@
 # Official source registry and local acquisition
 
-This document describes **repository-level source governance** for a future
-RAG assistant that helps structure telehealth requests using **official
-guidance**. It is **not** part of the reported Master’s specialty-classification
-results and does **not** change `/v1/predict`.
+This document describes **repository-level source governance** for an
+**offline** RAG experiment over **official guidance**. It is **not** part of the
+reported Master’s specialty-classification results and does **not** change
+`/v1/predict`.
 
 **Implemented now**
 
@@ -13,12 +13,15 @@ results and does **not** change `/v1/predict`.
 - PDF page-text parse (`pypdf`) plus **structure-aware chunking** (`python -m rag.chunk`)
 - Offline lexical retrieval evaluation, including a **request-style** gold set
   (`python -m rag.eval request-retrieval`)
+- Offline grounded-generation **evaluation** (no HTTP route)
 
-**Not implemented:** HTTP download of official PDFs, FAISS / vector databases,
-generation, `POST /v1/assist`, LangChain / LlamaIndex / LangGraph.
+**Not implemented:** HTTP download of official PDFs, FAISS / vector databases as a
+product dependency, `POST /v1/assist`, LangChain / LlamaIndex / LangGraph,
+specialty-aware retrieval.
 
 Framing: grounded assistance for structuring telehealth requests using official
-telehealth/referral guidance. The assistant must not diagnose, prescribe,
+telehealth/referral guidance. After evaluation, the assistive endpoint was
+**withheld** (recommendation **B**). The system must not diagnose, prescribe,
 autonomously route patients, or treat historical cases as normative evidence.
 The professional decides whether to change a request.
 
@@ -206,6 +209,7 @@ python -m rag.eval request-retrieval
 ```
 
 Retrieval quality: [`docs/rag-retrieval-quality-audit.md`](rag-retrieval-quality-audit.md).
+Grounded generation (offline, terminal v4): [`docs/rag-grounded-generation-quality-audit.md`](rag-grounded-generation-quality-audit.md).
 `/v1/assist` is still not implemented.
 
 Official PDFs are **not** in Git. Each developer imports their verified local

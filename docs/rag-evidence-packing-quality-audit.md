@@ -8,6 +8,8 @@
 
 This is a **development benchmark of evidence packing**, not clinical validation.
 
+> **Later status:** packing conclusions in this document are frozen. Generation-time context used token-aware selection rather than shipping the 8000-character mixed blob. Offline generation was evaluated; `/v1/assist` remains unimplemented.
+
 ```text
 python -m rag.eval packing --token-report --output <utf8.json>
 ```
@@ -148,6 +150,8 @@ Evidence efficiency (primary gold labels / packed characters) is an engineering 
 **For coverage alone, yes.** Naive packing at 8k and 6k is identical (0.696 / 0.722): the extra 2k mostly absorbs RATC siblings, not complementary gold. Unit packing **does** use the extra 2k (6k → 8k: full-set 0.739 → 0.826).
 
 Recommended **generation evidence budget** if `/v1/assist` is implemented later: **8000 characters, strategy C (evidence units)**. That is the largest predeclared budget that still fitted 4096 on all 18 synthetic scenarios.
+
+> **Superseded by later evaluation.** Character budgets (6000–12000) remain a **historical packing experiment**. Generation-time envelope enforcement uses **exact rendered Qwen ChatML token accounting** (`token_budget_v1`, safety margin 64, output reserve 384, ctx 4096), not this 8000-character recommendation and not the 400-token scaffold placeholder. `/v1/assist` was **not** implemented. See [`docs/rag-context-selection-quality-audit.md`](rag-context-selection-quality-audit.md) and [`docs/rag-grounded-generation-quality-audit.md`](rag-grounded-generation-quality-audit.md).
 
 ---
 

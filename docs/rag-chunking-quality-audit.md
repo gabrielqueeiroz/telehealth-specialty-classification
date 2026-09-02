@@ -207,5 +207,4 @@ splits, hard-max vs atomic exception, page provenance, no network, gitignored
 
 Offline embedding and gold-set evaluation are reported in
 [`docs/rag-retrieval-quality-audit.md`](rag-retrieval-quality-audit.md).
-`chunk_v1` was **not** retuned from that audit. Generation and `/v1/assist` remain
-unimplemented; E5-only ranking is **not** a sufficient gate for assist.
+`chunk_v1` was **not** retuned from that audit. E5-only ranking is **not** a sufficient gate for assist (TF-IDF is the supported retriever after the retrieval audit). Offline grounded generation was later **implemented and evaluated** through v4; **`/v1/assist` remains unimplemented**. See [`docs/rag-grounded-generation-quality-audit.md`](rag-grounded-generation-quality-audit.md).

@@ -1,14 +1,19 @@
 # RAG architecture assessment — grounded telehealth request assistance
 
-**Status:** architecture approved. Registry, local PDF acquisition, parse, `chunk_v1`, offline E5 index, and a 27-query retrieval gold audit are in `rag/` / `docs/rag-*-audit.md`. Still no generation or `/v1/assist`.  
-**Scope:** proposed **engineering/research extension** to the public serving stack.  
+**Status (terminal, superseded later evaluation):** offline RAG over official guidance was **implemented and evaluated**. Supported retriever is **lexical TF-IDF**. Multilingual E5 and hybrid RRF are **experimental comparisons**. Token-aware context selection uses the **real Qwen tokenizer** (not the 400-token scaffold placeholder). Grounded generation was evaluated through **v4**; recommendation **B** — evidence works, generator not reliable enough. **`POST /v1/assist` was not implemented and is not planned from this experiment.** There is no v5.
+
+The sections below are the **original architecture design** (E5 as a hypothesized default, `/v1/assist` as a proposed product route, SQLite/FAISS as a hypothesized store). They are preserved as chronology. They do **not** describe the supported public architecture after the retrieval and generation audits.
+
+**Scope:** engineering/research extension to the public serving stack.  
 **Scientific boundary:** this capability is **not** part of the reported Master’s specialty-classification results. It does not change holdout metrics, tables, or `/v1/predict` behaviour.
 
-**Preferred product framing:** grounded assistance for structuring telehealth requests using official telehealth/referral guidance.
+**Preferred product framing:** grounded assistance for structuring telehealth requests using official telehealth/referral guidance. The evaluated prototype must not be described as a production RAG system or clinically validated assistant.
 
 ---
 
 ## 1. Executive recommendation
+
+> **Superseded by later evaluation.** This table is the original design hypothesis. After the frozen document-style retrieval benchmark, **TF-IDF** is the supported retriever (Recall@1/3/5 = 0.630 / 0.889 / 0.926, MRR = 0.744). E5 and hybrid RRF underperformed and remain experimental. After grounded-generation v4, **do not ship `/v1/assist`**. No vector database is a product dependency. See [`docs/rag-retrieval-quality-audit.md`](rag-retrieval-quality-audit.md) and [`docs/rag-grounded-generation-quality-audit.md`](rag-grounded-generation-quality-audit.md).
 
 Build RAG **v1** as a **second FastAPI capability** beside specialty classification:
 
@@ -27,6 +32,8 @@ Build RAG **v1** as a **second FastAPI capability** beside specialty classificat
 Do **not** add a vector-DB container, pgvector, or a second LLM in v1. The corpus will be small (tens of official PDFs/HTML manuals, not millions of chunks). Extra infrastructure would not buy correctness.
 
 Classifier output may be an **optional retrieval hint**, never ground truth. Historical cases stay out of the v1 corpus even if they later become a **separate** retrieval collection.
+
+> **Superseded / not implemented.** Classifier output does **not** route current RAG retrieval. Specialty-aware retrieval is **future work** only: the professional already selects specialty in the workflow; that metadata has not been evaluated as a retrieval condition. See the README future-work note and [`docs/rag-grounded-generation-quality-audit.md`](rag-grounded-generation-quality-audit.md) §21.
 
 ---
 
@@ -283,8 +290,10 @@ Requirements: Portuguese official text, local/offline, modest hardware, reproduc
 | `paraphrase-multilingual-MiniLM-L12-v2` | Decent, older | Small | CPU | Apache-2.0 | Fallback |
 | OpenAI `text-embedding-3-*` | Strong | API | Network + cost + non-reproducible offline | Proprietary | Reject for v1 |
 
-**v1 choice: `intfloat/multilingual-e5-small`.**  
+**v1 choice (historical design):** `intfloat/multilingual-e5-small`.  
 Index passages with `passage: …`; queries with `query: …`. Pin the Hugging Face revision in the indexer manifest (`model_id` + `revision` + embedding dim).
+
+> **Superseded by later evaluation.** E5-small was the original embedding recommendation. On the frozen 27-query document gold set, lexical TF-IDF outperformed E5 and hybrid RRF. **TF-IDF is the supported retriever.** E5 remains an experimental comparison (`requirements-rag-embeddings.txt`, gitignored `rag/index/e5_small_v1/`). Do not describe embeddings as the production/default retriever.
 
 Do not use OpenAI embeddings for v1: they break offline reproducibility and the documented local-hardware story.
 
@@ -301,7 +310,9 @@ Do not use OpenAI embeddings for v1: they break offline reproducibility and the 
 | pgvector | Excellent | Needs Postgres | Heavy for this corpus | No |
 | FAISS-only | Weak (filter in Python after search) | Yes | OK | Acceptable if SQLite still holds metadata |
 
-**Recommend:** SQLite tables `documents`, `chunks`; float32 vectors in `index.faiss` or `vectors.npy` keyed by `chunk_id`. Load into API memory at startup (tiny). Persist via Compose volume `./rag/index:/app/rag/index:ro`.
+**Recommend (historical design):** SQLite tables `documents`, `chunks`; float32 vectors in `index.faiss` or `vectors.npy` keyed by `chunk_id`. Load into API memory at startup (tiny). Persist via Compose volume `./rag/index:/app/rag/index:ro`.
+
+> **Superseded as a product requirement.** The supported retriever is in-process lexical TF-IDF. A vector database is **not** required. Experimental E5 uses gitignored numpy `vectors.npy` (no FAISS, no SQLite, not serving).
 
 **Implemented for this corpus:** numpy `vectors.npy` + JSONL metadata + `manifest.json` under gitignored `rag/index/e5_small_v1/` (no FAISS, no SQLite). Compatibility fingerprint refuses stale chunk IDs.
 
@@ -593,7 +604,9 @@ docs/rag-architecture-assessment.md   # this file
 **Chunking (`chunk_v1`) delivered:** `rag/chunk/`, `python -m rag.chunk`, [`docs/rag-chunking-quality-audit.md`](rag-chunking-quality-audit.md).  
 **Offline retrieval eval delivered:** frozen 27-query gold set; supported lexical TF-IDF; experimental E5 and hybrid RRF. [`docs/rag-retrieval-quality-audit.md`](rag-retrieval-quality-audit.md).
 
-**Next implementation phase:** request-style retrieval was evaluated on 18 synthetic serving-shaped scenarios ([`docs/rag-request-retrieval-quality-audit.md`](rag-request-retrieval-quality-audit.md)). Lexical Any-evidence@5 is 0.78 and coverage@5 is 0.69 — **not** enough to start `/v1/assist`. Keep lexical TF-IDF; keep explicit empty-field encoding. E5/hybrid remain experimental.
+**Next implementation phase (historical):** request-style retrieval was evaluated on 18 synthetic serving-shaped scenarios ([`docs/rag-request-retrieval-quality-audit.md`](rag-request-retrieval-quality-audit.md)). Lexical Any-evidence@5 is 0.78 and coverage@5 is 0.69 — **not** enough to start `/v1/assist`. Keep lexical TF-IDF; keep explicit empty-field encoding. E5/hybrid remain experimental.
+
+**Later phases delivered (supersede the “next phase” line above):** two-track evidence assembly, criterion-aware packing, assessment vs generation-policy split, token-aware context selection, and offline grounded generation through **v4**. Terminal recommendation **B** — evidence works; generator not reliable enough. **`/v1/assist` remains unimplemented.** Detailed audits: [`docs/rag-evidence-assembly-quality-audit.md`](rag-evidence-assembly-quality-audit.md), [`docs/rag-evidence-packing-quality-audit.md`](rag-evidence-packing-quality-audit.md), [`docs/rag-context-selection-quality-audit.md`](rag-context-selection-quality-audit.md), [`docs/rag-grounded-generation-quality-audit.md`](rag-grounded-generation-quality-audit.md).
 
 ---
 

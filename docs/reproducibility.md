@@ -1,6 +1,8 @@
 # Reproducibility
 
-This project is **research code** for private healthcare experiments. External reproduction of reported holdout metrics is **not** possible without the restricted dataset.
+This project is **research code** for private healthcare experiments. External reproduction of reported holdout metrics is **not** possible without the restricted dataset. The offline RAG experiment is also **not** fully reproducible from Git alone: official PDFs, GGUF weights, and GPU runtime are local assets.
+
+Do not claim end-to-end reproduction of classification holdout scores or of the frozen v4 generation metrics from a clone of this repository.
 
 ## Environment
 
@@ -11,31 +13,49 @@ This project is **research code** for private healthcare experiments. External r
 | QLoRA stack | `requirements-lora.txt` (`torch`, `transformers`, `peft`, `bitsandbytes`, `datasets`, `accelerate`, `sentencepiece`) **without version pins** |
 | GGUF inference | Docker image `ghcr.io/ggml-org/llama.cpp:server-cuda` via `docker-compose.slm-benchmark.yml` (research) or `docker-compose.serving.yml` (FastAPI + Qwen 7B) |
 | Serving API | `requirements-serving.txt` (FastAPI / uvicorn; tests mock llama.cpp) |
-| RAG (registry + local PDF import + chunking + lexical eval) | `requirements-rag.txt` (`PyYAML`, `pypdf`, `numpy`) |
-| RAG embeddings (local E5 index) | `requirements-rag-embeddings.txt` (`sentence-transformers`; **not** serving) |
+| RAG (registry, local PDF import, chunking, lexical TF-IDF) | `requirements-rag.txt` (`PyYAML`, `pypdf`, `numpy`) |
+| RAG embeddings (experimental E5 only) | `requirements-rag-embeddings.txt` (`sentence-transformers`; **not** serving) |
+| RAG packing/generation token counts | `requirements-rag-packing-eval.txt` (`tokenizers`; **not** serving) |
 | Hardware (documented) | Ryzen 7 5800H, RTX 3060 Laptop 6 GB, 16 GB RAM |
 
 Copy `.env.example` to `.env` only if you run private collection scripts. Never commit `.env`.
 
-## What you can run without private data
+LangChain is not a dependency. `sentence-transformers` is isolated to experimental E5 evaluation.
+
+## What the public repository alone can run
 
 From the repository root:
 
 ```text
 python -m unittest discover -s tests -p "test_*.py"
+python -m rag.sources
 docker compose -f docker-compose.serving.yml config
 ```
 
-These tests use synthetic or mocked rows. They do not validate reported holdout scores. Serving API tests mock llama.cpp and do not require GPU or GGUF weights. RAG tests load local YAML and synthetic PDFs only (no HTTP). Retrieval unit tests mock embedding vectors and do not download E5. Registry validation: `python -m rag.sources`. Local import: `python -m rag.acquire --document-id <id> --file <local.pdf>` (official PDFs are not stored in Git). Structure-aware chunks: `python -m rag.chunk --all` (writes gitignored JSONL under `rag/parsed/`). Supported retrieve: `python -m rag.retrieve "…"` (lexical TF-IDF). Offline E5 index (after `pip install -r requirements-rag-embeddings.txt`): `python -m rag.index build` — first run may download `intfloat/multilingual-e5-small` from Hugging Face into the local cache. Gold eval: `python -m rag.eval retrieval --skip-e5` (document-style, frozen). Request-style: `python -m rag.eval request-retrieval`. Evidence assembly: `python -m rag.eval evidence-assembly`. Evidence packing: `python -m rag.eval packing --token-report` (optional exact Qwen token counts via local `tokenizer.json`; `requirements-rag-packing-eval.txt` is not a serving dependency). Context selection: `python -m rag.eval context-selection --token-report`. Parsing, chunking, and retrieval quality: `docs/rag-parsing-quality-audit.md`, `docs/rag-chunking-quality-audit.md`, `docs/rag-retrieval-quality-audit.md`, `docs/rag-request-retrieval-quality-audit.md`, `docs/rag-evidence-assembly-quality-audit.md`, `docs/rag-evidence-packing-quality-audit.md`, `docs/rag-context-selection-quality-audit.md`. `/v1/assist` is not implemented.
+| Layer | Command / artifact | Needs from Git only? |
+| --- | --- | --- |
+| 1. Ordinary unit/integration tests | `python -m unittest discover -s tests -p "test_*.py"` | **Yes.** Synthetic fixtures and mocks. Serving tests mock llama.cpp. RAG tests use local YAML and synthetic PDFs. No GPU, no GGUF, no official PDFs, no E5 download. |
+| 2. Source registry validation | `python -m rag.sources` | **Yes.** Allowlist only. |
+| 3. Retrieval / packing / generation **code** | `rag/` library + tests above | **Yes.** Does not prove frozen gold metrics. |
+| 4. Retrieval/packing gold eval on the three-document corpus | `python -m rag.eval retrieval --skip-e5`, `request-retrieval`, `evidence-assembly`, `packing`, `context-selection`, `token-budget` | **No.** Requires locally acquired official PDFs → `python -m rag.acquire` then `python -m rag.chunk --all` (gitignored `rag/raw/`, `rag/parsed/`). |
+| 5. Experimental E5 / hybrid eval | `pip install -r requirements-rag-embeddings.txt`; `python -m rag.index build`; `python -m rag.eval retrieval` | **No.** Isolated embedding extra; first index build may download `intfloat/multilingual-e5-small` into the local HF cache. Not a serving dependency. |
+| 6. Grounded generation eval | `python -m rag.eval generation --generation-config rag/generation/config_v4.yaml --output tmp/generation_eval.json` | **No.** Local Qwen2.5-7B-Instruct Q4 GGUF, compatible NVIDIA environment, llama.cpp, and the parsed official corpus. Not an HTTP product route. |
+| 7. Serving prototype | `docker compose -f docker-compose.serving.yml up -d` | **No.** Local GGUF under `./models/` and NVIDIA Container Toolkit. Research prototype, not production. |
 
-Optional application stack (requires a local gitignored GGUF under `./models/` and an NVIDIA GPU):
+Supported retrieve (after local chunking): `python -m rag.retrieve "…"` (lexical TF-IDF). Experimental: `--method e5` or `--method hybrid`.
+
+Optional exact Qwen token counts for packing/selection: local `tokenizer.json` via `requirements-rag-packing-eval.txt`.
+
+Frozen metrics and audits: `docs/rag-parsing-quality-audit.md`, `docs/rag-chunking-quality-audit.md`, `docs/rag-retrieval-quality-audit.md`, `docs/rag-request-retrieval-quality-audit.md`, `docs/rag-evidence-assembly-quality-audit.md`, `docs/rag-evidence-packing-quality-audit.md`, `docs/rag-context-selection-quality-audit.md`, `docs/rag-grounded-generation-quality-audit.md`.
+
+`POST /v1/assist` is not implemented. Do not rerun GPU generation merely to reproduce already frozen v4 numbers.
+
+Optional application stack:
 
 ```text
 pip install -r requirements-serving.txt
 docker compose -f docker-compose.serving.yml up -d
 ```
-
-That Compose file is a research prototype, not a production deployment.
 
 Synthetic input examples: `data/synthetic/specialty_examples.json`.
 

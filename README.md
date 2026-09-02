@@ -126,10 +126,104 @@ curl -s http://localhost:8000/health
 
 Serving tests mock llama.cpp (`python -m unittest discover -s tests`). GPU end-to-end smoke is optional and requires the external GGUF.
 
-## RAG source registry (official documents)
+## Experimental RAG extension
 
-A **separate** engineering extension (not part of the holdout results) will later assist request preparation from **official** telehealth/referral documents. The Git-reviewed allowlist is [`rag/sources/registry.yaml`](rag/sources/registry.yaml). Supported offline retrieval is **lexical TF-IDF**. Document-style gold (frozen 27 queries) and request-style gold (synthetic serving-shaped scenarios) are separate: `python -m rag.eval retrieval --skip-e5` vs `python -m rag.eval request-retrieval`. Two-track evidence assembly: `python -m rag.eval evidence-assembly`. Evidence packing: `python -m rag.eval packing --token-report`. Context selection (assessment vs generation policy): `python -m rag.eval context-selection --token-report`. `/v1/assist` is **not** implemented. Audits: [`docs/rag-retrieval-quality-audit.md`](docs/rag-retrieval-quality-audit.md), [`docs/rag-request-retrieval-quality-audit.md`](docs/rag-request-retrieval-quality-audit.md), [`docs/rag-evidence-assembly-quality-audit.md`](docs/rag-evidence-assembly-quality-audit.md), [`docs/rag-evidence-packing-quality-audit.md`](docs/rag-evidence-packing-quality-audit.md), [`docs/rag-context-selection-quality-audit.md`](docs/rag-context-selection-quality-audit.md).
+A **separate** offline pipeline was built and evaluated over **official telehealth guidance** (not historical requests, not the classification holdout). The goal was grounded assistance for structuring teleconsultation requests. This is **not** part of the reported specialty-classification results and does **not** change `/v1/predict`.
 
+**Terminal finding: B — evidence works; the generator is not reliable enough.** Retrieval, evidence packing, and the 4096-token envelope were adequate. llama.cpp JSON Schema constrained decoding produced **18/18** schema-valid structured outputs. Semantic grounding remained unstable (false sufficiency 8/18). The assistive API was therefore **withheld**. `/v1/assist` does not exist.
+
+### RAG architecture
+
+```text
+official guidance corpus (3 sources)
+  → source governance / allowlist
+  → local PDF acquire + parse
+  → structure-aware chunk_v1
+  → TF-IDF retrieval (supported)
+  → two-track acquisition (A: request content; B: criteria/policy)
+  → evidence assembly + packing
+  → token-aware context selection (real Qwen tokenizer)
+  → offline grounded-generation benchmark
+       Qwen2.5-7B-Instruct Q4, llama.cpp JSON Schema
+  → decision B: do not ship /v1/assist
+```
+
+Corpus (unequal authority): Portaria GM/MS nº 10.341/2026 (RATC, **normative**); Manual de Telessaúde — solicitação 2013 (**complementary**); Manual de Telessaúde — telerregulação 2013 (**complementary**). Registry: [`rag/sources/registry.yaml`](rag/sources/registry.yaml).
+
+**Supported / current**
+
+- official-source registry and governance
+- three-document general telehealth corpus
+- structure-aware chunking
+- **TF-IDF** retrieval
+- two-track evidence acquisition
+- evidence assembly
+- exact Qwen token-aware context selection (safety margin 64, output reserve 384, ctx 4096)
+- offline grounded-generation benchmark
+- llama.cpp JSON Schema constrained decoding (`response_format.type = json_schema`, `strict = true`, schema `compact_issues_v3`)
+
+**Experimental comparisons (not the default)**
+
+- multilingual E5 (`intfloat/multilingual-e5-small`)
+- hybrid RRF
+
+**Not implemented / not deployed**
+
+- `POST /v1/assist`
+- production RAG assistant
+- LangChain / LlamaIndex / LangGraph
+- vector database as a product dependency
+- specialty-aware retrieval
+
+### Retrieval evaluation (frozen document-style gold, 27 queries)
+
+| System | Recall@1 | Recall@3 | Recall@5 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| **TF-IDF** | **0.630** | **0.889** | **0.926** | **0.744** |
+| E5 | 0.407 | 0.519 | 0.704 | 0.493 |
+| Hybrid RRF | 0.593 | 0.815 | 0.815 | 0.691 |
+
+TF-IDF is the supported retriever. E5 and hybrid remain experimental.
+
+### Grounded generation (terminal v4, 18 synthetic scenarios)
+
+JSON Schema constrained decoding solved **structural** reliability. It did **not** solve **semantic** grounding.
+
+| | v3-token | **v4 (terminal)** |
+| --- | ---: | ---: |
+| `exact_valid` | 3/18 | **18/18** |
+| Strict schema | 0.167 | **1.000** |
+| Citation-ID validity | — | **18/18** |
+| Truncations | — | **0** |
+| Expected-observation recall | 0.731 | **0.615** |
+| False deficiency on controls | 2/3 | **0/3** |
+| False sufficiency | 1/18 | **8/18** |
+| Mean completion tokens | 209.7 | **84.8** |
+| Mean latency | 24.4 s | **12.4 s** |
+
+v4 used `json_schema` / `strict`, not `json_object`. Post-generation validation remains active.
+
+Representative failure `req-missing-evolution`: relevant request text and Art. 2º evidence were present; packing and the token envelope were valid; the model still returned `sufficient` with empty `issues`. That is a **generation/task** failure, not retrieval or packing.
+
+Offline CLIs (require local PDFs; generation also requires local GGUF + llama.cpp): `python -m rag.eval retrieval --skip-e5`, `python -m rag.eval request-retrieval`, `python -m rag.eval generation --generation-config rag/generation/config_v4.yaml`. Details: [`docs/rag-grounded-generation-quality-audit.md`](docs/rag-grounded-generation-quality-audit.md), [`docs/rag-retrieval-quality-audit.md`](docs/rag-retrieval-quality-audit.md).
+
+## Limitations / responsible use
+
+- Decision-support and research prototype only; not autonomous clinical routing
+- Not clinically certified or prospectively validated for deployment
+- Human professional remains responsible for specialty decisions
+- RAG was evaluated on synthetic request-shaped fixtures over official guidance, **not** on historical teleconsultations
+- Constrained decoding does not imply faithful request-quality assessment
+- Local serving and generation eval require an external GGUF and a compatible NVIDIA GPU
+- The private teleconsultation dataset is not redistributed
+
+## Future work
+
+A later system **may** retrieve specialty-specific official guidance using the specialty the professional **already selected in the workflow**, plus general official guidance. That path has **not** been implemented or evaluated. No specialty-specific documents were added. Classifier output must **not** route current RAG retrieval.
+
+Open question: *Does retrieval conditioned on the specialty explicitly selected by the requesting professional improve acquisition of relevant official guidance?*
+
+Generation reliability (stronger contracts, a different model, or task decomposition) is a separate question. There is no v5 of this experiment.
 
 ## Repository structure
 
@@ -138,9 +232,9 @@ configs/lora/          Holdout and QLoRA JSON configs
 teleconsultations/     Dataset, RF, QLoRA, prompts, inference
 scripts/               Experiment runners and analysis
 serving/               FastAPI application layer + serving Dockerfile
-rag/                   Official-source registry, parse, chunking, offline retrieval
+rag/                   Official-source RAG library (offline eval; no /v1/assist)
 tests/                 Unit tests with synthetic fixtures
-docs/                  Methodology, reproducibility, serving and RAG notes
+docs/                  Methodology, reproducibility, serving and RAG audits
 results/               Map of public aggregate artifacts
 data/synthetic/        Synthetic input examples only
 models/                Local GGUF weights (gitignored)
@@ -155,7 +249,9 @@ Full training and holdout evaluation **cannot be reproduced without the private 
 3. `pip install -r requirements-lora.txt` for Hugging Face QLoRA (PyTorch/transformers/peft/bitsandbytes are unpinned there).
 4. Optional research servers: `docker compose -f docker-compose.slm-benchmark.yml --profile qwen7b up` after placing GGUF files in `./models/` (gitignored).
 5. Optional serving prototype: `pip install -r requirements-serving.txt` then `docker compose -f docker-compose.serving.yml up -d`.
-6. Unit tests that do not load private CSVs (see `docs/reproducibility.md`).
+6. Unit tests that do not load private CSVs (see [`docs/reproducibility.md`](docs/reproducibility.md)).
+
+Offline RAG unit tests run from Git; retrieval gold eval needs locally imported official PDFs; grounded generation and serving need a local GGUF. Do not claim full end-to-end reproducibility from Git alone.
 
 Expected private inputs: [`data/README.md`](data/README.md).
 
