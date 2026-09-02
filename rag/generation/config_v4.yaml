@@ -1,0 +1,52 @@
+# Terminal generation experiment assist_grounded_v4.
+# Frozen token-aware context (identical to v3-token): token_budget_v1, v3_compact,
+# full Art. 3º, 64-token margin, 384 reserved. Does not overwrite v1/v2/v3.
+# No gold lookup. No scenario IDs.
+#
+# Semantic differences from assist_grounded_v3 (prompt/decoding only):
+# - Constrained decoding: llama.cpp JSON Schema (response_format json_schema,
+#   strict) instead of json_object. Minimum required decoding change.
+# - Explicit six-step decision contract (observe request → inspect E evidence →
+#   issue only if observable AND E-supported → preserve modality → needs_review
+#   iff supported issues exist → sufficient means only "no supported
+#   request-quality issue identified", not clinical sufficiency).
+# - sufficient defined narrowly; insufficient_evidence only when official
+#   evidence cannot support the assessment task itself.
+# - Every issue requires ≥1 [E#]; [G#] still cannot support issues.
+# - Shorter than v3 (no inline JSON example; schema is enforced at decode).
+# - Post-generation strict validation remains; v4 also requires needs_review
+#   to have ≥1 issue.
+
+prompt_version: assist_grounded_v4
+schema_id: compact_issues_v3
+selection_set_id: selection_v1
+packing_set_id: packing_v1
+assessment_budget_chars: 6000
+context_selection_mode: token_budget_v1
+safety_margin_tokens: 64
+evidence_serialization: v3_compact
+generation_policy_mode: full
+model_id: qwen2.5_7b_q4
+chat_model_id: Qwen/Qwen2.5-7B-Instruct
+quantization: Q4_K_M
+gguf_filename: Qwen2.5-7B-Instruct-Q4_K_M.gguf
+generation_context_tokens: 4096
+scaffold_placeholder_tokens: 400
+reserved_output_tokens: 384
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  top_k: 40
+  seed: 1
+  max_tokens: 384
+  timeout_s: 180
+  force_json_object: false
+  constrained_decoding: json_schema
+notes: >
+  Terminal v4. Same Qwen2.5-7B Q4_K_M, temperature 0, seed 1, max_tokens 384,
+  ctx 4096, token_budget_v1, v3_compact, full Art. 3º, 64-token margin as
+  v3-token. Constrained decoding uses llama.cpp OpenAI-compatible
+  response_format json_schema (strict compact_issues_v3). json_object is not
+  used. The assessment knapsack is measured with the frozen v3 instruction
+  envelope so packed evidence stays identical to v3-token; generation messages
+  use v4. Prompt is a shorter six-step decision contract; not scenario-specific.

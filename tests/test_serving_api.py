@@ -57,6 +57,13 @@ class ServingApiTests(unittest.TestCase):
         self.assertTrue(data["vocab_loaded"])
         self.assertEqual(data["vocab_size"], 14)
 
+    def test_assist_route_does_not_exist(self) -> None:
+        resp = self.client.post("/v1/assist", json={"doubts": "x"})
+        self.assertEqual(resp.status_code, 404)
+        paths = {route.path for route in self.app.routes}
+        self.assertIn("/v1/predict", paths)
+        self.assertNotIn("/v1/assist", paths)
+
     def test_health_degraded_when_llama_down(self) -> None:
         with patch(
             "serving.api.routes_health.check_llama_reachable", return_value=False

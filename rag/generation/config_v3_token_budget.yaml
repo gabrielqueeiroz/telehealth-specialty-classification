@@ -1,0 +1,35 @@
+# Token-aware assessment selection around frozen assist_grounded_v3.
+# Same prompt wording, compact schema, decoding, and 384-token output reserve.
+# Does not overwrite config_v3.yaml. No gold lookup. No scenario IDs.
+
+prompt_version: assist_grounded_v3
+schema_id: compact_issues_v3
+selection_set_id: selection_v1
+packing_set_id: packing_v1
+assessment_budget_chars: 6000
+context_selection_mode: token_budget_v1
+safety_margin_tokens: 64
+evidence_serialization: v3_compact
+generation_policy_mode: full
+model_id: qwen2.5_7b_q4
+chat_model_id: Qwen/Qwen2.5-7B-Instruct
+quantization: Q4_K_M
+gguf_filename: Qwen2.5-7B-Instruct-Q4_K_M.gguf
+generation_context_tokens: 4096
+scaffold_placeholder_tokens: 400
+reserved_output_tokens: 384
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  top_k: 40
+  seed: 1
+  max_tokens: 384
+  timeout_s: 180
+  force_json_object: true
+notes: >
+  Frozen v3 prompt/schema/decoding. token_budget_v1 selects assessment evidence
+  under 4096 - exact ChatML without assessment evidence - 384 reserved - 64
+  safety margin. Serialization frozen as v3_compact after the pre-declared
+  ablation: v3_full + full Art. 3º fit 14/18; compact + full Art. 3º fit 18/18
+  at the same gold coverage as the 6000-character selector. Art. 3º remains
+  the full article (item-IV subset was not required).

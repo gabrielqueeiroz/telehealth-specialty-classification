@@ -360,13 +360,104 @@ def _run_context_selection(args, root: Path) -> int:
     return _emit(public, args.output)
 
 
+def _run_token_budget(args, root: Path) -> int:
+    from rag.eval.token_budget_run import evaluate_token_budget
+
+    try:
+        report = evaluate_token_budget(repo_root=root)
+    except Exception as exc:  # noqa: BLE001
+        print(f"eval error: {exc}", file=sys.stderr)
+        return 1
+    public = {
+        "benchmark": report["benchmark"],
+        "prompt_version": report["prompt_version"],
+        "selection_mode": report["selection_mode"],
+        "safety_margin_tokens": report["safety_margin_tokens"],
+        "reserved_output_tokens": report["reserved_output_tokens"],
+        "generation_context_tokens": report["generation_context_tokens"],
+        "character_budget_baseline": {
+            k: report["character_budget_baseline"][k]
+            for k in (
+                "max_chars",
+                "mean_packed_coverage",
+                "complete_scenario_rate",
+                "mean_acquired_coverage",
+                "mean_active_criterion_coverage",
+            )
+        },
+        "character_budget_per_scenario": report["character_budget_baseline"]["per_scenario"],
+        "variants": report["variants"],
+        "chosen_variant_id": report["chosen_variant_id"],
+        "all_eighteen_fit": report["all_eighteen_fit"],
+    }
+    return _emit(public, args.output)
+
+
+def _run_generation(args, root: Path) -> int:
+    from rag.eval.generation_run import evaluate_generation, rescore_artifact_dir
+    from rag.generation.client import check_llama_reachable, resolve_llama_url
+
+    if args.rescore_dir:
+        report = rescore_artifact_dir(Path(args.rescore_dir))
+        return _emit(
+            {
+                "benchmark": report["benchmark"],
+                "n_scenarios": report["n_scenarios"],
+                "task": _round_metrics(report["task"]),
+                "artifact_dir": report["artifact_dir"],
+                "per_scenario": report["per_scenario"],
+            },
+            args.output,
+        )
+
+    llama_url = args.llama_url or resolve_llama_url()
+    if not check_llama_reachable(llama_url):
+        print(f"eval error: llama.cpp not reachable at {llama_url}", file=sys.stderr)
+        return 1
+    try:
+        report = evaluate_generation(
+            repo_root=root,
+            llama_url=llama_url,
+            config_path=args.generation_config,
+            artifact_dir=args.artifact_dir,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"eval error: {exc}", file=sys.stderr)
+        return 1
+    public = {
+        "benchmark": report["benchmark"],
+        "prompt_version": report["prompt_version"],
+        "model_id": report["model_id"],
+        "quantization": report["quantization"],
+        "n_scenarios": report["n_scenarios"],
+        "mechanical": _round_metrics(report["mechanical"]) if report.get("mechanical") else {},
+        "task": _round_metrics(report["task"]) if report.get("task") else {},
+        "failure_taxonomy": report["failure_taxonomy"],
+        "artifact_dir": report["artifact_dir"],
+        "per_scenario": report["per_scenario"],
+    }
+    if report.get("generation_skipped"):
+        public["generation_skipped"] = True
+        public["skip_reason"] = report.get("skip_reason")
+        public["n_preflight_ok"] = report.get("n_preflight_ok")
+    return _emit(public, args.output)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Frozen gold-set retrieval evaluation (development benchmark)."
     )
     parser.add_argument(
         "command",
-        choices=("retrieval", "request-retrieval", "evidence-assembly", "packing", "context-selection"),
+        choices=(
+            "retrieval",
+            "request-retrieval",
+            "evidence-assembly",
+            "packing",
+            "context-selection",
+            "generation",
+            "token-budget",
+        ),
     )
     parser.add_argument("--repo-root", type=Path, default=None)
     parser.add_argument("--skip-e5", action="store_true")
@@ -419,6 +510,30 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Count Qwen2.5 tokens from a local tokenizer.json (no download).",
     )
+    parser.add_argument(
+        "--llama-url",
+        type=str,
+        default=None,
+        help="llama.cpp URL for offline generation eval.",
+    )
+    parser.add_argument(
+        "--generation-config",
+        type=Path,
+        default=None,
+        help="Generation YAML (default: rag/generation/config.yaml, assist_grounded_v1).",
+    )
+    parser.add_argument(
+        "--artifact-dir",
+        type=Path,
+        default=None,
+        help="Directory for per-scenario generation diagnostics (gitignored).",
+    )
+    parser.add_argument(
+        "--rescore-dir",
+        type=Path,
+        default=None,
+        help="Recompute generation task metrics from saved artifacts (no model).",
+    )
     args = parser.parse_args(argv)
     root = args.repo_root or Path(__file__).resolve().parents[2]
     if args.command == "request-retrieval":
@@ -429,6 +544,10 @@ def main(argv: list[str] | None = None) -> int:
         return _run_packing(args, root)
     if args.command == "context-selection":
         return _run_context_selection(args, root)
+    if args.command == "generation":
+        return _run_generation(args, root)
+    if args.command == "token-budget":
+        return _run_token_budget(args, root)
     try:
         gold, chunks = prepare_eval(root)
     except GoldError as exc:

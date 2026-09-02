@@ -1,0 +1,27 @@
+# Frozen assist_grounded_v1 — offline request-quality generation.
+# Not a gold lookup. No scenario IDs. No expected issues.
+# Assessment budget stays 6000 characters (selection_v1).
+
+prompt_version: assist_grounded_v1
+selection_set_id: selection_v1
+packing_set_id: packing_v1
+assessment_budget_chars: 6000
+model_id: qwen2.5_7b_q4
+chat_model_id: Qwen/Qwen2.5-7B-Instruct
+quantization: Q4_K_M
+gguf_filename: Qwen2.5-7B-Instruct-Q4_K_M.gguf
+generation_context_tokens: 4096
+scaffold_placeholder_tokens: 400
+reserved_output_tokens: 768
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  top_k: 40
+  seed: 1
+  max_tokens: 768
+  timeout_s: 180
+  force_json_object: true
+notes: >
+  Temperature 0 and seed 1 for reproducible structured JSON. max_tokens equals
+  the reserved output envelope. force_json_object uses llama.cpp response_format.
+  One configuration only; no decoding grid on the 18 scenarios.

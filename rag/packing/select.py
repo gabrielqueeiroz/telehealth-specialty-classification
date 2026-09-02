@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import itertools
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from rag.chunk.types import Chunk
-from rag.packing.pack import _best_rank_score, _fits, _near_duplicate, _query_overlap, items_to_units
+from rag.packing.pack import _best_rank_score, _near_duplicate, _query_overlap, items_to_units
 from rag.packing.redundancy import mark_redundant_parents
 from rag.packing.responsibilities import (
     ASSESSMENT_EVIDENCE,
@@ -23,6 +24,9 @@ from rag.retrieval.evidence import EvidenceItem
 from rag.retrieval.schema import CriteriaRegistry
 
 AWARE = "budget_aware_assessment"
+TOKEN_BUDGET_V1 = "token_budget_v1"
+
+CostFn = Callable[[EvidenceUnit], int]
 
 
 @dataclass(frozen=True)
@@ -35,10 +39,25 @@ class SeparatedContext:
     evicted_assessment: tuple[EvidenceUnit, ...]
     eviction_reasons: tuple[tuple[str, str], ...]
     used_assessment_chars: int
+    max_tokens: int | None = None
+    used_assessment_tokens: int | None = None
+    cost_kind: str = "chars"
 
     @property
     def assessment_packed(self) -> tuple[EvidenceUnit, ...]:
         return self.assessment_policy + self.assessment_evidence
+
+
+def _char_cost(unit: EvidenceUnit) -> int:
+    return unit.packed_char_count
+
+
+def _cost_of(unit: EvidenceUnit, cost_fn: CostFn) -> int:
+    return int(cost_fn(unit))
+
+
+def _fits_cost(used: int, cost: int, max_cost: int) -> bool:
+    return used + cost <= max_cost
 
 
 def _strength_tuple(
@@ -74,6 +93,7 @@ def _covering_score(
     remaining: frozenset[str],
     active: tuple[str, ...],
     queries: dict[str, str],
+    cost_fn: CostFn,
 ) -> tuple:
     cover: set[str] = set()
     for unit in chosen:
@@ -88,7 +108,7 @@ def _covering_score(
         )
     )
     parent_n = sum(1 for unit in chosen if unit.deprioritized_parent)
-    cost = sum(unit.packed_char_count for unit in chosen)
+    cost = sum(_cost_of(unit, cost_fn) for unit in chosen)
     ids = tuple(sorted(unit.evidence_unit_id for unit in chosen))
     return (len(cover), complementary_sections, strengths, -parent_n, -cost, ids)
 
@@ -101,6 +121,7 @@ def _greedy_cover(
     threshold: float,
     active: tuple[str, ...],
     queries: dict[str, str],
+    cost_fn: CostFn,
 ) -> tuple[EvidenceUnit, ...]:
     selected: list[EvidenceUnit] = []
     used = 0
@@ -113,7 +134,7 @@ def _greedy_cover(
             return (
                 new,
                 _strength_tuple(unit, active=active, queries=queries),
-                -unit.packed_char_count,
+                -_cost_of(unit, cost_fn),
                 unit.evidence_unit_id,
             )
 
@@ -122,7 +143,8 @@ def _greedy_cover(
         for unit in pool:
             if len(set(unit.criterion_ids) & uncovered) == 0:
                 continue
-            if not _fits(used, unit, budget):
+            cost = _cost_of(unit, cost_fn)
+            if not _fits_cost(used, cost, budget):
                 continue
             if _near_duplicate(unit, tuple(selected), threshold):
                 continue
@@ -131,7 +153,7 @@ def _greedy_cover(
         if picked is None:
             break
         selected.append(picked)
-        used += picked.packed_char_count
+        used += _cost_of(picked, cost_fn)
         uncovered -= set(picked.criterion_ids)
         pool = [unit for unit in pool if unit.evidence_unit_id != picked.evidence_unit_id]
     return tuple(selected)
@@ -146,6 +168,7 @@ def _enumerate_cover(
     active: tuple[str, ...],
     queries: dict[str, str],
     limit: int,
+    cost_fn: CostFn,
 ) -> tuple[EvidenceUnit, ...]:
     if not remaining or not candidates or budget <= 0:
         return ()
@@ -172,20 +195,21 @@ def _enumerate_cover(
             threshold=threshold,
             active=active,
             queries=queries,
+            cost_fn=cost_fn,
         )
     best: tuple[EvidenceUnit, ...] = ()
     best_score = _covering_score(
-        (), remaining=remaining, active=active, queries=queries
+        (), remaining=remaining, active=active, queries=queries, cost_fn=cost_fn
     )
     for size in range(1, len(primary) + 1):
         for combo in itertools.combinations(primary, size):
-            cost = sum(unit.packed_char_count for unit in combo)
+            cost = sum(_cost_of(unit, cost_fn) for unit in combo)
             if cost > budget:
                 continue
             if not _subset_compatible(combo, threshold):
                 continue
             score = _covering_score(
-                combo, remaining=remaining, active=active, queries=queries
+                combo, remaining=remaining, active=active, queries=queries, cost_fn=cost_fn
             )
             if score > best_score:
                 best_score = score
@@ -223,12 +247,14 @@ def _knapsack_fill(
     threshold: float,
     weights,
     active: tuple[str, ...],
+    cost_fn: CostFn,
 ) -> tuple[EvidenceUnit, ...]:
     items = []
     for unit in sorted(candidates, key=lambda row: row.evidence_unit_id):
         if any(row.evidence_unit_id == unit.evidence_unit_id for row in selected):
             continue
-        if unit.packed_char_count > budget_left:
+        cost = _cost_of(unit, cost_fn)
+        if cost <= 0 or cost > budget_left:
             continue
         if _near_duplicate(unit, selected, threshold):
             continue
@@ -242,7 +268,7 @@ def _knapsack_fill(
     best_value[0] = 0
     selected_keys = {unit.key() for unit in selected}
     for unit in items:
-        cost = unit.packed_char_count
+        cost = _cost_of(unit, cost_fn)
         value = _supporting_value(
             unit, selected_keys=selected_keys, weights=weights, active=active
         )
@@ -282,18 +308,22 @@ def _reason_for(
     return "assessment-budget eviction"
 
 
-def select_assessment_context(
+def _select_with_cost(
     items: tuple[EvidenceItem, ...],
     *,
-    max_chars: int,
+    max_cost: int,
+    cost_fn: CostFn,
     packing: PackingConfig,
     selection: SelectionConfig,
     registry: CriteriaRegistry,
     applicable_criterion_ids: tuple[str, ...],
-    chunks: tuple[Chunk, ...] = (),
+    chunks: tuple[Chunk, ...],
+    strategy: str,
+    cost_kind: str,
+    generation_policy_override: tuple[EvidenceUnit, ...] | None = None,
 ) -> SeparatedContext:
-    if max_chars <= 0:
-        raise ValueError("max_chars must be positive")
+    if max_cost <= 0:
+        raise ValueError("max_cost must be positive")
     chunks_by_id = {chunk.chunk_id: chunk for chunk in chunks}
     extracted = items_to_units(
         items, extract=True, config=packing, chunks_by_id=chunks_by_id
@@ -314,7 +344,11 @@ def select_assessment_context(
         generation_policy_keys=gen_keys,
     )
     assessment_policy = extracted_groups[ASSESSMENT_POLICY]
-    generation_policy = whole_groups[GENERATION_POLICY]
+    generation_policy = (
+        generation_policy_override
+        if generation_policy_override is not None
+        else whole_groups[GENERATION_POLICY]
+    )
     candidates = mark_redundant_parents(extracted_groups[ASSESSMENT_EVIDENCE], packing)
     queries = {row.criterion_id: row.query for row in registry.criteria}
     active = active_assessment_ids(applicable_criterion_ids, registry)
@@ -326,8 +360,8 @@ def select_assessment_context(
     reasons: dict[str, str] = {}
     for unit in assessment_policy:
         packed_policy.append(unit)
-        used += unit.packed_char_count
-    budget_left = max(0, max_chars - used)
+        used += _cost_of(unit, cost_fn)
+    budget_left = max(0, max_cost - used)
     threshold = packing.near_duplicate_jaccard
 
     covering = _enumerate_cover(
@@ -338,17 +372,19 @@ def select_assessment_context(
         active=active,
         queries=queries,
         limit=selection.enumerate_covering_limit,
+        cost_fn=cost_fn,
     )
     for unit in covering:
         if _near_duplicate(unit, tuple(packed_policy), threshold):
             reasons[unit.evidence_unit_id] = "redundancy suppression"
             continue
-        if not _fits(used, unit, max_chars):
+        cost = _cost_of(unit, cost_fn)
+        if not _fits_cost(used, cost, max_cost):
             reasons[unit.evidence_unit_id] = "assessment-budget eviction"
             continue
         packed_policy.append(unit)
-        used += unit.packed_char_count
-    budget_left = max(0, max_chars - used)
+        used += cost
+    budget_left = max(0, max_cost - used)
     supporting = _knapsack_fill(
         candidates,
         selected=tuple(packed_policy),
@@ -356,6 +392,7 @@ def select_assessment_context(
         threshold=threshold,
         weights=selection.weights,
         active=active,
+        cost_fn=cost_fn,
     )
     evidence: list[EvidenceUnit] = [
         unit for unit in packed_policy[len(assessment_policy) :]
@@ -363,11 +400,12 @@ def select_assessment_context(
     for unit in supporting:
         if unit.evidence_unit_id in {row.evidence_unit_id for row in evidence}:
             continue
-        if not _fits(used, unit, max_chars):
+        cost = _cost_of(unit, cost_fn)
+        if not _fits_cost(used, cost, max_cost):
             reasons[unit.evidence_unit_id] = "assessment-budget eviction"
             continue
         evidence.append(unit)
-        used += unit.packed_char_count
+        used += cost
 
     packed_ids = {unit.evidence_unit_id for unit in assessment_policy} | {
         unit.evidence_unit_id for unit in evidence
@@ -385,13 +423,72 @@ def select_assessment_context(
             unit, packed_ids=packed_ids, remaining_uncovered=still_uncovered
         )
         evict_reasons.append((unit.evidence_unit_id, tag))
+    used_chars = sum(unit.packed_char_count for unit in packed_for_cover)
     return SeparatedContext(
-        strategy=AWARE,
-        max_chars=max_chars,
+        strategy=strategy,
+        max_chars=max_cost if cost_kind == "chars" else 0,
         assessment_policy=tuple(assessment_policy),
         assessment_evidence=tuple(evidence),
         generation_policy=generation_policy,
         evicted_assessment=evicted,
         eviction_reasons=tuple(evict_reasons),
-        used_assessment_chars=used,
+        used_assessment_chars=used_chars if cost_kind == "tokens" else used,
+        max_tokens=max_cost if cost_kind == "tokens" else None,
+        used_assessment_tokens=used if cost_kind == "tokens" else None,
+        cost_kind=cost_kind,
+    )
+
+
+def select_assessment_context(
+    items: tuple[EvidenceItem, ...],
+    *,
+    max_chars: int,
+    packing: PackingConfig,
+    selection: SelectionConfig,
+    registry: CriteriaRegistry,
+    applicable_criterion_ids: tuple[str, ...],
+    chunks: tuple[Chunk, ...] = (),
+) -> SeparatedContext:
+    if max_chars <= 0:
+        raise ValueError("max_chars must be positive")
+    return _select_with_cost(
+        items,
+        max_cost=max_chars,
+        cost_fn=_char_cost,
+        packing=packing,
+        selection=selection,
+        registry=registry,
+        applicable_criterion_ids=applicable_criterion_ids,
+        chunks=chunks,
+        strategy=AWARE,
+        cost_kind="chars",
+    )
+
+
+def select_assessment_context_tokens(
+    items: tuple[EvidenceItem, ...],
+    *,
+    max_tokens: int,
+    cost_fn: CostFn,
+    packing: PackingConfig,
+    selection: SelectionConfig,
+    registry: CriteriaRegistry,
+    applicable_criterion_ids: tuple[str, ...],
+    chunks: tuple[Chunk, ...] = (),
+    generation_policy: tuple[EvidenceUnit, ...] | None = None,
+) -> SeparatedContext:
+    if max_tokens <= 0:
+        raise ValueError("max_tokens must be positive")
+    return _select_with_cost(
+        items,
+        max_cost=max_tokens,
+        cost_fn=cost_fn,
+        packing=packing,
+        selection=selection,
+        registry=registry,
+        applicable_criterion_ids=applicable_criterion_ids,
+        chunks=chunks,
+        strategy=TOKEN_BUDGET_V1,
+        cost_kind="tokens",
+        generation_policy_override=generation_policy,
     )

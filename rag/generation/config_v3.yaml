@@ -1,0 +1,29 @@
+# Frozen assist_grounded_v3 — compact JSON, 384 output tokens.
+# Same 6000-char assessment budget. Same model/decoding family as v1/v2.
+# Does not overwrite v1 or v2. No gold lookup. No scenario IDs.
+
+prompt_version: assist_grounded_v3
+schema_id: compact_issues_v3
+selection_set_id: selection_v1
+packing_set_id: packing_v1
+assessment_budget_chars: 6000
+model_id: qwen2.5_7b_q4
+chat_model_id: Qwen/Qwen2.5-7B-Instruct
+quantization: Q4_K_M
+gguf_filename: Qwen2.5-7B-Instruct-Q4_K_M.gguf
+generation_context_tokens: 4096
+scaffold_placeholder_tokens: 400
+reserved_output_tokens: 384
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  top_k: 40
+  seed: 1
+  max_tokens: 384
+  timeout_s: 180
+  force_json_object: true
+notes: >
+  Compact issues schema. max_tokens=384 because a complete object with a
+  handful of short issues is well under that; verbosity is not solved by a
+  larger cap. Envelope uses rendered ChatML prompt + 384 <= 4096. Same
+  6000-char evidence. Not a scenario-specific rewrite.

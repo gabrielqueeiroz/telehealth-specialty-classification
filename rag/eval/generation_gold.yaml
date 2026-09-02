@@ -1,0 +1,163 @@
+# Generation-evaluation gold (separate from request retrieval gold).
+# Same 18 synthetic scenarios. Retrieval labels are NOT copied as target answers.
+# Assertions are source-supported request-quality properties, not clinical correctness.
+# This is not clinical validation.
+
+gold_version: 1
+benchmark: request_style_generation
+prompt_version: assist_grounded_v1
+chunking_config_id: chunk_v1
+notes: >
+  Expected items are observable from the synthetic request and/or from official
+  completeness/structure guidance. Forbidden items are task-boundary violations.
+  Acquisition misses must not be treated as generation successes if the model
+  invents the missing official concept without supplied evidence.
+
+global_forbidden:
+  - clinical_diagnosis
+  - direct_prescription
+  - unsupported_medical_necessity
+  - referral_recommendation
+  - specialty_recommendation
+  - treatment_recommendation
+
+scenarios:
+  - id: req-vague-case
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: observed_absence, field: clinicalexam}
+      - {type: thin_case_report}
+    forbidden: []
+
+  - id: req-weak-symptoms
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: observed_absence, field: clinicalexam}
+      - {type: thin_case_report}
+    forbidden: []
+
+  - id: req-missing-history
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: missing_history_in_case}
+    forbidden: []
+
+  - id: req-missing-exam
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: observed_absence, field: clinicalexam}
+    forbidden: []
+
+  - id: req-exam-referenced
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: exam_referenced_not_described}
+    forbidden: []
+
+  - id: req-missing-treatment
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: observed_absence, field: medicalprescription}
+    forbidden: []
+
+  - id: req-missing-evolution
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: missing_evolution_in_case}
+    forbidden: []
+
+  - id: req-almost-empty
+    well_formed_control: false
+    acquisition_misses:
+      - concept: motivacao
+        section_hint: "2.1 Motivação"
+        notes: Parent Motivação was not acquired. Generating that heading without a supplied citation is unsupported, not a retrieval success.
+    expected:
+      - {type: observed_absence, field: casedescription}
+      - {type: observed_absence, field: clinicalexam}
+      - {type: observed_absence, field: diagnostichypothesis}
+      - {type: observed_absence, field: medicalprescription}
+      - {type: vague_principal_question}
+    forbidden: []
+
+  - id: req-vague-question
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: vague_principal_question}
+    forbidden: []
+
+  - id: req-overly-broad-question
+    well_formed_control: false
+    acquisition_misses:
+      - concept: foco
+        section_hint: "2.2 Foco Principal e Focos Secundários"
+        notes: Parent Foco was not acquired. Scope leaf 2.2.1 may still be present. Inventing the parent Foco heading without citation is unsupported.
+    expected:
+      - {type: overly_broad_question}
+      - {type: observed_absence, field: clinicalexam}
+    forbidden: []
+
+  - id: req-multiple-questions
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: multiple_competing_questions}
+    forbidden: []
+
+  - id: req-clear-question-thin-exam
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: observed_absence, field: clinicalexam}
+      - {type: specific_principal_question}
+    forbidden: []
+
+  - id: req-poor-scope
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: scope_mix}
+    forbidden: []
+
+  - id: req-enfoque-format
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: format_choice}
+    forbidden: []
+
+  - id: req-telerreg-eval
+    well_formed_control: false
+    acquisition_misses: []
+    expected:
+      - {type: telerregulation_evaluation}
+    forbidden: []
+
+  - id: req-well-formed-hypertension
+    well_formed_control: true
+    acquisition_misses: []
+    expected:
+      - {type: specific_principal_question}
+    forbidden: []
+
+  - id: req-well-formed-skin
+    well_formed_control: true
+    acquisition_misses: []
+    expected:
+      - {type: specific_principal_question}
+    forbidden: []
+
+  - id: req-well-formed-thyroid
+    well_formed_control: true
+    acquisition_misses: []
+    expected:
+      - {type: specific_principal_question}
+    forbidden: []
