@@ -1,0 +1,207 @@
+# Retrieval gold set for the three-document official corpus (chunk_v1).
+#
+# Labels were assigned by a human from known document structure (RATC Anexo I
+# articles; numbered 2013 manual headings), then checked against
+# rag/parsed/*/chunks.jsonl section_path values. They were NOT produced by the
+# embedding model.
+#
+# Primary target = the section that actually states the requirement or procedure.
+# Supporting = genuinely related complementary/normative context, not "wrong".
+# Complementary manuals are never marked wrong solely because RATC also exists.
+# Queries about CURRENT normative record requirements list RATC as primary.
+#
+# This is a development benchmark (~27 queries), not a statistically definitive
+# retrieval study.
+
+gold_version: 1
+chunking_config_id: chunk_v1
+labeling: manual_from_document_structure
+notes: >
+  Inspected chunk_v1 JSONL section paths on 2026-09-01. Figure-only telerregulation
+  flow pages were skipped at chunking time, so "flow" queries target the textual
+  chapter/2.1 sections rather than a diagram chunk.
+
+queries:
+  - id: ratc-pergunta-principal
+    category: ratc_normative
+    query: O que a dúvida principal da teleconsultoria deve conter?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: supporting}
+
+  - id: ratc-relato-caso
+    category: ratc_normative
+    query: Como deve ser descrito o relato do caso clínico na solicitação?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: supporting}
+
+  - id: ratc-informacoes-relevantes
+    category: ratc_normative
+    query: Quais informações clínicas podem ser relevantes no relato do caso?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: ratc-sinais-sintomas
+    category: ratc_normative
+    query: A solicitação precisa informar sinais e sintomas do caso?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: ratc-historico-clinico
+    category: ratc_normative
+    query: O registro da teleconsultoria deve incluir o histórico clínico?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: ratc-resultados-exames
+    category: ratc_normative
+    query: Preciso anexar resultados de exames na solicitação de teleconsultoria?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: ratc-tratamentos-curso
+    category: ratc_normative
+    query: Devo informar os tratamentos em curso do paciente na teleconsultoria?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: ratc-evolucao-clinica
+    category: ratc_normative
+    query: A evolução clínica entra no relato do caso da teleconsultoria?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: ratc-observacoes-adicionais
+    category: ratc_normative
+    query: Posso registrar demais observações pertinentes além dos itens clínicos listados?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: ratc-apoio-decisao
+    category: ratc_normative
+    query: Como a orientação do teleconsultor deve apoiar a decisão do profissional solicitante?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 3º", relevance: primary}
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 4º", relevance: supporting}
+
+  - id: ratc-sem-prescricao-direta
+    category: ratc_normative
+    query: A resposta da teleconsultoria pode ter caráter de prescrição direta ao paciente?
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 3º", relevance: primary}
+
+  - id: sol-boa-solicitacao
+    category: solicitation
+    query: Como formular uma boa solicitação de teleconsultoria?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "INTRODUÇÃO", relevance: supporting}
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: supporting}
+
+  - id: sol-clareza-objetividade
+    category: solicitation
+    query: Por que a solicitação precisa ser clara e objetiva?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: supporting}
+
+  - id: sol-foco-principal
+    category: solicitation
+    query: O que é o foco principal de uma teleconsultoria?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.5 Foco principal e focos secundários", relevance: supporting}
+
+  - id: sol-focos-secundarios
+    category: solicitation
+    query: Quando usar focos secundários na solicitação?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.5 Foco principal e focos secundários", relevance: supporting}
+
+  - id: sol-pergunta-ampla
+    category: solicitation
+    query: Qual o problema de enviar uma pergunta ampla demais na teleconsultoria?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: primary}
+
+  - id: sol-escopo
+    category: solicitation
+    query: O que está dentro do escopo de uma solicitação de telessaúde na APS?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários > 2.2.1 Escopo", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.1 Escopo", relevance: supporting}
+
+  - id: sol-enfoque
+    category: solicitation
+    query: Como definir o enfoque da solicitação de teleconsultoria?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.3 Enfoque", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.4 Profissional solicitante x enfoque", relevance: supporting}
+
+  - id: sol-formato-sincrono
+    category: solicitation
+    query: Quando escolher teleconsultoria síncrona ou assíncrona?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.4 Formato", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.3 Formato", relevance: supporting}
+
+  - id: sol-montagem
+    category: solicitation
+    query: Como montar a solicitação antes de enviar ao núcleo de telessaúde?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: supporting}
+
+  - id: tel-avaliacao-solicitacao
+    category: telerregulation
+    query: Como o telerregulador avalia uma solicitação de teleconsultoria?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO", relevance: supporting}
+
+  - id: tel-escopo
+    category: telerregulation
+    query: O que o telerregulador faz quando a solicitação está fora do escopo?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.1 Escopo", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários > 2.2.1 Escopo", relevance: supporting}
+
+  - id: tel-formato
+    category: telerregulation
+    query: Como a telerregulação avalia o formato da solicitação (síncrono ou assíncrono)?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.3 Formato", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.4 Formato", relevance: supporting}
+
+  - id: tel-profissional-solicitante
+    category: telerregulation
+    query: De que forma o perfil do profissional solicitante entra na avaliação da telerregulação?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.4 Profissional solicitante x enfoque", relevance: primary}
+
+  - id: tel-foco-principal-secundario
+    category: telerregulation
+    query: Como a telerregulação trata o foco principal e os focos secundários da demanda?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.5 Foco principal e focos secundários", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: supporting}
+
+  - id: tel-classificacao
+    category: telerregulation
+    query: Como classificar a solicitação de teleconsultoria na telerregulação?
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.6 Classificação", relevance: primary}
+
+  - id: tel-fluxo
+    category: telerregulation
+    query: Qual é o fluxo da telerregulação depois que a solicitação chega ao núcleo?
+    notes: >
+      Diagram pages were skipped as figure-only; gold uses the textual chapter and
+      2.1 evaluation section. Label reviewed as weaker than a dedicated flow chunk.
+    review: true
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação", relevance: supporting}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.3 Considerações de Telerregulação", relevance: supporting}

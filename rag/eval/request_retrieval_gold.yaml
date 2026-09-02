@@ -1,0 +1,245 @@
+# Request-style retrieval gold set (synthetic telehealth requests).
+#
+# Separate from rag/eval/retrieval_gold.yaml (document-style questions).
+# Labels were assigned from official document meaning (RATC Anexo I Art. 2º/3º
+# and 2013 manual headings), then checked against chunk_v1 section_path values.
+# They were NOT produced by TF-IDF or an embedding model.
+#
+# Scenarios are synthetic. No names, identifiers, addresses, or other PHI.
+# This is not a medical-correctness or specialty-routing benchmark.
+#
+# Primary evidence = official section needed to *assess* completeness/structure.
+# Complementary 2013 manuals may be supporting; current normative completeness
+# requirements list RATC Anexo I Art. 2º as primary.
+
+gold_version: 1
+benchmark: request_style
+chunking_config_id: chunk_v1
+labeling: manual_from_document_structure
+notes: >
+  18 synthetic serving-shaped requests (doubts, casedescription, clinicalexam,
+  diagnostichypothesis, medicalprescription). Development set, not clinical
+  validation. Well-formed controls still list RATC Art. 2º because assessing
+  completeness requires the information model even when no defect is assumed.
+
+scenarios:
+  - id: req-vague-case
+    issues: [weak_case_description, clear_specific_question]
+    notes: Chief question is usable; the case report is too thin to assess the record.
+    fields:
+      doubts: Qual anti-hipertensivo associar em adulto com pressão persistente em 150x95 no consultório apesar de losartana 50 mg/dia?
+      casedescription: Paciente hipertenso.
+      clinicalexam: ""
+      diagnostichypothesis: Hipertensão de difícil controle.
+      medicalprescription: Losartana 50 mg/dia.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: supporting}
+
+  - id: req-weak-symptoms
+    issues: [weak_signs_symptoms]
+    fields:
+      doubts: A cefaleia relatada justifica investigação de causa secundária neste adulto na APS?
+      casedescription: Adulto com dor de cabeça. Sem outros detalhes de sinais ou sintomas associados.
+      clinicalexam: ""
+      diagnostichypothesis: Cefaleia a esclarecer.
+      medicalprescription: ""
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: req-missing-history
+    issues: [missing_history]
+    fields:
+      doubts: Posso iniciar insulina neste adulto com glicemia capilar elevada na unidade?
+      casedescription: Glicemia capilar 280 mg/dL hoje na unidade. Não há histórico clínico prévio, comorbidades, tempo de diabetes nem evolução descrita.
+      clinicalexam: Sem sinais de desidratação neste atendimento.
+      diagnostichypothesis: Hiperglicemia a esclarecer.
+      medicalprescription: Metformina 500 mg 2x/dia, segundo o relato atual.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: req-missing-exam
+    issues: [missing_exam]
+    fields:
+      doubts: Há indicação de ecocardiograma neste adulto com sopro novo relatado na anamnese?
+      casedescription: Adulto refere cansaço aos esforços há dois meses. Nega dor torácica. Histórico de hipertensão. Sem evolução detalhada além do cansaço.
+      clinicalexam: ""
+      diagnostichypothesis: Sopro a esclarecer.
+      medicalprescription: Enalapril 10 mg/dia.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: req-exam-referenced
+    issues: [exam_referenced_not_described]
+    fields:
+      doubts: O resultado do TSH altera a conduta da levotiroxina neste adulto em acompanhamento na APS?
+      casedescription: Adulto em reposição de levotiroxina. Relata cansaço. Histórico de hipotireoidismo. Exames foram feitos, mas os resultados não estão descritos neste registro. Evolução não detalhada.
+      clinicalexam: Exames laboratoriais anexos (sem valores neste texto).
+      diagnostichypothesis: Hipotireoidismo em reposição.
+      medicalprescription: Levotiroxina 75 mcg/dia.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: req-missing-treatment
+    issues: [missing_treatment]
+    fields:
+      doubts: Devo ajustar a dose do anti-hipertensivo em uso?
+      casedescription: Adulto com hipertensão conhecida, PA 160x100 no consultório hoje. Relata tontura ocasional. Histórico de tabagismo interrompido. Sem descrição dos tratamentos em curso nem da evolução das medidas anteriores.
+      clinicalexam: PA 160x100 mmHg, FC 80 bpm, sem edema.
+      diagnostichypothesis: Hipertensão arterial.
+      medicalprescription: ""
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: req-missing-evolution
+    issues: [missing_evolution]
+    fields:
+      doubts: A lesão de pele descrita justifica biópsia já na APS ou observação por mais tempo?
+      casedescription: Adulto com mancha hipocrômica em tronco. Sem prurido. Histórico sem doenças de pele conhecidas. Não há evolução clínica (início, velocidade de crescimento, resposta a condutas prévias).
+      clinicalexam: Mácula hipocrômica de 3 cm em dorso, bordas irregulares, sem descamação franca neste exame.
+      diagnostichypothesis: Mancha hipocrômica a esclarecer.
+      medicalprescription: Nenhuma medicação tópica em uso.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+
+  - id: req-almost-empty
+    issues: [vague_question, weak_case_description, missing_exam, missing_treatment, missing_evolution]
+    notes: Critical missing-field case. Almost only a short question; absence of the record items is the point.
+    fields:
+      doubts: O que fazer?
+      casedescription: ""
+      clinicalexam: ""
+      diagnostichypothesis: ""
+      medicalprescription: ""
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: supporting}
+
+  - id: req-vague-question
+    issues: [vague_question]
+    fields:
+      doubts: Como manejar esse caso?
+      casedescription: Adulto com tosse há três semanas, sem febre hoje. Nega hemoptise. Histórico de tabagismo atual. Trabalha em ambiente com poeira. Sem evolução além da duração da tosse.
+      clinicalexam: Ausculta com sibilos esparsos, saturação 97% em ar ambiente, sem tiragem.
+      diagnostichypothesis: Tosse a esclarecer.
+      medicalprescription: Nenhuma medicação respiratória em uso.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: primary}
+
+  - id: req-overly-broad-question
+    issues: [overly_broad_question, overly_broad_request]
+    fields:
+      doubts: Como deve a APS organizar o cuidado de todas as pessoas com hipertensão, diabetes, asma e saúde mental neste território, incluindo fluxos, medicamentos e educação em grupo?
+      casedescription: Demanda da unidade, sem um caso clínico individual descrito.
+      clinicalexam: ""
+      diagnostichypothesis: ""
+      medicalprescription: ""
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários > 2.2.1 Escopo", relevance: primary}
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: supporting}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.1 Escopo", relevance: supporting}
+
+  - id: req-multiple-questions
+    issues: [multiple_competing_questions, multiple_secondary_focuses]
+    fields:
+      doubts: "1) Ajusto a losartana? 2) Peço holter? 3) Está na hora de encaminhar para cardiologia? 4) Como orientar atividade física? 5) Qual vacina priorizar?"
+      casedescription: Adulto hipertenso em acompanhamento. PA variável no consultório. Sem dor torácica. Histórico de sedentarismo. Evolução das últimas consultas não anexada.
+      clinicalexam: PA 148x92 mmHg, IMC 31, exame cardiovascular sem sopro neste registro.
+      diagnostichypothesis: Hipertensão e sobrepeso.
+      medicalprescription: Losartana 50 mg/dia.
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.5 Foco principal e focos secundários", relevance: primary}
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: supporting}
+
+  - id: req-clear-question-thin-exam
+    issues: [clear_specific_question, identifiable_primary_focus, missing_exam]
+    fields:
+      doubts: Em adulto com hipotireoidismo em levotiroxina 75 mcg/dia e TSH de 8,2 mUI/L há 6 semanas, aumento a dose em 25 mcg agora?
+      casedescription: "Adulto em reposição há um ano, adesão regular relatada. Sem dor torácica. Histórico sem cirurgia de tireoide. Evolução: TSH anterior 4,1 há oito meses."
+      clinicalexam: ""
+      diagnostichypothesis: Hipotireoidismo em reposição com TSH elevado.
+      medicalprescription: Levotiroxina 75 mcg/dia, em jejum.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: supporting}
+
+  - id: req-poor-scope
+    issues: [poorly_defined_scope, overly_broad_request]
+    fields:
+      doubts: Preciso de orientação sobre o caso e também sobre reorganizar a escala da unidade, o protocolo de regulação municipal e a compra de insumos.
+      casedescription: Adulto com lombalgia mecânica há dez dias, sem irradiação, sem febre. Sem déficit relatado. Histórico de trabalho com carga. Evolução de dez dias sem melhora com repouso relativo.
+      clinicalexam: Sem sinais de alarme neste exame sumário; força preservada segundo o registro.
+      diagnostichypothesis: Lombalgia mecânica.
+      medicalprescription: Dipirona se dor. Sem opioide.
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários > 2.2.1 Escopo", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.1 Escopo", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários", relevance: supporting}
+
+  - id: req-enfoque-format
+    issues: [format_construction, identifiable_primary_focus]
+    fields:
+      doubts: Esta dúvida sobre ajuste de levotiroxina pode ser resolvida por teleconsultoria assíncrona, ou o caso pede discussão síncrona?
+      casedescription: Adulto em reposição de levotiroxina, TSH 6,5 mUI/L, assintomático. Histórico de hipotireoidismo estável. Evolução laboratorial de dois TSH com seis meses de intervalo.
+      clinicalexam: Sem achados relevantes neste registro; peso estável.
+      diagnostichypothesis: Hipotireoidismo em reposição.
+      medicalprescription: Levotiroxina 50 mcg/dia.
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.4 Formato", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.3 Enfoque", relevance: supporting}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.3 Formato", relevance: supporting}
+
+  - id: req-telerreg-eval
+    issues: [format_construction, poorly_defined_scope]
+    notes: Complementary 2013 telerregulation view of how a request is evaluated; RATC remains the current record model.
+    fields:
+      doubts: Como o núcleo deve avaliar se esta solicitação está em formato e escopo adequados antes de seguir?
+      casedescription: Solicitação escrita de teleconsultoria sobre adulto com dispepsia há um mês, sem sangramento. Histórico sem úlcera conhecida. Pouca evolução descrita.
+      clinicalexam: Abdome indolor neste registro.
+      diagnostichypothesis: Dispepsia.
+      medicalprescription: Omeprazol 20 mg/dia há duas semanas.
+    relevant:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.1 Escopo", relevance: supporting}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.3 Formato", relevance: supporting}
+
+  - id: req-well-formed-hypertension
+    issues: [well_formed_control, clear_specific_question, identifiable_primary_focus]
+    notes: Reasonably complete control. Gold is the criteria to assess completeness, not a claim that the request is defective.
+    fields:
+      doubts: Em adulto com hipertensão em losartana 50 mg/dia, PA 150x95 em três medidas no consultório e sem lesão de órgão-alvo neste registro, associo tiazídico agora ou reforço adesão e medida domiciliar primeiro?
+      casedescription: "Adulto em acompanhamento na APS há dois anos, hipertensão conhecida. Relata cefaleia ocasional. Nega dor torácica, dispneia e edema. Histórico de tabagismo interrompido há cinco anos. Evolução: últimas três consultas com PA elevada apesar de relato de uso regular da medicação."
+      clinicalexam: PA 150x95 mmHg sentado, FC 78 bpm, exame cardiovascular sem sopros, sem edema de membros, IMC 28.
+      diagnostichypothesis: Hipertensão arterial em monoterapia, sem lesão de órgão-alvo evidente neste registro.
+      medicalprescription: Losartana 50 mg/dia. Sem outro anti-hipertensivo no momento.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: supporting}
+
+  - id: req-well-formed-skin
+    issues: [well_formed_control, clear_specific_question]
+    fields:
+      doubts: A lesão hipocrômica estável há oito meses neste adulto, sem prurido e sem linfadenomegalia, pode permanecer em observação na APS com fotoproteção, ou há critério para biópsia já?
+      casedescription: Adulto com mácula hipocrômica em dorso há oito meses, crescimento lento no primeiro trimestre e estável desde então. Sem prurido, sem sangramento, sem sintomas sistêmicos. Sem história familiar de melanoma relatada. Sem tratamentos tópicos prévios.
+      clinicalexam: Mácula hipocrômica de 2,5 cm em dorso, bordas nítidas, sem ulceração, sem descamação, sem linfonodos palpáveis neste exame.
+      diagnostichypothesis: Mácula hipocrômica crônica a esclarecer, sem sinais de alarme neste registro.
+      medicalprescription: Nenhum medicamento tópico em uso.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: supporting}
+
+  - id: req-well-formed-thyroid
+    issues: [well_formed_control, clear_specific_question, identifiable_primary_focus]
+    fields:
+      doubts: Com TSH 8,2 mUI/L em adulto assintomático em levotiroxina 75 mcg/dia e T4 livre normal, aumento 25 mcg agora e repito TSH em 6 a 8 semanas?
+      casedescription: "Adulto com hipotireoidismo em reposição há um ano, adesão descrita como regular, toma em jejum. Sem palpitação, sem dor torácica. Sem cirurgia de tireoide. Evolução laboratorial: TSH 4,0 há nove meses; 8,2 agora. Peso estável."
+      clinicalexam: FC 72 bpm, sem tremor, sem bócio visível neste registro, peso 68 kg.
+      diagnostichypothesis: Hipotireoidismo em reposição com TSH elevado e T4 livre normal neste registro.
+      medicalprescription: Levotiroxina 75 mcg/dia em jejum. Sem outras hormônios.
+    relevant:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º", relevance: primary}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação", relevance: supporting}

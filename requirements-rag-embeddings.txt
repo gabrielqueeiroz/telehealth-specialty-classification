@@ -1,0 +1,12 @@
+# Local multilingual-e5-small for offline RAG indexing/query encoding.
+# Do NOT install this into the FastAPI serving image via requirements-serving.txt.
+#
+# pip install -r requirements-rag-embeddings.txt
+#
+# First `python -m rag.index build` may download weights from the Hugging Face
+# Hub into the local cache (~/.cache/huggingface). Runtime retrieve then uses
+# that cache plus gitignored rag/index/e5_small_v1/vectors.npy.
+# Official PDFs are never fetched by these commands.
+
+-r requirements-rag.txt
+sentence-transformers==3.4.1
