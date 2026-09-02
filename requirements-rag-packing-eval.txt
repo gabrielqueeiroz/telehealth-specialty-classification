@@ -1,0 +1,10 @@
+# Optional exact Qwen2.5-7B-Instruct token counts for packing evaluation.
+# Not installed into the FastAPI serving image.
+#
+# pip install -r requirements-rag-packing-eval.txt
+#
+# Tokenizer files are read from the local Hugging Face cache or
+# RAG_QWEN_TOKENIZER_JSON. Evaluation never downloads models in tests.
+
+-r requirements-rag.txt
+tokenizers>=0.20

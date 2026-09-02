@@ -1,0 +1,239 @@
+# Criteria registry v1 — generic official-structure probes (not retrieval labels).
+#
+# Runtime still retrieves evidence with the lexical retriever. This file does
+# not store chunk IDs and is not a lookup table from criterion → passage.
+# expected_sections exist only for development validation / failure analysis.
+#
+# Probes are derived from RATC Anexo I Art. 2º/3º and the 2013 solicitation
+# and telerregulation headings. They are not derived from evaluation scenarios
+# or historical requests. They must still make sense if those fixtures vanish.
+#
+# Universal assessment policy (document_id + section_path) is policy context
+# for request completeness, not a normative retrieval score boost.
+# Generation/safety policy (Anexo I Art. 3º) is preserved as a separate
+# context group; it is not deleted and is not packed into the request-
+# assessment evidence budget.
+
+registry_version: 2
+criteria_set_id: criteria_v1
+responsibilities_set_id: responsibilities_v1
+chunking_config_id: chunk_v1
+track_a_top_k: 5
+track_b_top_k: 3
+default_max_evidence_chars: 8000
+# Rough generation window used only for context-pressure reporting (no tokenizer).
+approx_generation_chars: 16384
+notes: >
+  Track A retrieves official guidance relevant to what the professional wrote.
+  Track B retrieves official criteria needed to assess request completeness and
+  structure, and (separately) generation/safety policy. Applicability uses only
+  observable request structure (empty fields, question count/length, numbered
+  items, explicit format tokens). It does not infer medical necessity,
+  diagnostic correctness, treatment adequacy, or referral appropriateness.
+  responsibility=request_assessment | generation_policy | both is an
+  architectural split of context groups, not a change to probe wording.
+
+universal_policy:
+  - policy_id: ratc_request_information_model
+    document_id: gm-ms-portaria-10341-2026-ratc
+    section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º"
+    guidance_role: normative
+    description: >
+      Current solicitation record model (dúvida principal; relato do caso with
+      signs, history, exams, treatments in course, clinical evolution, other
+      observations). For this small corpus the section is cheap enough to load
+      as policy context on every completeness assessment. Inclusion is not a
+      retrieval ranking boost.
+
+# Source identity of generation/safety policy. Not a retrieval score boost.
+# Not auto-injected into the request-assessment budget.
+generation_policy:
+  - policy_id: ratc_teleconsultor_recommendation_record
+    document_id: gm-ms-portaria-10341-2026-ratc
+    section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 3º"
+    guidance_role: normative
+    description: >
+      Current teleconsultor recommendation record (general identifiers,
+      teleconsultor identification, problems/diagnoses evaluated, and
+      orientations that support the requesting professional without direct
+      prescription to the patient). This governs how a future assistant may
+      respond. It is not the solicitation information model (Art. 2º). Only
+      Anexo I Art. 3º is listed; the portaria-body Art. 3º (annex in force)
+      is not generation policy for this task.
+
+criteria:
+  - criterion_id: request_information_model
+    responsibility: request_assessment
+    description: >
+      Official information model of the teleconsultation request record.
+    source_justification: >
+      RATC Anexo I Art. 2º lists the solicitation fields. Complementary 2013
+      solicitation 2.1 Motivação describes why a well-formed request is needed.
+    expected_guidance_role: normative
+    applicability:
+      mode: always
+      rules:
+        - {type: always}
+    query: >
+      registro de solicitação da teleconsultoria modelo de informação dúvida
+      principal direta clara e específica relato do caso clínico sinais e
+      sintomas histórico clínico resultados de exames tratamentos em curso
+      evolução clínica
+    expected_sections:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º"}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.1 Motivação"}
+
+  - criterion_id: principal_question_clarity
+    responsibility: request_assessment
+    description: >
+      Whether the principal question is stated in a direct, clear, and specific way.
+    source_justification: >
+      RATC Anexo I Art. 2º item I requires dúvida principal direta, clara e
+      específica. Solicitation 2.2 discusses clarity, objectivity, and poorly
+      focused / overly broad questions.
+    expected_guidance_role: normative
+    applicability:
+      mode: always
+      rules:
+        - {type: always}
+    query: >
+      dúvida principal descrita de forma direta clara e específica formulada
+      pelo profissional solicitante ao teleconsultor solicitação clara e
+      objetiva
+    expected_sections:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º"}
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários"}
+
+  - criterion_id: clinical_case_information
+    responsibility: request_assessment
+    description: >
+      Official criteria for relevant clinical-case information in the request,
+      not a judgment that any given exam or treatment was medically required.
+    source_justification: >
+      RATC Anexo I Art. 2º item II lists signs and symptoms, clinical history,
+      exam results if any, treatments in course, clinical evolution, and other
+      pertinent observations.
+    expected_guidance_role: normative
+    applicability:
+      mode: always
+      rules:
+        - {type: always}
+    query: >
+      relato do caso clínico descrição textual objetiva clara sinais e sintomas
+      histórico clínico resultados de exames tratamentos em curso evolução
+      clínica demais observações pertinentes
+    expected_sections:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 2º"}
+
+  - criterion_id: focus_primary_secondary
+    responsibility: request_assessment
+    description: >
+      Primary and secondary focus of a teleconsultation request, including
+      multiple competing questions.
+    source_justification: >
+      Solicitation 2.2 Foco Principal e Focos Secundários; telerregulation
+      2.1.5 with the same heading.
+    expected_guidance_role: complementary
+    applicability:
+      mode: any
+      rules:
+        - {type: min_question_count, count: 2}
+        - {type: min_numbered_items, count: 2}
+        - {type: max_doubts_chars, count: 80}
+    query: >
+      foco principal e focos secundários da solicitação de teleconsultoria
+      pergunta ampla pouco foco assuntos múltiplos ramificações da dúvida
+    expected_sections:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários"}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.5 Foco principal e focos secundários"}
+
+  - criterion_id: request_scope
+    responsibility: request_assessment
+    description: >
+      Whether the request stays inside the telessaúde / APS scope described by
+      the manuals.
+    source_justification: >
+      Solicitation 2.2.1 Escopo; telerregulation 2.1.1 Escopo (out-of-scope
+      requests may be returned with justification).
+    expected_guidance_role: complementary
+    applicability:
+      mode: any
+      rules:
+        - {type: min_question_count, count: 2}
+        - {type: min_numbered_items, count: 2}
+        - {type: min_doubts_chars, count: 120}
+        - {type: min_empty_fields, count: 3, fields: [casedescription, clinicalexam, diagnostichypothesis, medicalprescription]}
+    query: >
+      escopo da solicitação de telessaúde atenção primária atenção básica
+      questões relacionadas à AB/APS fora do escopo devolução pelo telerregulador
+    expected_sections:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.2 Foco Principal e Focos Secundários > 2.2.1 Escopo"}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.1 Escopo"}
+
+  - criterion_id: request_format
+    responsibility: request_assessment
+    description: >
+      Synchronous vs asynchronous request format as a construction choice.
+    source_justification: >
+      Solicitation 2.4 Formato; telerregulation 2.1.3 Formato. Triggered only
+      when the request text itself uses format vocabulary.
+    expected_guidance_role: complementary
+    applicability:
+      mode: any
+      rules:
+        - {type: contains_tokens, tokens: [síncrona, síncrono, assíncrona, assíncrono, formato]}
+    query: >
+      formato da solicitação de teleconsultoria síncrona ou assíncrona
+      modalidade texto webconferência montagem da solicitação
+    expected_sections:
+      - {document_id: ms-ufrgs-manual-telessaude-solicitacao-2013, section_path: "MONTAGEM DA SOLICITAÇÃO > 2.4 Formato"}
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação > 2.1.3 Formato"}
+
+  - criterion_id: telerregulation_evaluation
+    responsibility: request_assessment
+    description: >
+      How telerregulation evaluates a request (first evaluation step), not a
+      clinical judgment of the case.
+    source_justification: >
+      Telerregulation 2.1 Avaliação da Solicitação is the official evaluation
+      step. Applied when format tokens or multi/long structural question cues
+      are present.
+    expected_guidance_role: complementary
+    applicability:
+      mode: any
+      rules:
+        - {type: contains_tokens, tokens: [síncrona, síncrono, assíncrona, assíncrono, formato]}
+        - {type: min_question_count, count: 2}
+        - {type: min_numbered_items, count: 2}
+        - {type: min_doubts_chars, count: 120}
+    query: >
+      avaliação da solicitação pelo telerregulador primeira etapa da
+      telerregulação de teleconsultoria canal de comunicação com o solicitante
+    expected_sections:
+      - {document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013, section_path: "TELERREGULAÇÃO > 2.1 Avaliação da Solicitação"}
+
+  - criterion_id: teleconsultor_response_boundaries
+    responsibility: generation_policy
+    description: >
+      Official boundary of the teleconsultor response: formative decision
+      support without direct prescription to the patient.
+    source_justification: >
+      RATC Anexo I Art. 3º is the recommendation RECORD (identifiers,
+      teleconsultor, diagnoses evaluated, orientations). Item IV states that
+      orientations support the requesting professional’s clinical decision
+      without character of direct prescription to the patient. That is how a
+      future assistant must respond, not how to judge whether the request is
+      complete. Always retrieved for later generation/safety context; not
+      packed into the request-assessment evidence budget. Not looked up by
+      chunk id.
+    expected_guidance_role: normative
+    applicability:
+      mode: always
+      rules:
+        - {type: always}
+    query: >
+      orientações do teleconsultor apoio à tomada de decisão clínica do
+      profissional solicitante sem caráter de prescrição direta ao paciente
+      registro das recomendações da teleconsultoria
+    expected_sections:
+      - {document_id: gm-ms-portaria-10341-2026-ratc, section_path: "Portaria GM/MS nº 10.341 > ANEXO I (RATC) > Art. 3º"}

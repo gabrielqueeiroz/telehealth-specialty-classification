@@ -1,0 +1,32 @@
+# Frozen packing_v1 configuration.
+# Predeclared budgets — do not pick a winner after seeing the 18 scenarios.
+# This file is not a gold lookup table. No scenario IDs, no chunk IDs, no gold paths.
+
+packing_version: 1
+packing_set_id: packing_v1
+chunking_config_id: chunk_v1
+strategies:
+  - naive_prefix
+  - criterion_whole_chunk
+  - criterion_evidence_unit
+character_budgets: [6000, 8000, 10000, 12000]
+# Future llama.cpp serving context (docker-compose.serving.yml --ctx-size).
+generation_context_tokens: 4096
+# Declared placeholders — not an implemented generation prompt.
+scaffold_placeholder_tokens: 400
+reserved_output_tokens: 768
+near_duplicate_jaccard: 0.9
+parent_token_overlap_suppress: 0.75
+figure_parent_max_chars: 500
+min_paragraph_chars: 80
+# Completeness criteria that RATC Anexo I already covers. Packing may prefer
+# normative units for these; complementary manuals are not globally dropped.
+ratc_covered_criteria:
+  - request_information_model
+  - principal_question_clarity
+  - clinical_case_information
+  - teleconsultor_response_boundaries
+notes: >
+  Retrieval chunks stay chunk_v1. Packing may split retrieved text along
+  paragraph or legal-list boundaries without paraphrasing. Universal policy is
+  RATC Anexo I Art. 2º only.
