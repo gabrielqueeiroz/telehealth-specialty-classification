@@ -11,6 +11,8 @@ This project is **research code** for private healthcare experiments. External r
 | QLoRA stack | `requirements-lora.txt` (`torch`, `transformers`, `peft`, `bitsandbytes`, `datasets`, `accelerate`, `sentencepiece`) **without version pins** |
 | GGUF inference | Docker image `ghcr.io/ggml-org/llama.cpp:server-cuda` via `docker-compose.slm-benchmark.yml` (research) or `docker-compose.serving.yml` (FastAPI + Qwen 7B) |
 | Serving API | `requirements-serving.txt` (FastAPI / uvicorn; tests mock llama.cpp) |
+| RAG (registry + local PDF import + chunking + lexical eval) | `requirements-rag.txt` (`PyYAML`, `pypdf`, `numpy`) |
+| RAG embeddings (local E5 index) | `requirements-rag-embeddings.txt` (`sentence-transformers`; **not** serving) |
 | Hardware (documented) | Ryzen 7 5800H, RTX 3060 Laptop 6 GB, 16 GB RAM |
 
 Copy `.env.example` to `.env` only if you run private collection scripts. Never commit `.env`.
@@ -24,7 +26,7 @@ python -m unittest discover -s tests -p "test_*.py"
 docker compose -f docker-compose.serving.yml config
 ```
 
-These tests use synthetic or mocked rows. They do not validate reported holdout scores. Serving API tests mock llama.cpp and do not require GPU or GGUF weights. Registry tests load local YAML only (no HTTP); they require PyYAML from `requirements.txt`.
+These tests use synthetic or mocked rows. They do not validate reported holdout scores. Serving API tests mock llama.cpp and do not require GPU or GGUF weights. RAG tests load local YAML and synthetic PDFs only (no HTTP). Retrieval unit tests mock embedding vectors and do not download E5. Registry validation: `python -m rag.sources`. Local import: `python -m rag.acquire --document-id <id> --file <local.pdf>` (official PDFs are not stored in Git). Structure-aware chunks: `python -m rag.chunk --all` (writes gitignored JSONL under `rag/parsed/`). Supported retrieve: `python -m rag.retrieve "…"` (lexical TF-IDF). Offline E5 index (after `pip install -r requirements-rag-embeddings.txt`): `python -m rag.index build` — first run may download `intfloat/multilingual-e5-small` from Hugging Face into the local cache. Gold eval: `python -m rag.eval retrieval --skip-e5` (document-style, frozen). Request-style: `python -m rag.eval request-retrieval`. Evidence assembly: `python -m rag.eval evidence-assembly`. Evidence packing: `python -m rag.eval packing --token-report` (optional exact Qwen token counts via local `tokenizer.json`; `requirements-rag-packing-eval.txt` is not a serving dependency). Context selection: `python -m rag.eval context-selection --token-report`. Parsing, chunking, and retrieval quality: `docs/rag-parsing-quality-audit.md`, `docs/rag-chunking-quality-audit.md`, `docs/rag-retrieval-quality-audit.md`, `docs/rag-request-retrieval-quality-audit.md`, `docs/rag-evidence-assembly-quality-audit.md`, `docs/rag-evidence-packing-quality-audit.md`, `docs/rag-context-selection-quality-audit.md`. `/v1/assist` is not implemented.
 
 Optional application stack (requires a local gitignored GGUF under `./models/` and an NVIDIA GPU):
 

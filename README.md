@@ -126,9 +126,9 @@ curl -s http://localhost:8000/health
 
 Serving tests mock llama.cpp (`python -m unittest discover -s tests`). GPU end-to-end smoke is optional and requires the external GGUF.
 
-## RAG source registry (Phase 1)
+## RAG source registry (official documents)
 
-A **separate** engineering extension (not part of the holdout results) will later assist request preparation from **official** telehealth/referral documents. Phase 1 is the Git-reviewed **source allowlist only**: [`rag/sources/registry.yaml`](rag/sources/registry.yaml). No document downloads, embeddings, or `/v1/assist` yet. Policy: [`docs/rag-source-registry.md`](docs/rag-source-registry.md). Architecture: [`docs/rag-architecture-assessment.md`](docs/rag-architecture-assessment.md).
+A **separate** engineering extension (not part of the holdout results) will later assist request preparation from **official** telehealth/referral documents. The Git-reviewed allowlist is [`rag/sources/registry.yaml`](rag/sources/registry.yaml). Supported offline retrieval is **lexical TF-IDF**. Document-style gold (frozen 27 queries) and request-style gold (synthetic serving-shaped scenarios) are separate: `python -m rag.eval retrieval --skip-e5` vs `python -m rag.eval request-retrieval`. Two-track evidence assembly: `python -m rag.eval evidence-assembly`. Evidence packing: `python -m rag.eval packing --token-report`. Context selection (assessment vs generation policy): `python -m rag.eval context-selection --token-report`. `/v1/assist` is **not** implemented. Audits: [`docs/rag-retrieval-quality-audit.md`](docs/rag-retrieval-quality-audit.md), [`docs/rag-request-retrieval-quality-audit.md`](docs/rag-request-retrieval-quality-audit.md), [`docs/rag-evidence-assembly-quality-audit.md`](docs/rag-evidence-assembly-quality-audit.md), [`docs/rag-evidence-packing-quality-audit.md`](docs/rag-evidence-packing-quality-audit.md), [`docs/rag-context-selection-quality-audit.md`](docs/rag-context-selection-quality-audit.md).
 
 
 ## Repository structure
@@ -138,7 +138,7 @@ configs/lora/          Holdout and QLoRA JSON configs
 teleconsultations/     Dataset, RF, QLoRA, prompts, inference
 scripts/               Experiment runners and analysis
 serving/               FastAPI application layer + serving Dockerfile
-rag/sources/           Official-document allowlist (RAG Phase 1; not serving)
+rag/                   Official-source registry, parse, chunking, offline retrieval
 tests/                 Unit tests with synthetic fixtures
 docs/                  Methodology, reproducibility, serving and RAG notes
 results/               Map of public aggregate artifacts

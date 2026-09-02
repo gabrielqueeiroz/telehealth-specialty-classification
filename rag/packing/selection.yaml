@@ -1,0 +1,54 @@
+# Frozen selection_v1 — budget-aware request-assessment packing.
+# Objective and weights were declared before benchmark comparison.
+# This file is not a gold lookup table. No scenario IDs, no expected chunk IDs,
+# no gold section paths. Art. 2º / Art. 3º identities live in criteria.yaml
+# (universal_policy / generation_policy), parallel to packing_v1.
+
+selection_version: 1
+selection_set_id: selection_v1
+packing_set_id: packing_v1
+chunking_config_id: chunk_v1
+strategies:
+  - criterion_evidence_unit
+  - budget_aware_assessment
+character_budgets: [6000, 8000, 10000, 12000]
+enumerate_covering_limit: 18
+# Criteria whose official content is already in reserved Art. 2º policy text.
+# Complementary manuals may still be packed as supporting evidence.
+assessment_policy_covers:
+  - request_information_model
+  - principal_question_clarity
+  - clinical_case_information
+weights:
+  new_section: 500
+  complementary: 200
+  rank_bonus_max: 20
+  extra_active_criterion: 80
+  deprioritized_parent_penalty: 400
+notes: >
+  Objective (assessment_evidence only, after reserving Art. 2º, under a hard
+  character budget; generation_policy is outside this budget):
+
+  1. Partition retrieved units by source identity: assessment_policy (Art. 2º),
+     generation_policy (Anexo I Art. 3º), else assessment_evidence.
+  2. Always include assessment_policy. Never truncate a unit.
+  3. Covering phase: among subsets of units that hit active request-assessment
+     criteria NOT already represented by Art. 2º, maximize lexicographically
+     (criterion_coverage, complementary_section_count, retrieval_strength,
+     -deprioritized_parent_count, -cost, unit_id tuple). Cost is a constraint
+     first; min-cost is only a last tie-break so leftover can fill supporting
+     evidence. Strength is preferred over cheap figure-parents.
+  4. A unit that hits several still-uncovered criteria is preferred to several
+     near-equivalent units for one criterion (multi-criterion bonus via coverage
+     count of the subset).
+  5. Remainder: 0/1 knapsack on leftover characters using weights above
+     (new section, complementary role, rank, extra active criteria, parent
+     penalty). Near-duplicates of selected units are skipped.
+  6. Normative precedence is a conflict rule only: extra RATC siblings that
+     add no uncovered assessment criterion are low-utility supporting items.
+     Complementary focus/scope/format/telerregulation is not globally demoted.
+  7. If covering candidates exceed enumerate_covering_limit, fall back to
+     iterative max-(new-criteria, strength, -cost, -id) — documented, not
+     gold-tuned.
+  8. Independent re-optimization per budget. Nested-budget diagnostics report
+     replacements; subset monotonicity is NOT claimed.
