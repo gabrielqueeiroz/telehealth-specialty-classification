@@ -87,10 +87,13 @@ docs/texto/main.pdf
 docs/figures/package-lock.json
 
 # RAG generated artifacts (registry YAML under rag/sources/ is committed)
-rag/raw/
-rag/parsed/
+rag/raw/**
+!rag/raw/.gitkeep
+rag/parsed/**
+!rag/parsed/.gitkeep
 rag/cache/
-rag/index/
+# Generated vector indexes live in rag/index/<index_id>/; keep the Python package tracked.
+rag/index/*/
 rag/**/*.faiss
 rag/**/*.npy
 rag/**/*.npz

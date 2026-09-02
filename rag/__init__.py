@@ -1,5 +1,7 @@
 """Official-document RAG library.
 
-Phase 1 is the source registry and allowlist only. This package must not
-import ``serving`` and is not part of the specialty-classification API.
+Phase 4: registry, local PDF import, parse, chunking, offline retrieval
+(lexical TF-IDF, experimental E5, hybrid RRF) and two gold evaluations
+(document-style and request-style). This package must not import ``serving``.
+Generation and ``/v1/assist`` are not implemented.
 """

@@ -1,14 +1,108 @@
-# Official-document source registry (Phase 1).
+# Official-document source registry.
 #
-# Human-reviewed allowlist for future RAG ingestion. Committed to Git.
-# Downloaded PDFs, parsed caches, embeddings, and indexes are NOT committed.
+# Git-reviewed allowlist. Raw PDFs, manifests, parsed caches, and indexes
+# are NOT committed (see .gitignore rag/raw/).
 #
-# Do not add guessed official URLs, publication dates, versions, or statuses.
-# A source is ingestible only when approved: true (and status is not superseded).
+# Local import (no HTTP):
+#   python -m rag.acquire --document-id <id> --file <local.pdf>
 #
 # Validate: python -m rag.sources
-# Schema:   rag/sources/schema.py
 # Policy:   docs/rag-source-registry.md
+#
+# Temporal rule: guidance_role=normative (RATC 2026) takes precedence over
+# complementary 2013 manuals when guidance conflicts. Do not rewrite the
+# 2013 texts.
 
 registry_version: 1
-documents: []
+documents:
+  - document_id: gm-ms-portaria-10341-2026-ratc
+    title: "Portaria GM/MS nº 10.341, de 12 de março de 2026"
+    authority: Ministério da Saúde
+    jurisdiction: BR-national
+    source_url: https://bvsms.saude.gov.br/bvs/saudelegis/gm/2026/prt10341_16_03_2026.html
+    document_type: information_model
+    specialty: null
+    publication_date: 2026-03-12
+    effective_date: null
+    retrieved_at: null
+    version: "10.341/2026"
+    status: active
+    supersedes_document_id: null
+    source_type: official_guidance
+    guidance_role: normative
+    notes: >-
+      Institutes the Modelo de Informação para Registro de Atendimento via
+      Teleconsultoria (RATC) and RELC in the RNDS. Highest normative priority
+      in this corpus. source_url is the official BVS HTML of the Portaria;
+      a locally obtained PDF reproduction of the Diário Oficial da União may
+      be imported as the working artifact (format may differ from source_url).
+      Do not invent requirements beyond this source.
+    sha256: null
+    local_path: null
+    approved: true
+    approved_by: gabrielqueeiroz
+    approval_note: >-
+      Current national information model for teleconsultation records.
+      Manual local PDF import only; no unrestricted URL fetch.
+    approved_at: null
+
+  - document_id: ms-ufrgs-manual-telessaude-solicitacao-2013
+    title: >-
+      Manual de Telessaúde para a Atenção Básica / Atenção Primária à Saúde:
+      Protocolo de Solicitação de Teleconsultorias
+    authority: Ministério da Saúde / Universidade Federal do Rio Grande do Sul
+    jurisdiction: BR-national
+    source_url: https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/livro/manual-de-telessaude-para-a-atencao-basica-atencao-primaria-a-saude-protocolo-de-solicitacao-de-teleconsultorias
+    document_type: teleconsultation_request_protocol
+    specialty: null
+    publication_date: 2013
+    effective_date: null
+    retrieved_at: null
+    version: "2013"
+    status: active
+    supersedes_document_id: null
+    source_type: official_guidance
+    guidance_role: complementary
+    notes: >-
+      Complementary historical guidance (Brasília: Ministério da Saúde, 2013,
+      36 p., ISBN 978-85-334-2010-6). Must not override the 2026 RATC when
+      the two conflict. Do not silently modernize this text. source_url is
+      the official Ministry/SAPS publication page, not a guessed BVS PDF
+      filename. Import a verified local PDF via rag.acquire.
+    sha256: null
+    local_path: null
+    approved: true
+    approved_by: gabrielqueeiroz
+    approval_note: Official MS/UFRGS 2013 request protocol; complementary to RATC.
+    approved_at: null
+
+  - document_id: ms-ufrgs-manual-telessaude-telerregulacao-2013
+    title: >-
+      Manual de Telessaúde para a Atenção Básica / Atenção Primária à Saúde:
+      Protocolo de Telerregulação de Teleconsultorias
+    authority: Ministério da Saúde / Universidade Federal do Rio Grande do Sul
+    jurisdiction: BR-national
+    source_url: https://hdl.handle.net/10183/143220
+    document_type: teleregulation_protocol
+    specialty: null
+    publication_date: 2013
+    effective_date: null
+    retrieved_at: null
+    version: "2013"
+    status: active
+    supersedes_document_id: null
+    source_type: official_guidance
+    guidance_role: complementary
+    notes: >-
+      Complementary historical guidance (Brasília: Ministério da Saúde, 2013,
+      42 p., ISBN 978-85-334-2012-0). Persistent handle from the UFRGS
+      institutional catalog of this MS/UFRGS manual; no guessed BVS PDF
+      filename. Must not override the 2026 RATC when the two conflict.
+      Do not silently modernize this text. Import a verified local PDF via
+      rag.acquire.
+    sha256: null
+    local_path: null
+    approved: true
+    approved_by: gabrielqueeiroz
+    approval_note: Official MS/UFRGS 2013 telerregulation protocol; complementary to RATC.
+    approved_at: null

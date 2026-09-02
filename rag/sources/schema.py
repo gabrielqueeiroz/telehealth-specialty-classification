@@ -15,6 +15,10 @@ REGISTRY_VERSION = 1
 
 SOURCE_STATUSES = frozenset({"active", "superseded", "unknown"})
 SOURCE_TYPES = frozenset({"official_guidance"})
+# Temporal/normative rank for retrieval. Not the same as status:
+# complementary 2013 manuals stay status=active but must not override RATC.
+GUIDANCE_ROLES = frozenset({"normative", "complementary"})
+GUIDANCE_ROLE_RANK = {"normative": 0, "complementary": 1}
 DOCUMENT_TYPES = frozenset(
     {
         "manual",
@@ -86,12 +90,15 @@ OPTIONAL_DOCUMENT_FIELDS = (
     "approved_by",
     "approval_note",
     "approved_at",
+    "guidance_role",
 )
 
 ALLOWED_DOCUMENT_FIELDS = frozenset(REQUIRED_DOCUMENT_FIELDS + OPTIONAL_DOCUMENT_FIELDS)
 
 DOCUMENT_ID_PATTERN = r"^[a-z][a-z0-9-]*[a-z0-9]$"
 ISO_DATE_PATTERN = r"^\d{4}-\d{2}-\d{2}$"
+# Year-only is allowed so 2013 manuals are not given a fabricated day.
+PUBLICATION_DATE_PATTERN = r"^(\d{4}|\d{4}-\d{2}-\d{2})$"
 ISO_DATETIME_PATTERN = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})?$"
 SHA256_PATTERN = r"^[a-fA-F0-9]{64}$"
 
@@ -121,11 +128,20 @@ class SourceDocument:
     approved_by: str | None = None
     approval_note: str | None = None
     approved_at: str | None = None
+    guidance_role: str | None = None
 
     @property
     def eligible_for_acquisition(self) -> bool:
-        """Future download/parse/index may run only for these rows."""
+        """Local import/parse/index may run only for these rows."""
         return self.approved is True and self.status != "superseded"
+
+    def retrieval_precedence_key(self) -> tuple[int, str, str]:
+        """Sort key: normative before complementary, then publication_date, then id.
+
+        Downstream retrieval must use this instead of treating all chunks as equal.
+        """
+        rank = GUIDANCE_ROLE_RANK.get(self.guidance_role or "", 99)
+        return (rank, self.publication_date or "", self.document_id)
 
     def reingestion_key(self) -> tuple[Any, ...]:
         """Identity used later to detect that a source must be re-ingested.

@@ -2,6 +2,7 @@
 
 from rag.sources.schema import (
     DOCUMENT_TYPES,
+    GUIDANCE_ROLES,
     JURISDICTIONS,
     SOURCE_STATUSES,
     SOURCE_TYPES,
@@ -17,6 +18,7 @@ from rag.sources.validation import (
 
 __all__ = [
     "DOCUMENT_TYPES",
+    "GUIDANCE_ROLES",
     "JURISDICTIONS",
     "SOURCE_STATUSES",
     "SOURCE_TYPES",

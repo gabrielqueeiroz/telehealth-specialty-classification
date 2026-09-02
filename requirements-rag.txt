@@ -1,0 +1,10 @@
+# Offline RAG: registry, local PDF import, pypdf, chunking, numpy index load,
+# and a tiny lexical TF-IDF baseline. Not used by classification serving.
+#
+# pip install -r requirements-rag.txt
+#
+# Embeddings (E5) are extra: pip install -r requirements-rag-embeddings.txt
+
+PyYAML>=6.0.2
+pypdf==6.16.2
+numpy>=1.26

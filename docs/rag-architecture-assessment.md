@@ -1,6 +1,6 @@
 # RAG architecture assessment — grounded telehealth request assistance
 
-**Status:** architecture approved. Phase 1 (source registry + allowlist) is implemented under `rag/sources/`; see [`docs/rag-source-registry.md`](rag-source-registry.md). Still no document downloads, embeddings, or `/v1/assist`.  
+**Status:** architecture approved. Registry, local PDF acquisition, parse, `chunk_v1`, offline E5 index, and a 27-query retrieval gold audit are in `rag/` / `docs/rag-*-audit.md`. Still no generation or `/v1/assist`.  
 **Scope:** proposed **engineering/research extension** to the public serving stack.  
 **Scientific boundary:** this capability is **not** part of the reported Master’s specialty-classification results. It does not change holdout metrics, tables, or `/v1/predict` behaviour.
 
@@ -267,6 +267,8 @@ Two knowledge planes stay explicit in prompts:
 
 **Overlap:** modest overlap only when splitting oversized sections; full-section chunks need **no** overlap.
 
+**Implemented (`chunk_v1`):** parse → normalize → filter → segment → assemble as separate modules under `rag/chunk/`. CLI: `python -m rag.chunk --all`. Character targets are **1200–2000** with a **3000** hard max (starting defaults — **not** claimed optimal, and **not** the 400–800 sketch above). RATC uses a DOU span filter then `Art.` / `ANEXO I` segmentation; 2013 manuals use numbered headings. Provenance fields are on every chunk. Artifacts: gitignored JSONL under `rag/parsed/`. Audit: [`docs/rag-chunking-quality-audit.md`](rag-chunking-quality-audit.md). Offline embeddings/retrieval: [`docs/rag-retrieval-quality-audit.md`](rag-retrieval-quality-audit.md).
+
 ---
 
 ## 8. Embedding recommendation
@@ -301,6 +303,8 @@ Do not use OpenAI embeddings for v1: they break offline reproducibility and the 
 
 **Recommend:** SQLite tables `documents`, `chunks`; float32 vectors in `index.faiss` or `vectors.npy` keyed by `chunk_id`. Load into API memory at startup (tiny). Persist via Compose volume `./rag/index:/app/rag/index:ro`.
 
+**Implemented for this corpus:** numpy `vectors.npy` + JSONL metadata + `manifest.json` under gitignored `rag/index/e5_small_v1/` (no FAISS, no SQLite). Compatibility fingerprint refuses stale chunk IDs.
+
 Why not Chroma/pgvector: they do not add retrieval quality at this scale; they add ops surface for a portfolio demo.
 
 ---
@@ -324,6 +328,8 @@ Build a retrieval query from:
 
 - Dense top-k (**k = 8** retrieve, **k = 4** into the prompt after length budget).
 - Metadata: `status=active` (or `unknown`), `source_type=official_guidance`.
+- **Do not** filter out `guidance_role=complementary` at retrieve time. Rank/ground
+  conflicts with normative precedence (RATC) only after candidates are selected.
 - **No hybrid BM25** until the gold set shows misses on exact protocol codes/names (then add lexical OR).
 - **No cross-encoder reranker** in v1 (extra model). Revisit if Precision@k is poor.
 
@@ -546,7 +552,7 @@ docs/rag-architecture-assessment.md   # this file
 | --- | --- | --- | --- | --- |
 | **0** | This assessment (done when approved) | `docs/rag-architecture-assessment.md` | n/a | Product + scientific boundary agreed |
 | **1** | Source registry schema + empty DB/YAML; **no downloads** until allowlist signed off | `rag/sources/` | Schema validation | All metadata fields present; `source_type` constrained |
-| **2** | Parse + section-aware chunk CLI on **1–2 sample public PDFs** (after legal/URL approval) | `rag/ingestion`, `rag/chunking` | Fixture PDF → expected headings | Chunks have `section_path` + `document_id` |
+| **2** | Parse + section-aware chunk CLI on the three approved PDFs | `rag/parsing`, `rag/chunk` | Fixture PDF / synthetic text → headings, RATC span | Chunks have `section_path` + `document_id` |
 | **3** | Embed + write SQLite/FAISS | `rag/embeddings`, `rag/index` | Dimensionality + round-trip search | Manifest pins model revision |
 | **4** | Retrieval gold set + Recall@k | `rag/evaluation/` | CI on fixture index | Gate metric met |
 | **5** | `POST /v1/assist` + Qwen + parser | `serving/api/routes_assist.py`, … | Mocked llama + fake chunks; predict tests still green | `/v1/predict` unchanged |
@@ -582,7 +588,12 @@ docs/rag-architecture-assessment.md   # this file
 
 **Stop condition for Phase 1:** a reviewer can fill a registry row for a real official document without changing the schema.
 
-**Phase 1 delivered:** empty committed `rag/sources/registry.yaml`, schema + validation, tests, and [`docs/rag-source-registry.md`](rag-source-registry.md). Acquisition remains a later phase.
+**Phase 1 delivered:** registry schema + [`docs/rag-source-registry.md`](rag-source-registry.md).  
+**Acquisition and parse:** local PDF import + [`docs/rag-parsing-quality-audit.md`](rag-parsing-quality-audit.md).  
+**Chunking (`chunk_v1`) delivered:** `rag/chunk/`, `python -m rag.chunk`, [`docs/rag-chunking-quality-audit.md`](rag-chunking-quality-audit.md).  
+**Offline retrieval eval delivered:** frozen 27-query gold set; supported lexical TF-IDF; experimental E5 and hybrid RRF. [`docs/rag-retrieval-quality-audit.md`](rag-retrieval-quality-audit.md).
+
+**Next implementation phase:** request-style retrieval was evaluated on 18 synthetic serving-shaped scenarios ([`docs/rag-request-retrieval-quality-audit.md`](rag-request-retrieval-quality-audit.md)). Lexical Any-evidence@5 is 0.78 and coverage@5 is 0.69 — **not** enough to start `/v1/assist`. Keep lexical TF-IDF; keep explicit empty-field encoding. E5/hybrid remain experimental.
 
 ---
 

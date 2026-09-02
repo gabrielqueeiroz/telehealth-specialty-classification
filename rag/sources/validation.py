@@ -1,10 +1,12 @@
 """Parse and validate the official-document source registry.
 
-No network I/O: URL syntax is checked locally. Acquisition is out of scope.
+No network I/O: URL syntax is checked locally. Acquisition is a separate
+local-file importer (``python -m rag.acquire``).
 """
 
 from __future__ import annotations
 
+from datetime import date, datetime
 import re
 from pathlib import Path
 from typing import Any
@@ -16,9 +18,11 @@ from rag.sources.schema import (
     ALLOWED_DOCUMENT_FIELDS,
     DOCUMENT_ID_PATTERN,
     DOCUMENT_TYPES,
+    GUIDANCE_ROLES,
     ISO_DATE_PATTERN,
     ISO_DATETIME_PATTERN,
     JURISDICTIONS,
+    PUBLICATION_DATE_PATTERN,
     REGISTRY_VERSION,
     REQUIRED_DOCUMENT_FIELDS,
     SHA256_PATTERN,
@@ -30,6 +34,7 @@ from rag.sources.schema import (
 
 _DOCUMENT_ID_RE = re.compile(DOCUMENT_ID_PATTERN)
 _ISO_DATE_RE = re.compile(ISO_DATE_PATTERN)
+_PUBLICATION_DATE_RE = re.compile(PUBLICATION_DATE_PATTERN)
 _ISO_DATETIME_RE = re.compile(ISO_DATETIME_PATTERN)
 _SHA256_RE = re.compile(SHA256_PATTERN)
 
@@ -65,7 +70,7 @@ def canonical_source_url(url: str) -> str:
 
 
 def acquisition_eligible(registry: SourceRegistry) -> tuple[SourceDocument, ...]:
-    """Sources the future acquisition CLI may download."""
+    """Sources the local acquisition CLI may import."""
     return registry.acquisition_eligible()
 
 
@@ -206,10 +211,25 @@ def _parse_document(
     if local_path is not None:
         errors.extend(_validate_local_path(local_path, prefix))
 
-    for date_field in ("publication_date", "effective_date", "approved_at"):
+    for date_field in ("effective_date", "approved_at"):
         value = _optional_str(row.get(date_field))
         if value is not None and not _ISO_DATE_RE.match(value):
             errors.append(f"{prefix}.{date_field}: must be YYYY-MM-DD")
+
+    publication_date = _optional_str(row.get("publication_date"))
+    if publication_date is not None and not _PUBLICATION_DATE_RE.match(
+        publication_date
+    ):
+        errors.append(
+            f"{prefix}.publication_date: must be YYYY or YYYY-MM-DD"
+        )
+
+    guidance_role = _optional_str(row.get("guidance_role"))
+    if guidance_role is not None and guidance_role not in GUIDANCE_ROLES:
+        errors.append(
+            f"{prefix}.guidance_role: must be one of {sorted(GUIDANCE_ROLES)} "
+            f"(got {guidance_role!r})"
+        )
 
     retrieved_at = _optional_str(row.get("retrieved_at"))
     if retrieved_at is not None and not (
@@ -251,7 +271,7 @@ def _parse_document(
         source_type=source_type,
         approved=bool(approved),
         specialty=specialty,
-        publication_date=_optional_str(row.get("publication_date")),
+        publication_date=publication_date,
         effective_date=_optional_str(row.get("effective_date")),
         retrieved_at=retrieved_at,
         version=_optional_str(row.get("version")),
@@ -262,6 +282,7 @@ def _parse_document(
         approved_by=_optional_str(row.get("approved_by")),
         approval_note=_optional_str(row.get("approval_note")),
         approved_at=_optional_str(row.get("approved_at")),
+        guidance_role=guidance_role,
     )
     return document, []
 
@@ -336,5 +357,13 @@ def _validate_local_path(local_path: str, prefix: str) -> list[str]:
 def _optional_str(value: Any) -> str | None:
     if value is None:
         return None
+    if isinstance(value, datetime):
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return str(value)
     text = str(value).strip()
     return text or None

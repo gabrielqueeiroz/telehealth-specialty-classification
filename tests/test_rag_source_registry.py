@@ -42,11 +42,44 @@ def _registry(*rows: dict) -> dict:
 
 
 class SourceRegistryValidationTests(unittest.TestCase):
-    def test_committed_registry_is_empty_and_valid(self) -> None:
+    def test_committed_registry_has_three_approved_official_sources(self) -> None:
         registry = load_registry(DEFAULT_REGISTRY_PATH)
         self.assertEqual(registry.registry_version, REGISTRY_VERSION)
-        self.assertEqual(registry.documents, ())
-        self.assertEqual(registry.acquisition_eligible(), ())
+        ids = [doc.document_id for doc in registry.documents]
+        self.assertEqual(
+            ids,
+            [
+                "gm-ms-portaria-10341-2026-ratc",
+                "ms-ufrgs-manual-telessaude-solicitacao-2013",
+                "ms-ufrgs-manual-telessaude-telerregulacao-2013",
+            ],
+        )
+        self.assertEqual(len(registry.acquisition_eligible()), 3)
+        ratc = registry.get("gm-ms-portaria-10341-2026-ratc")
+        assert ratc is not None
+        self.assertEqual(ratc.guidance_role, "normative")
+        self.assertEqual(
+            ratc.source_url,
+            "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2026/prt10341_16_03_2026.html",
+        )
+        self.assertIsNone(ratc.local_path)
+        self.assertIsNone(ratc.sha256)
+        for doc in registry.documents:
+            self.assertTrue(doc.approved)
+            self.assertEqual(doc.source_type, "official_guidance")
+            self.assertEqual(doc.status, "active")
+            self.assertEqual(doc.approved_by, "gabrielqueeiroz")
+            self.assertIsNone(doc.retrieved_at)
+
+    def test_ratc_sorts_before_complementary_manuals(self) -> None:
+        registry = load_registry(DEFAULT_REGISTRY_PATH)
+        ordered = sorted(
+            registry.documents, key=lambda d: d.retrieval_precedence_key()
+        )
+        self.assertEqual(ordered[0].document_id, "gm-ms-portaria-10341-2026-ratc")
+        self.assertTrue(
+            all(d.guidance_role == "complementary" for d in ordered[1:])
+        )
 
     def test_empty_documents_list_is_valid(self) -> None:
         registry = validate_registry(_registry())
@@ -239,6 +272,25 @@ class SourceRegistryValidationTests(unittest.TestCase):
         self.assertEqual(
             registry.documents[0].local_path,
             "rag/raw/example-placeholder-do-not-ingest/doc.pdf",
+        )
+
+    def test_year_only_publication_date_is_accepted(self) -> None:
+        registry = validate_registry(_registry(_row(publication_date=2013)))
+        self.assertEqual(registry.documents[0].publication_date, "2013")
+
+    def test_iso_publication_date_from_yaml_date_object_is_accepted(self) -> None:
+        from datetime import date
+
+        registry = validate_registry(
+            _registry(_row(publication_date=date(2026, 3, 12)))
+        )
+        self.assertEqual(registry.documents[0].publication_date, "2026-03-12")
+
+    def test_invalid_guidance_role_is_rejected(self) -> None:
+        with self.assertRaises(RegistryError) as ctx:
+            validate_registry(_registry(_row(guidance_role="binding")))
+        self.assertTrue(
+            any("guidance_role" in err for err in ctx.exception.errors)
         )
 
     def test_reingestion_key_changes_with_version_and_sha256(self) -> None:
